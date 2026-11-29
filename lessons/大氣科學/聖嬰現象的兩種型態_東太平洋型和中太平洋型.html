@@ -597,7 +597,7 @@ function sstField(type, t, lon, lat){
     return k*(2.7*tongue + .9*G2(lon,lat,279,-7,6,7)) - (.2 + .12*t)*(.9*G2(lon,lat,150,9,20,9) + .8*G2(lon,lat,156,-13,20,8));
   }
   if(type === "cp") return k*(1.0*G2(lon,lat,193,0,24,7) + .5*G2(lon,lat,226,15,22,7) + .3*G2(lon,lat,222,-13,18,6)) - .28*k*G2(lon,lat,279,-3,7,6) - .3*k*G2(lon,lat,140,8,13,8);
-  return k*(1.0*G2(lon,lat,195,0,26,8) + .5*G2(lon,lat,232,16,22,7) + .45*G2(lon,lat,232,-16,22,7)) - .8*k*G2(lon,lat,272,-3,13,6) - .6*k*G2(lon,lat,136,4,11,10);
+  return k*(1.0*G2(lon,lat,195,0,26,8) + .5*G2(lon,lat,232,16,22,7) + .45*G2(lon,lat,232,-16,22,7)) - .8*k*G2(lon,lat,272,-3,13,6) - .4*k*G2(lon,lat,136,4,11,10);
 }
 function sstRGB(v){ // 距平 → 顏色（紅暖藍冷）
   const base = [236,243,250];
