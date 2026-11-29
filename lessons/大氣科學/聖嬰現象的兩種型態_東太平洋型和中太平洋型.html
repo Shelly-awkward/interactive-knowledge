@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大氣科學｜兩種聖嬰：東太平洋型和中太平洋型</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --bg:#f4f6f8; --card:#ffffff;
+    --pri:#0f766e; --pri-soft:#d5f2ee; --red:#dc2626; --red-soft:#fee2e2;
+    --green:#15803d; --green-soft:#dcfce7; --amber:#b45309; --amber-soft:#fef3c7;
+    --blue:#1d4ed8; --blue-soft:#dbeafe; --vio:#6d28d9; --vio-soft:#ede9fe; --border:#e5e7eb; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.85;}
+  .wrap{max-width:860px; margin:0 auto; padding:20px 16px 80px;}
+  a{color:var(--blue);}
+
+  header.hero{background:linear-gradient(135deg,#b91c1c,#b45309 45%,#1d4ed8); color:#fff; border-radius:var(--radius); padding:26px 24px; margin-bottom:16px;}
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.22); border-radius:99px; padding:2px 12px; font-size:.8rem; margin-bottom:8px;}
+  header.hero h1{font-size:1.5rem; margin-bottom:6px;}
+  header.hero p{opacity:.95; font-size:.95rem;}
+
+  nav.toc{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  nav.toc a{background:#fff; border:1px solid var(--border); border-radius:99px; padding:3px 12px; font-size:.86rem; text-decoration:none; color:var(--ink);}
+  nav.toc a:hover{border-color:var(--pri); color:var(--pri);}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px;}
+  .card h2{font-size:1.18rem; color:var(--pri); margin-bottom:8px;}
+  .card h3{font-size:1rem; margin:14px 0 6px;}
+  .card ul,.card ol{margin-left:1.3em;}
+  .card p{margin-bottom:6px;}
+  .lead{font-size:.98rem; margin-bottom:10px;}
+  .pg{display:inline-block; background:#f1f5f9; color:#475569; border-radius:6px; padding:0 8px; font-size:.78rem; margin-left:6px; font-weight:normal; vertical-align:2px;}
+  .life{background:var(--amber-soft); border-left:4px solid var(--amber); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.94rem;}
+  .life b{color:var(--amber);}
+  .key{background:var(--pri-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.95rem; color:#134e4a;}
+  .note{background:var(--blue-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.9rem; color:#1e3a8a;}
+  .sup{border:2px solid #c4b5fd; background:#faf8ff; border-radius:10px; padding:8px 14px; margin:10px 0; font-size:.9rem;}
+  .sup .sl{display:inline-block; background:var(--vio); color:#fff; border-radius:6px; padding:0 8px; font-size:.78rem; font-weight:bold; margin-right:6px;}
+  .sup small{color:var(--sub);}
+  .term{border-bottom:2px dotted var(--pri); font-weight:bold;}
+  details.more{margin-top:10px; border:1px solid var(--border); border-radius:10px; padding:6px 14px; background:#fafbfc; font-size:.92rem;}
+  details.more summary{cursor:pointer; color:var(--sub); font-weight:bold; font-size:.9rem;}
+  details.more[open] summary{margin-bottom:6px;}
+
+  .ctrl{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0;}
+  .ctrl .lab{font-size:.86rem; color:var(--sub); margin-right:2px;}
+  .chip{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 13px; cursor:pointer; font-family:inherit; font-size:.88rem; color:var(--ink);}
+  .chip:hover{border-color:var(--pri); color:var(--pri);}
+  .chip.on{background:var(--pri); border-color:var(--pri); color:#fff;}
+  .chip.on:hover{color:#fff;}
+  .chip.big{padding:8px 16px; font-size:.95rem; font-weight:bold;}
+  .ck{font-size:.9rem; cursor:pointer;}
+  .slider{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0; font-size:.9rem;}
+  .slider input[type=range]{flex:1; min-width:180px; accent-color:var(--pri);}
+  .slider b{min-width:5.5em; display:inline-block;}
+  .slider .ends{display:flex; justify-content:space-between; width:100%; font-size:.78rem; color:var(--sub); margin-top:-6px;}
+
+  .stage{background:#fbfcfd; border:1px solid #e2e8f0; border-radius:12px; padding:6px;}
+  .stage canvas{display:block; width:100%; max-width:640px; margin:0 auto; touch-action:pan-y;}
+  .legend{display:flex; gap:12px; flex-wrap:wrap; font-size:.84rem; color:var(--sub); margin:6px 2px;}
+  .legend i{display:inline-block; width:18px; height:0; border-top:3px solid #000; margin-right:4px; vertical-align:4px;}
+  .legend i.d{border-top-style:dashed;}
+
+  .count{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-top:8px;}
+  .count div{background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:6px 10px; text-align:center;}
+  .count small{display:block; color:var(--sub); font-size:.78rem;}
+  .count b{font-size:1.15rem; color:var(--pri);}
+  .count b.up{color:var(--red);} .count b.dn{color:var(--blue);}
+  .status{border:2px solid #facc15; background:#fefce8; border-radius:12px; padding:8px 14px; margin-top:10px; font-size:.95rem;}
+
+  table{border-collapse:collapse; width:100%; font-size:.92rem; margin-top:10px;}
+  th,td{border:1px solid var(--border); padding:6px 8px; text-align:center;}
+  th{background:#f8fafc;}
+  td.l{text-align:left;}
+  td.chg{background:var(--amber-soft); font-weight:bold;}
+  tr.now td{outline:2px solid #facc15; outline-offset:-2px;}
+  .tw{overflow-x:auto;}
+
+  .q{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .q p.t{font-weight:bold; margin-bottom:6px;}
+  .q .opts{display:grid; gap:6px;}
+  .q button{border:1px solid var(--border); background:#fff; border-radius:8px; padding:7px 12px; font-family:inherit; font-size:.94rem; cursor:pointer; text-align:left; color:var(--ink);}
+  .q button:hover{border-color:var(--pri);}
+  .q button.ok{background:var(--green-soft); border-color:var(--green);}
+  .q button.no{background:var(--red-soft); border-color:var(--red);}
+  .q .qhead{display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--sub); margin-bottom:4px;}
+  .tag{display:inline-block; background:#f1f5f9; border-radius:99px; padding:0 9px; font-size:.78rem; color:#475569; white-space:nowrap;}
+  .guess{display:block; font-size:.88rem; color:var(--sub); margin:2px 0 8px; cursor:pointer;}
+  .fb{margin-top:10px; border-radius:10px; padding:10px 12px; font-size:.94rem;}
+  .fb.good{background:var(--green-soft);} .fb.bad{background:var(--red-soft);}
+  .fb p{margin-top:6px;}
+  .dx{display:inline-block; background:#fff; border:1px solid #fca5a5; color:#b91c1c; border-radius:6px; padding:0 7px; font-size:.8rem; font-weight:bold; margin-right:6px;}
+  .dx.k{border-color:#86efac; color:#15803d;}
+  .chip.jump{border-color:var(--blue); color:var(--blue);}
+  .ans{min-height:44px; border:2px dashed var(--border); border-radius:10px; padding:6px 8px; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;}
+  .ans .oc{background:var(--blue-soft); border-radius:8px; padding:1px 8px; font-size:.9rem;} .ans .oc.no{background:var(--red-soft); outline:2px solid var(--red);}
+  .ans i{color:var(--sub); font-style:normal;} .ans .ph{color:var(--sub); font-size:.88rem;}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;} .pool .chip:disabled{opacity:.3; cursor:default;}
+  .miss{border-top:1px dashed var(--border); padding-top:8px; margin-top:8px;} .miss ul{font-size:.9rem; color:var(--sub);} .miss .chip{margin-left:6px;}
+  .bars{display:grid; gap:6px;}
+  .bar{display:grid; grid-template-columns:10.5em 1fr 6.5em; gap:8px; align-items:center; font-size:.88rem;}
+  .bar .tr{height:12px; background:#f1f5f9; border-radius:99px; overflow:hidden;} .bar .tr i{display:block; height:100%; border-radius:99px;}
+  .bar .pc{color:var(--sub); text-align:right;}
+  .wb{font-size:.92rem;} .wb li{margin-bottom:6px;} .wb .chip{padding:2px 10px; font-size:.8rem;}
+  .card.flash{animation:flash 2.6s;} @keyframes flash{0%,60%{box-shadow:0 0 0 4px #facc15;}100%{box-shadow:0 0 0 0 transparent;}}
+  #backBtn{position:fixed; right:14px; bottom:16px; z-index:20; background:var(--blue); color:#fff; border:none; border-radius:99px; padding:11px 18px; font-family:inherit; font-size:1rem; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer;}
+  .predict{border:2px dashed #93c5fd; background:#f0f7ff; border-radius:12px; padding:10px 14px; margin:10px 0; font-size:.95rem;}
+  .predict .pb{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;}
+  .predict .pb button{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 14px; font-family:inherit; font-size:.9rem; cursor:pointer; color:var(--ink);}
+  .predict .pb button.on{border-color:var(--blue); background:var(--blue-soft);} .predict .pb button.ok{border-color:var(--green); background:var(--green-soft);}
+  [hidden]{display:none !important;}
+  footer{text-align:center; color:var(--sub); font-size:.8rem; margin-top:24px;}
+  .src{font-size:.86rem;} .src li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">大氣科學／海洋科學 · 聖嬰現象 · 依三篇論文編寫（高中競賽程度）</span>
+  <h1>兩種聖嬰：東太平洋型和中太平洋型</h1>
+  <p>聖嬰不只一種。暖海水的中心在東邊還是中間，後面的故事完全不同。先玩圖，字很少。文字整理另見<a href="聖嬰現象的兩種型態_三篇論文摘要.html" style="color:#fff">三篇論文摘要</a>。</p>
+</header>
+
+<nav class="toc">
+  <a href="#s1">① 兩種型態</a><a href="#s2">② 怎麼判定</a><a href="#s3">③ 海洋和大氣</a><a href="#s4">④ 為什麼會暖</a><a href="#s5">⑤ 會不會變反聖嬰</a><a href="#s6">⑥ 影響和背景</a><a href="#s7">⑦ 考考你</a><a href="#s8">⑧ 錯題本</a><a href="#sx">用詞和來源</a>
+</nav>
+
+<div class="card">
+  <h2>三句話</h2>
+  <ol>
+    <li><b>暖中心的位置分兩型。</b>在東太平洋的是傳統型；在中太平洋的是另一型。</li>
+    <li><b>機制不同。</b>東邊靠斜溫層（thermocline）；中間靠洋流把暖水推過來。</li>
+    <li><b>結局不同。</b>東太平洋型之後常轉成反聖嬰（La Niña）；中太平洋型多半原地消失。</li>
+  </ol>
+  <div class="tw"><table>
+    <tr><th>論文</th><th>傳統的那一型</th><th>中太平洋的那一型</th></tr>
+    <tr><td>Ashok 等 2007</td><td>聖嬰（El Niño）</td><td>聖嬰 Modoki（El Niño Modoki）</td></tr>
+    <tr><td>Kug 等 2009</td><td>冷舌型（cold tongue，CT）</td><td>暖池型（warm pool，WP）</td></tr>
+    <tr><td>Kao 與 Yu 2009</td><td>東太平洋型（eastern-Pacific，EP）</td><td>中太平洋型（central-Pacific，CP）</td></tr>
+  </table></div>
+  <p style="font-size:.86rem;color:var(--sub)">三組名字大致指同一件事。所有圖都是照論文文字重畫的示意圖，不是觀測資料。</p>
+</div>
+
+<!-- ============ ① ============ -->
+<div class="card" id="s1">
+  <h2>① 兩種型態長什麼樣<span class="pg">Kug 圖 3；Kao 與 Yu 第 3、4 節；Ashok 第 3 節</span></h2>
+  <p class="lead">地圖是熱帶太平洋的海表溫度距平（SSTA）。紅＝比平常暖，藍＝比平常冷。選一型，再拉時間。</p>
+
+  <div class="predict" data-id="p1" data-ans="1" data-exp="中太平洋型在冬季最強，隔年春季一季內就快速減弱。東太平洋型到春季還看得到。">
+    <p><b>先猜再看：</b>過了冬天的高峰，哪一型消失得比較快？</p>
+    <div class="pb"><button>東太平洋型</button><button>中太平洋型</button></div>
+    <p class="watch" hidden>兩型各按一次「播放」，比較最後一格（隔年春季）。 <button class="chip rev">對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="ctrl" id="ty1">
+    <button class="chip on" data-t="ep">東太平洋型（CT／EP）</button>
+    <button class="chip" data-t="cp">中太平洋型（WP／CP）</button>
+    <button class="chip" data-t="mo">Modoki 三極</button>
+  </div>
+  <div class="slider">
+    <span>時間 <b id="t1v">夏季</b></span>
+    <input type="range" id="t1" min="0" max="3" step="0.02" value="2">
+    <div class="ends"><span>當年夏季</span><span>秋季</span><span>冬季（高峰）</span><span>隔年春季</span></div>
+  </div>
+  <div class="ctrl">
+    <button class="chip on big" id="play1">播放</button>
+    <label class="ck"><input type="checkbox" id="bx1n" checked> Niño-3、Niño-4 區</label>
+    <label class="ck"><input type="checkbox" id="bx1e"> EMI 的 A、B、C 區</label>
+  </div>
+  <div class="stage"><canvas id="c1"></canvas></div>
+  <div class="status" id="st1"></div>
+
+  <div class="key">
+    <b>東太平洋型：</b>從南美沿岸出現，沿赤道向西伸。強。<br>
+    <b>中太平洋型：</b>侷限在換日線附近，幾乎不移動。弱，消失快。<br>
+    <b>Modoki：</b>中間暖，東西兩側都冷，所以叫「三極」。
+  </div>
+  <details class="more"><summary>看更多</summary>
+    <p><b>強度：</b>Kug 等說，冷舌型的最大海溫距平約是暖池型的三倍。</p>
+    <p><b>持續時間：</b>Kao 與 Yu 說，東太平洋型約 15 個月，中太平洋型約 8 個月。東太平洋型春季從沿岸開始；中太平洋型夏季開始，12–1 月最強。</p>
+    <p><b>形狀：</b>中太平洋型的暖區會向東北伸到墨西哥外海的副熱帶，呈 V 字形或馬蹄形（horseshoe pattern）。</p>
+    <p><b>Modoki 的意思：</b>日文古語，「相似但不同」。它是海溫距平的第二個 EOF 模態，占 12% 變異；第一個模態（傳統聖嬰）約 45%。</p>
+  </details>
+</div>
+
+<!-- ============ ② ============ -->
+<div class="card" id="s2">
+  <h2>② 怎麼判定是哪一型<span class="pg">Kug 第 3 節；Ashok 式 (1)</span></h2>
+  <p class="lead">兩篇論文各有一套量法。拉桿子，看判定怎麼變。</p>
+  <div class="ctrl" id="tab2">
+    <button class="chip on" data-k="kug">Kug：比 Niño-3 和 Niño-4</button>
+    <button class="chip" data-k="emi">Ashok：EMI 指數</button>
+  </div>
+
+  <div id="pn2k">
+    <div class="slider"><span>Niño-3（東）<b id="n3v">0.6</b> 個標準差</span><input type="range" id="n3" min="0" max="4" step="0.1" value="0.6"></div>
+    <div class="slider"><span>Niño-4（中）<b id="n4v">1.4</b> 個標準差</span><input type="range" id="n4" min="0" max="2.6" step="0.1" value="1.4"></div>
+  </div>
+  <div id="pn2e" hidden>
+    <div class="predict" data-id="p2" data-ans="2" data-exp="三區一樣暖時，EMI ＝ 0.6 − 0.3 − 0.3 ＝ 0。公式要的是「中間比兩邊暖」，不是「到處都暖」。">
+      <p><b>先猜再看：</b>如果西、中、東三區都暖 0.6°C，EMI 是多少？</p>
+      <div class="pb"><button>1.2</button><button>0.6</button><button>0</button></div>
+      <p class="watch" hidden>按下面的「三區一樣暖」。 <button class="chip rev">對答案</button></p>
+      <p class="res" hidden></p>
+    </div>
+    <div class="slider"><span>C 區（西）<b id="ecv">−0.4</b> °C</span><input type="range" id="ec" min="-1.5" max="2.5" step="0.1" value="-0.4"></div>
+    <div class="slider"><span>A 區（中）<b id="eav">0.8</b> °C</span><input type="range" id="ea" min="-1.5" max="2.5" step="0.1" value="0.8"></div>
+    <div class="slider"><span>B 區（東）<b id="ebv">−0.4</b> °C</span><input type="range" id="eb" min="-1.5" max="2.5" step="0.1" value="-0.4"></div>
+    <div class="ctrl" id="pre2">
+      <button class="chip" data-v="-0.4,0.8,-0.4">中間暖、兩邊冷</button>
+      <button class="chip" data-v="-0.3,0.6,2.0">東邊很暖</button>
+      <button class="chip" data-v="0.6,0.6,0.6">三區一樣暖</button>
+    </div>
+  </div>
+  <div class="stage"><canvas id="c2"></canvas></div>
+  <div class="status" id="st2"></div>
+
+  <div class="key">
+    <b>Kug：</b>先看 9 月到隔年 2 月，Niño-3 或 Niño-4 超過 1 個標準差才算事件。Niño-4 超過、Niño-3 沒超過＝暖池型。Niño-3 遠大於 Niño-4＝冷舌型。<br>
+    <b>Ashok：</b>EMI ＝ A − 0.5 × B − 0.5 × C。達到 0.7 個標準差（約 0.35°C）算典型。
+  </div>
+  <details class="more"><summary>看更多</summary>
+    <p><b>區域範圍：</b>Niño-3：5°S–5°N，150°–90°W。Niño-4：5°S–5°N，160°E–150°W。A：165°E–140°W，10°S–10°N。B：110°W–70°W，15°S–5°N。C：125°E–145°E，10°S–20°N。</p>
+    <p><b>Kug 的分組是定性的：</b>論文沒有給「混合型」的正式界線。圖上那條斜線是示意。混合型的最大距平在 120°–150°W。</p>
+    <p><b>年份：</b>冷舌型 1972–73、1976–77、1982–83、1997–98。暖池型 1977–78、1990–91、1994–95、2002–03、2004–05。混合型 1986–87、1987–88、1991–92。Ashok 的 Modoki 年：1986、1990、1991、1992、1994、2002、2004。</p>
+    <p><b>兩篇不完全一致：</b>1986、1991、1992 在 Ashok 是 Modoki 年，在 Kug 是混合型。</p>
+    <p><b>第三種量法：</b>Kao 與 Yu 先用迴歸去掉 Niño-1+2（或 Niño-4）指數的影響，再做 EOF，得到 CP（或 EP）指數。CP 指數和 EMI 的相關是 0.82。這個沒辦法用三根桿子算，所以沒有做成模擬。</p>
+  </details>
+</div>
+
+<!-- ============ ③ ============ -->
+<div class="card" id="s3">
+  <h2>③ 沿著赤道切一刀：海洋和大氣<span class="pg">Kug 圖 4–7；Kao 與 Yu 圖 8；Ashok 第 3.3 節</span></h2>
+  <p class="lead">上半是大氣，下半是海洋。虛線是平常的斜溫層：西邊深、東邊淺。</p>
+
+  <div class="predict" data-id="p3" data-ans="1" data-exp="Modoki 的上升支在中太平洋，東西兩側各有一個下沉支，所以是兩個距平環流胞。傳統聖嬰只有一個。">
+    <p><b>先猜再看：</b>中太平洋型（Modoki）的距平沃克環流有幾個胞？</p>
+    <div class="pb"><button>一個</button><button>兩個</button></div>
+    <p class="watch" hidden>按「中太平洋型」，看上半的箭頭。 <button class="chip rev">對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="ctrl" id="ty3">
+    <button class="chip on" data-t="no">平常</button>
+    <button class="chip" data-t="ep">東太平洋型</button>
+    <button class="chip" data-t="cp">中太平洋型</button>
+  </div>
+  <div class="stage"><canvas id="c3"></canvas></div>
+  <div class="legend">
+    <span><i style="border-color:#0f172a"></i>斜溫層</span>
+    <span><i class="d" style="border-color:#94a3b8"></i>平常的斜溫層</span>
+    <span>海裡的紅、藍＝次表層偏暖、偏冷</span>
+    <span>示意圖，深度和高度沒有照比例</span>
+  </div>
+  <div class="status" id="st3"></div>
+  <div class="key">
+    <b>東太平洋型：</b>整個海盆一起動。斜溫層東深西淺，像蹺蹺板。<br>
+    <b>中太平洋型：</b>只動中間。暖水很淺（約 100 公尺）。風從東西兩邊往中間吹。
+  </div>
+  <details class="more"><summary>看更多</summary>
+    <p><b>風：</b>冷舌型成熟期，中、東太平洋是強西風距平。暖池型的西風距平偏西（130°E–160°W），東太平洋反而是東風距平。</p>
+    <p><b>海平面：</b>Kug 等用海平面代表斜溫層深度。暖池型的海平面最大值在 150°W 附近，剛好是緯向風距平的節點。</p>
+    <p><b>次表層：</b>Kao 與 Yu 說，中太平洋型的溫度距平先出現在表層，再向下到約 100 公尺，在當地斜溫層（約 150–200 公尺）之上。</p>
+    <p><b>對大氣的效率：</b>冷舌型的海溫距平是暖池型的三倍，上升運動卻只有 1.5 倍。因為中太平洋本來就比較暖，同樣的距平更有效。</p>
+  </details>
+</div>
+
+<!-- ============ ④ ============ -->
+<div class="card" id="s4">
+  <h2>④ 為什麼會暖：兩種回饋<span class="pg">Kug 第 4 節</span></h2>
+  <p class="lead">混合層（海洋最上層）的溫度會變，是因為有東西把熱搬進來。兩型靠的搬法不同。</p>
+
+  <div class="predict" data-id="p4" data-ans="0" data-exp="平均海溫是西暖東冷。洋流距平向東，就把西邊的暖水搬過來，中太平洋變暖。">
+    <p><b>先猜再看：</b>洋流距平向<b>東</b>流，中太平洋的海溫會？</p>
+    <div class="pb"><button>變暖</button><button>變冷</button></div>
+    <p class="watch" hidden>把下面的桿子往右拉。 <button class="chip rev">對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="ctrl" id="tab4">
+    <button class="chip on" data-k="za">緯向平流回饋（中太平洋型的關鍵）</button>
+    <button class="chip" data-k="th">斜溫層回饋（東太平洋型的關鍵）</button>
+  </div>
+  <div class="slider" id="sl4a">
+    <span>洋流距平 u′ <b id="u4v">向東</b></span>
+    <input type="range" id="u4" min="-1" max="1" step="0.05" value="0.6">
+    <div class="ends"><span>← 向西（衰退期）</span><span>0</span><span>向東（發展期）→</span></div>
+  </div>
+  <div class="slider" id="sl4b" hidden>
+    <span>東太平洋斜溫層 <b id="h4v">比平常深</b></span>
+    <input type="range" id="h4" min="-1" max="1" step="0.05" value="0.6">
+    <div class="ends"><span>← 變淺</span><span>平常</span><span>變深 →</span></div>
+  </div>
+  <div class="stage"><canvas id="c4"></canvas></div>
+  <div class="status" id="st4"></div>
+  <div class="key">
+    <b>緯向平流回饋：</b>−u′ ∂T̄/∂x。距平洋流搬平均海溫。<br>
+    <b>斜溫層回饋：</b>−w̄ ∂T′/∂z。平均湧升搬次表層的溫度距平。
+  </div>
+  <details class="more"><summary>看更多</summary>
+    <p><b>Kug 等算了什麼：</b>只對暖池型的 4 次事件算了混合層（上層 50 公尺）熱收支。緯向平流回饋和海溫變化同步、大小相當，發展和衰退都靠它。垂直平流一直是增暖，但比較小，作者推測是因為中太平洋混合層較深。</p>
+    <p><b>冷舌型：</b>這篇沒有算。作者引用前人研究：平均湧升造成的垂直平流在發展和衰退期都占主導。</p>
+    <p><b>三篇說法不完全一樣：</b>Ashok 等把 Modoki 的增暖歸因於次表層過程（風在中太平洋輻合，斜溫層加深）。Kao 與 Yu 說中太平洋型和斜溫層關係小，可能更受大氣強迫影響。機制還沒有定論。</p>
+  </details>
+</div>
+
+<!-- ============ ⑤ ============ -->
+<div class="card" id="s5">
+  <h2>⑤ 之後會不會變成反聖嬰：充放電<span class="pg">Kug 圖 7、8；Kao 與 Yu 圖 8</span></h2>
+  <p class="lead">聖嬰高峰後，赤道的熱會不會被「放電」到赤道外，決定了接下來的走向。拉桿子改海平面最高點的位置。</p>
+
+  <div class="predict" data-id="p5" data-ans="1" data-exp="最高點在中間時，西半邊把熱往赤道外送，東半邊把熱往赤道送回來。兩邊抵銷，放電沒效率。">
+    <p><b>先猜再看：</b>海平面最高點在中太平洋（150°W）時，赤道的熱放得掉嗎？</p>
+    <div class="pb"><button>放得掉，而且更快</button><button>放不太掉</button></div>
+    <p class="watch" hidden>把桿子拉到最左邊，看上圖兩邊的箭頭方向。 <button class="chip rev">對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="slider">
+    <span>海平面最高點的位置 <b id="p5v">東邊界</b></span>
+    <input type="range" id="p5" min="210" max="280" step="1" value="280">
+    <div class="ends"><span>← 150°W（暖池型）</span><span>120°W</span><span>東邊界（冷舌型）→</span></div>
+  </div>
+  <div class="ctrl" id="pre5">
+    <button class="chip on" data-p="280">冷舌型</button>
+    <button class="chip" data-p="210">暖池型</button>
+    <button class="chip" id="play5">重播</button>
+  </div>
+  <div class="stage"><canvas id="c5"></canvas></div>
+  <div class="count">
+    <div><small>放電效率（示意）</small><b id="r5e">100%</b></div>
+    <div><small>高峰後赤道熱含量最低</small><b id="r5h">−</b></div>
+    <div><small>接著的最低海溫距平</small><b id="r5t">−</b></div>
+  </div>
+  <div class="status" id="st5"></div>
+  <div class="key">
+    <b>冷舌型：</b>海平面一路向東升高。熱被大量送到赤道外，熱含量變負，接著反聖嬰。<br>
+    <b>暖池型：</b>最高點在中間，兩邊輸送互相抵銷。熱含量不會變負，很少接著冷事件。
+  </div>
+  <details class="more"><summary>看更多（這個模型怎麼算）</summary>
+    <p><b>上圖：</b>照 Kug 等的說法畫。海平面向東升高的地方，地轉流把熱送往赤道外；向東降低的地方，送往赤道。</p>
+    <p><b>下圖是概念模型，不是論文的計算：</b>用充電振盪子（recharge oscillator，Jin 1997）的最簡形式，兩條式子：dT/dt ＝ −cT ＋ γh，dh/dt ＝ −rh − αεT。T 是海溫距平，h 是赤道熱含量，ε 是放電效率。ε 由上圖「往外的長度減往內的長度」決定。參數是為了看趨勢選的示意值。</p>
+    <p><b>模型沒有的：</b>暖池型真正快速消失，是靠洋流距平轉向西的冷平流（第 ④ 段）。這個模型裡沒有那一項。</p>
+    <p><b>Kao 與 Yu 的說法：</b>東太平洋型成熟後，西太平洋的次表層距平沿斜溫層向東傳，在東邊浮出，使位相反轉，符合延遲振盪子理論（delayed-oscillator theory）。中太平洋型看不到位相反轉。所以東太平洋型像循環，中太平洋型像一次事件。</p>
+  </details>
+</div>
+
+<!-- ============ ⑥ ============ -->
+<div class="card" id="s6">
+  <h2>⑥ 影響和背景<span class="pg">Ashok 第 4、5 節；Kao 與 Yu 第 5 節</span></h2>
+  <p class="lead">暖中心換位置，遠方的天氣也跟著變。點一個地區，看兩型差在哪。</p>
+  <div class="ctrl" id="rg6"></div>
+  <div class="status" id="st6"></div>
+  <div class="key">
+    <b>日本夏季：</b>Modoki 偏乾偏暖，傳統聖嬰偏涼偏濕，正好相反。<br>
+    <b>近年變多：</b>1979 年後赤道東風減弱，斜溫層變平。Ashok 等認為這「似乎是」原因。
+  </div>
+  <details class="more"><summary>看更多</summary>
+    <p><b>時間尺度：</b>EMI 有約 4 年和約 12 年兩種訊號。Kao 與 Yu 說東太平洋型的週期在 1976/77 年前約 2 年、之後約 4 年；中太平洋型約 2 年。</p>
+    <p><b>反聖嬰分得出兩型嗎：</b>Kug 等說不容易，因為傳統反聖嬰本來就偏西。</p>
+    <p><b>還沒解決的問題：</b>為什麼近年中太平洋型變多，Kug 等說「還不清楚」。Kao 與 Yu 說還不能確定是兩個不同的模態，也可能是同一套動力的非線性表現。</p>
+    <div class="sup"><span class="sl">補充（三篇論文沒寫）</span>2015 年的回顧（Capotondi 等）主張，把 ENSO 多樣性看成「連續的變化加上顯眼的極端」，比截然兩型更合適；較強的聖嬰暖中心偏東。<br><small>來源：NOAA 物理科學實驗室 2015 年研究介紹：<a href="https://psl.noaa.gov/news/2015/072815.html" target="_blank" rel="noopener">psl.noaa.gov/news/2015/072815.html</a></small></div>
+  </details>
+</div>
+
+<!-- ============ ⑦ ============ -->
+<div class="card" id="s7">
+  <h2>⑦ 考考你</h2>
+  <p class="lead">情境題，一回 10 題。答錯會說可能哪裡想錯。不確定就勾「用猜的」。</p>
+  <div id="quiz"></div>
+</div>
+
+<div class="card" id="s8">
+  <h2>⑧ 我的弱點和錯題本</h2>
+  <div id="ana"></div>
+</div>
+<button id="backBtn" hidden>↩ 回到題目</button>
+
+<div class="card" id="sx">
+  <h2>用詞和來源</h2>
+  <details class="more"><summary>名詞對照（中英）</summary>
+  <div class="tw"><table>
+    <tr><th>中文</th><th>原文</th></tr>
+    <tr><td>聖嬰／反聖嬰</td><td>El Niño / La Niña</td></tr>
+    <tr><td>海表溫度距平</td><td>sea surface temperature anomaly (SSTA)</td></tr>
+    <tr><td>冷舌／暖池</td><td>cold tongue / warm pool</td></tr>
+    <tr><td>斜溫層</td><td>thermocline</td></tr>
+    <tr><td>混合層</td><td>mixed layer</td></tr>
+    <tr><td>沃克環流</td><td>Walker circulation</td></tr>
+    <tr><td>經驗正交函數</td><td>empirical orthogonal function (EOF)</td></tr>
+    <tr><td>緯向平流回饋</td><td>zonal advective feedback</td></tr>
+    <tr><td>斜溫層回饋</td><td>thermocline feedback</td></tr>
+    <tr><td>充放電</td><td>recharge–discharge</td></tr>
+    <tr><td>充電振盪子／延遲振盪子</td><td>recharge oscillator / delayed oscillator</td></tr>
+    <tr><td>熱含量</td><td>heat content</td></tr>
+    <tr><td>遙相關</td><td>teleconnection</td></tr>
+  </table></div>
+  </details>
+  <details class="more"><summary>資料來源和模擬怎麼做的</summary>
+  <ul class="src">
+    <li>Ashok, K., S. K. Behera, S. A. Rao, H. Weng, T. Yamagata (2007), El Niño Modoki and its possible teleconnection, <i>J. Geophys. Res.</i>, 112, C11007.</li>
+    <li>Kug, J.-S., F.-F. Jin, S.-I. An (2009), Two types of El Niño events: Cold tongue El Niño and warm pool El Niño, <i>J. Climate</i>, 22, 1499–1515.</li>
+    <li>Kao, H.-Y., J.-Y. Yu (2009), Contrasting eastern-Pacific and central-Pacific types of ENSO, <i>J. Climate</i>, 22, 615–632.</li>
+    <li>補充框：NOAA 物理科學實驗室對 Capotondi 等（2015）“Understanding ENSO Diversity” 的介紹：<a href="https://psl.noaa.gov/news/2015/072815.html" target="_blank" rel="noopener">連結</a>。</li>
+  </ul>
+  <p style="font-size:.86rem;color:var(--sub)">第 ①③ 段的圖是照論文文字和圖的型態重畫的示意，數值不是觀測值，海岸線也是簡化的。第 ② 段照論文的定義計算。第 ④ 段是示意動畫。第 ⑤ 段下半是概念模型，參數是示意值。</p>
+  </details>
+</div>
+
+<footer>大氣科學／海洋科學自學教材 · 兩種聖嬰<br>依 Ashok 等（2007）、Kug 等（2009）、Kao 與 Yu（2009）三篇論文編寫，圖與文字為原創示意。作答紀錄只存在這台裝置的瀏覽器。</footer>
+</div>
+
+<script>
+// ===== 學習紀錄（存在此瀏覽器的 localStorage，供「學習紀錄」頁面讀取）=====
+const LOG_KEY = "study_log_v1", CH = "大氣科學 兩種聖嬰";
+function logEv(ev){
+  try{
+    const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    a.push(Object.assign({ t: Date.now(), ch: CH }, ev));
+    localStorage.setItem(LOG_KEY, JSON.stringify(a));
+  }catch(e){}
+}
+// 上傳網址不寫在教材裡；在「學習紀錄」頁設定一次，存於此瀏覽器。
+let CLOUD_URL = "";
+try{ CLOUD_URL = localStorage.getItem("cloud_url_v1") || ""; }catch(e){}
+function cloudSend(row){
+  if(!CLOUD_URL) return;
+  const body = JSON.stringify(Object.assign({ ch: CH }, row));
+  try{ navigator.sendBeacon(CLOUD_URL, new Blob([body], { type: "text/plain" })); }
+  catch(e){ try{ fetch(CLOUD_URL, { method: "POST", mode: "no-cors", body }); }catch(_){} }
+}
+let studySec = 0, pracCount = 0, pracOk = 0;
+(function(){
+  const vid = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  logEv({ type: "visit", vid, min: 0 });
+  setInterval(()=>{
+    if(document.visibilityState !== "visible") return;
+    studySec += 30;
+    try{
+      const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      const v = a.find(e => e.vid === vid);
+      if(v){ v.min = Math.round(studySec / 6) / 10; localStorage.setItem(LOG_KEY, JSON.stringify(a)); }
+    }catch(e){}
+  }, 30000);
+})();
+window.addEventListener("pagehide", ()=>{
+  const min = Math.round(studySec / 6) / 10;
+  if(min < 0.5 && pracCount === 0) return;
+  cloudSend({ type: "念書時段", detail: `停留 ${min} 分鐘、練習 ${pracCount} 題、答對 ${pracOk} 題`, score: "" });
+  studySec = 0; pracCount = 0; pracOk = 0;
+});
+
+// ===== 共用工具 =====
+const $ = id => document.getElementById(id);
+const FONT = '"Microsoft JhengHei","PingFang TC",system-ui,sans-serif';
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const rnd = (a,b) => a + Math.random()*(b-a);
+const TAU = Math.PI*2;
+const scenes = [];
+function scene(id, W, H, draw){
+  const cv = $(id), ctx = cv.getContext("2d");
+  function fit(){
+    const w = cv.clientWidth || 600, dpr = window.devicePixelRatio || 1;
+    cv.style.height = (w*H/W) + "px";
+    cv.width = Math.round(w*dpr); cv.height = Math.round(w*H/W*dpr);
+    ctx.setTransform(cv.width/W, 0, 0, cv.width/W, 0, 0);
+    ctx.fs = clamp(500/w, 1, 1.35);
+  }
+  fit(); window.addEventListener("resize", fit);
+  const s = { cv, ctx, draw, vis:true };
+  if("IntersectionObserver" in window){
+    s.vis = false;
+    new IntersectionObserver(es => es.forEach(e => s.vis = e.isIntersecting), { rootMargin:"80px" }).observe(cv);
+  }
+  scenes.push(s); return ctx;
+}
+function txt(c, s, x, y, o){
+  o = o || {};
+  c.font = `${o.b ? "bold " : ""}${(o.size||13)*c.fs}px ${FONT}`;
+  c.textAlign = o.al || "center"; c.textBaseline = o.bl || "middle";
+  if(o.halo){ c.lineWidth = 4; c.strokeStyle = o.halo; c.lineJoin = "round"; c.strokeText(s, x, y); }
+  c.fillStyle = o.col || "#1f2937"; c.fillText(s, x, y);
+}
+function arrow(c, x1, y1, x2, y2, col, w, hd){
+  const a = Math.atan2(y2-y1, x2-x1); hd = hd || 9;
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w || 2; c.lineCap = "round";
+  c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2 - Math.cos(a)*hd*.6, y2 - Math.sin(a)*hd*.6); c.stroke();
+  c.beginPath(); c.moveTo(x2,y2); c.lineTo(x2 - Math.cos(a-.42)*hd, y2 - Math.sin(a-.42)*hd); c.lineTo(x2 - Math.cos(a+.42)*hd, y2 - Math.sin(a+.42)*hd); c.closePath(); c.fill();
+}
+// 會動的小線：跟著風場走的示蹤粒子
+function particles(n, B, vel){
+  const ps = [];
+  const spawn = p => { const q = B.spawn ? B.spawn() : [rnd(B.x0,B.x1), rnd(B.y0,B.y1)]; p.x = q[0]; p.y = q[1]; p.tr = []; p.age = 0; p.life = rnd(1.8, 4.4); };
+  for(let i=0;i<n;i++){ const p = {}; spawn(p); p.age = rnd(0, p.life); ps.push(p); }
+  return {
+    step(dt){
+      for(const p of ps){
+        const v = vel(p.x, p.y); p.tr.push(p.x, p.y); if(p.tr.length > 26) p.tr.splice(0, 2);
+        p.x += v[0]*dt; p.y += v[1]*dt; p.age += dt;
+        if(p.age > p.life || p.x < B.x0-.1 || p.x > B.x1+.1 || p.y < B.y0-.1 || p.y > B.y1+.1 || (B.dead && B.dead(p.x,p.y))) spawn(p);
+      }
+    },
+    draw(c, P, rgb){
+      c.lineCap = "round";
+      for(let k=0;k<3;k++){
+        c.beginPath();
+        for(const p of ps){
+          const t = p.tr, M = t.length/2 + 1; if(M < 3) continue;
+          const i0 = Math.floor((M-1)*k/3), i1 = Math.floor((M-1)*(k+1)/3); if(i1 <= i0) continue;
+          const pt = i => i < M-1 ? P(t[i*2], t[i*2+1]) : P(p.x, p.y);
+          let a = pt(i0); c.moveTo(a[0], a[1]);
+          for(let i=i0+1;i<=i1;i++){ a = pt(i); c.lineTo(a[0], a[1]); }
+        }
+        c.strokeStyle = `rgba(${rgb},${[.16,.38,.72][k]})`; c.lineWidth = [1,1.4,1.9][k]; c.stroke();
+      }
+      c.fillStyle = `rgba(${rgb},.9)`; c.beginPath();
+      for(const p of ps){ if(p.tr.length < 6) continue; const a = P(p.x, p.y); c.moveTo(a[0]+2, a[1]); c.arc(a[0], a[1], 2, 0, TAU); }
+      c.fill();
+    },
+    reset(){ ps.forEach(p => { spawn(p); p.age = rnd(0, p.life); }); }
+  };
+}
+// 等值線（marching squares），回傳每個 level 的線段陣列
+function contourSegs(f, x0, x1, y0, y1, nx, ny, levels){
+  const dx = (x1-x0)/nx, dy = (y1-y0)/ny, N = nx+1, v = new Float32Array(N*(ny+1));
+  for(let j=0;j<=ny;j++) for(let i=0;i<=nx;i++) v[j*N+i] = f(x0+i*dx, y0+j*dy);
+  return levels.map(L => {
+    const s = [];
+    for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){
+      const a = v[j*N+i], b = v[j*N+i+1], d = v[(j+1)*N+i], e = v[(j+1)*N+i+1], x = x0+i*dx, y = y0+j*dy, p = [];
+      if((a<L) !== (b<L)) p.push(x+(L-a)/(b-a)*dx, y);
+      if((b<L) !== (e<L)) p.push(x+dx, y+(L-b)/(e-b)*dy);
+      if((d<L) !== (e<L)) p.push(x+(L-d)/(e-d)*dx, y+dy);
+      if((a<L) !== (d<L)) p.push(x, y+(L-a)/(d-a)*dy);
+      if(p.length >= 4) s.push(p[0],p[1],p[2],p[3]);
+      if(p.length === 8) s.push(p[4],p[5],p[6],p[7]);
+    }
+    return s;
+  });
+}
+function drawSegs(c, P, s){
+  c.beginPath();
+  for(let i=0;i<s.length;i+=4){ const a = P(s[i],s[i+1]), b = P(s[i+2],s[i+3]); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); }
+  c.stroke();
+}
+const isoCol = k => { const t = (k+3)/6; return `rgb(${Math.round(29+(190-29)*t)},${Math.round(78+(30-78)*t)},${Math.round(216+(45-216)*t)})`; };
+const SUBS = ["T₀","T₀+1","T₀+2","T₀+3","T₀+4","T₀+5","T₀+6"];
+// 畫等溫線。溫度 T = −(g·x)：g 指向冷的那邊。七條線 T = −3…3，標成 T₀…T₀+6
+function drawIso(c, P, sc, g, o){
+  const G = Math.hypot(g[0], g[1]), n = [g[0]/G, g[1]/G], t = [-n[1], n[0]], L = 4;
+  if(o.fill){
+    const a = P(-n[0]*3.7/G, -n[1]*3.7/G), b = P(n[0]*3.7/G, n[1]*3.7/G);
+    const gr = c.createLinearGradient(a[0], a[1], b[0], b[1]);
+    gr.addColorStop(0, "#f5ac9c"); gr.addColorStop(.5, "#fbf4e2"); gr.addColorStop(1, "#a3c4f3");
+    c.fillStyle = gr; c.fillRect(0, 0, o.W, o.H);
+  }
+  const gap = sc/G; // 相鄰等溫線的像素距離
+  c.save(); c.setLineDash([8,5]); c.lineWidth = 1.8;
+  for(let k=-3;k<=3;k++){
+    const s = k/G, x = n[0]*s, y = n[1]*s; // T = −k 在 n·x = k/G；k 越大越冷
+    const a = P(x - t[0]*L, y - t[1]*L), b = P(x + t[0]*L, y + t[1]*L);
+    c.strokeStyle = isoCol(-k); c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke();
+  }
+  c.restore();
+  if(o.labels){
+    const every = gap >= 15*c.fs ? 1 : gap >= 7*c.fs ? 3 : 0;
+    for(let k=-3;k<=3;k++){
+      if(!every || (k+3) % every) continue;
+      const s = k/G, x = n[0]*s, y = n[1]*s; let lx, ly;
+      if(Math.abs(t[0]) > .5){ const u = (o.lx - x)/t[0]; lx = o.lx; ly = y + t[1]*u; }
+      else { const u = (o.ly - y)/t[1]; ly = o.ly; lx = x + t[0]*u; }
+      if(Math.abs(lx) > o.rx || Math.abs(ly) > o.ry) continue;
+      const q = P(lx, ly); txt(c, SUBS[3-k], q[0], q[1], { size:12, b:1, col:isoCol(-k), halo:"rgba(255,255,255,.85)" });
+    }
+  }
+  return gap;
+}
+function chips(sel, attr, fn){
+  const bs = [...document.querySelectorAll(sel)];
+  bs.forEach(b => b.addEventListener("click", ()=>{ bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); fn(b.dataset[attr], b); }));
+  return bs;
+}
+
+// ===== 共用：海溫距平的示意場（照論文描述的型態重畫，不是觀測資料）=====
+const G2 = (lon,lat,a,b,sx,sy) => Math.exp(-((lon-a)*(lon-a)/(2*sx*sx) + (lat-b)*(lat-b)/(2*sy*sy)));
+const AMP = { ep:[.5,.82,1,.6], cp:[.4,.72,1,.18], mo:[.75,.9,1,.45] };
+const lerpA = (a,t) => { const i = Math.min(a.length-2, Math.floor(t)), f = t - i; return a[i] + (a[i+1]-a[i])*f; };
+function sstField(type, t, lon, lat){
+  const k = lerpA(AMP[type], t);
+  if(type === "ep"){
+    const Ld = lerpA([16,32,52,48], t), d = 281 - lon, sy = 5.5 + Math.max(0,d)*.02;
+    const tongue = d < 0 ? 0 : Math.exp(-d/Ld)*Math.exp(-(lat+1)*(lat+1)/(2*sy*sy));
+    return k*(2.7*tongue + .9*G2(lon,lat,279,-7,6,7)) - (.2 + .12*t)*(.9*G2(lon,lat,150,9,20,9) + .8*G2(lon,lat,156,-13,20,8));
+  }
+  if(type === "cp") return k*(1.0*G2(lon,lat,193,0,24,7) + .5*G2(lon,lat,226,15,22,7) + .3*G2(lon,lat,222,-13,18,6)) - .28*k*G2(lon,lat,279,-3,7,6) - .3*k*G2(lon,lat,140,8,13,8);
+  return k*(1.0*G2(lon,lat,195,0,26,8) + .5*G2(lon,lat,232,16,22,7) + .45*G2(lon,lat,232,-16,22,7)) - .8*k*G2(lon,lat,272,-3,13,6) - .6*k*G2(lon,lat,136,4,11,10);
+}
+function sstRGB(v){ // 距平 → 顏色（紅暖藍冷）
+  const base = [236,243,250];
+  let c, a;
+  if(v >= 0){ c = [200,30,35]; a = Math.pow(clamp(v/2.2,0,1), .65); }
+  else { c = [30,80,200]; a = Math.pow(clamp(-v/.8,0,1), .75); }
+  return [base[0]+(c[0]-base[0])*a, base[1]+(c[1]-base[1])*a, base[2]+(c[2]-base[2])*a];
+}
+const lonLab = l => l === 180 ? "180°" : l < 180 ? l + "°E" : (360-l) + "°W";
+
+// ===================== ① 型態地圖 =====================
+(function(){
+  const W = 640, H = 296, X0 = 26, X1 = 626, LON0 = 118, LON1 = 292, Y0 = 12, LAT1 = 32, kx = (X1-X0)/(LON1-LON0), MH = 64*kx;
+  const P = (lon,lat) => [X0 + (lon-LON0)*kx, Y0 + (LAT1-lat)*kx];
+  const LAND = [
+    [[243,32],[246,28],[250,23],[254,20],[258,17.5],[264,15.5],[270,13],[274,10],[277,8],[280,8.8],[282.5,5],[281,1],[279.2,-2],[278.8,-5],[281,-8],[283.5,-13],[286,-16],[289.5,-18.5],[289,-25],[288.7,-32],[292,-32],[292,32]],
+    [[118,32],[121.8,32],[122,30],[120.5,27],[119,25],[118,24]],
+    [[118,-20],[122,-18],[126,-14],[130,-11.5],[136.5,-12],[136,-15],[140,-17.5],[142,-11],[145.5,-15],[146.5,-19],[150,-22.5],[153,-25.5],[153.5,-30],[152.5,-32],[118,-32]]
+  ];
+  const ISL = [[121,23.7,.8,1.6],[121.5,16.5,1.6,2.6],[123.5,11.5,1.5,1.5],[125,8,2,1.8],[121,-2,1.6,3],[141,-5.5,9.5,2.6],[204.5,20,.8,.6]];
+  const GW = 150, GH = 56, off = document.createElement("canvas"); off.width = GW; off.height = GH;
+  const octx = off.getContext("2d"), img = octx.createImageData(GW, GH);
+  let type = "ep", t = 2, run = false, dirty = true;
+  const SEAS = ["當年夏季","秋季","冬季（高峰）","隔年春季"];
+  const TXT = {
+    ep:["從南美沿岸開始變暖。","暖舌沿赤道向西伸。","高峰：最暖在東邊界附近，很強。西太平洋偏冷。","到春天還看得到。"],
+    cp:["換日線附近開始變暖。","原地慢慢增強，幾乎不移動。","高峰：侷限在中太平洋，比較弱。","一季之內就快速減弱。"],
+    mo:["中間暖，東西兩側冷。","三極型態持續。","夏到冬之間的某一季達到高峰。","減弱。"] };
+  const NAME = { ep:"東太平洋型", cp:"中太平洋型", mo:"Modoki 三極" };
+  function paint(){
+    const i = Math.min(3, Math.round(t));
+    $("t1v").textContent = SEAS[i]; $("t1").value = t;
+    $("st1").innerHTML = `<b>${NAME[type]}・${SEAS[i]}：</b>${TXT[type][i]}`; dirty = true;
+  }
+  function render(){
+    for(let j=0;j<GH;j++) for(let i=0;i<GW;i++){
+      const lon = LON0 + (i+.5)/GW*(LON1-LON0), lat = LAT1 - (j+.5)/GH*64, c = sstRGB(sstField(type, t, lon, lat)), k = (j*GW+i)*4;
+      img.data[k] = c[0]; img.data[k+1] = c[1]; img.data[k+2] = c[2]; img.data[k+3] = 255;
+    }
+    octx.putImageData(img, 0, 0); dirty = false;
+  }
+  chips("#ty1 .chip", "t", v => { type = v; paint(); });
+  $("t1").addEventListener("input", e => { t = +e.target.value; run = false; $("play1").textContent = "播放"; paint(); });
+  $("play1").addEventListener("click", ()=>{ run = !run; if(run) t = 0; $("play1").textContent = run ? "暫停" : "播放"; paint(); });
+  ["bx1n","bx1e"].forEach(id => $(id).addEventListener("change", ()=>{ dirty = true; }));
+  paint();
+  function box(c, a, b, s, n, col, lab, dy){
+    const p = P(a, n), q = P(b, s); c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(p[0], p[1], q[0]-p[0], q[1]-p[1]);
+    txt(c, lab, (p[0]+q[0])/2, dy ? q[1] - 10 : p[1] - 8, { size:11.5, b:1, col, halo:"rgba(255,255,255,.9)" });
+  }
+  scene("c1", W, H, (c, dt) => {
+    if(run){ t = Math.min(3, t + dt*.55); if(t >= 3){ run = false; $("play1").textContent = "播放"; } paint(); }
+    if(dirty) render();
+    c.clearRect(0,0,W,H); c.imageSmoothingEnabled = true; c.drawImage(off, X0, Y0, X1-X0, MH);
+    c.fillStyle = "#d9d2c3"; c.strokeStyle = "#a89f8c"; c.lineWidth = 1;
+    for(const poly of LAND){ c.beginPath(); poly.forEach((q,i) => { const a = P(q[0],q[1]); i ? c.lineTo(a[0],a[1]) : c.moveTo(a[0],a[1]); }); c.closePath(); c.fill(); c.stroke(); }
+    for(const e of ISL){ const a = P(e[0],e[1]); c.beginPath(); c.ellipse(a[0], a[1], e[2]*kx, e[3]*kx, 0, 0, TAU); c.fill(); c.stroke(); }
+    c.strokeStyle = "rgba(71,85,105,.5)"; c.lineWidth = 1; c.setLineDash([5,5]);
+    let a = P(LON0,0), b = P(LON1,0); c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke();
+    a = P(180,LAT1); b = P(180,-32); c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = "#94a3b8"; c.strokeRect(X0, Y0, X1-X0, MH);
+    txt(c, "澳洲", P(133,-25)[0], P(133,-25)[1], { size:11, col:"#6b5a36" }); txt(c, "南美", P(288.5,-9)[0], P(288.5,-9)[1], { size:10, col:"#6b5a36" });
+    txt(c, "墨西哥", P(262,22)[0], P(262,22)[1], { size:10, col:"#6b5a36" }); txt(c, "換日線", P(180,29)[0]+4, P(180,29)[1], { size:10, col:"#475569", al:"left" });
+    txt(c, "赤道", X0+4, P(0,0)[1]-7, { size:10, col:"#475569", al:"left" });
+    for(const l of [150,180,210,240,270]){ const q = P(l,-32); txt(c, lonLab(l), q[0], q[1]+11, { size:10.5, col:"#475569" }); }
+    if($("bx1n").checked){ box(c, 160, 210, -5, 5, "#0f766e", "Niño-4"); box(c, 210, 270, -5, 5, "#7c2d12", "Niño-3"); }
+    if($("bx1e").checked){ box(c, 165, 220, -10, 10, "#6d28d9", "A", 12); box(c, 250, 290, -15, 5, "#6d28d9", "B", 12); box(c, 125, 145, -10, 20, "#6d28d9", "C", 12); }
+    // 色標
+    const cy = Y0 + MH + 26;
+    for(let i=0;i<120;i++){ const v = -0.8 + 3.0*i/119, col = sstRGB(v); c.fillStyle = `rgb(${col[0]|0},${col[1]|0},${col[2]|0})`; c.fillRect(230 + i*1.5, cy, 1.6, 9); }
+    c.strokeStyle = "#94a3b8"; c.strokeRect(230, cy, 180, 9);
+    txt(c, "偏冷", 222, cy+5, { size:10.5, col:"#1d4ed8", al:"right" }); txt(c, "偏暖", 418, cy+5, { size:10.5, col:"#b91c1c", al:"left" });
+    txt(c, "示意圖：型態照論文描述重畫，不是觀測值", W-8, cy+5, { size:10, col:"#6b7280", al:"right" });
+  });
+})();
+
+// ===================== ② 判定器 =====================
+(function(){
+  const W = 640, H = 330; let tab = "kug";
+  const st = { n3:.6, n4:1.4, c:-.4, a:.8, b:-.4 };
+  const f1 = v => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+  function upd(){
+    $("n3v").textContent = st.n3.toFixed(1); $("n4v").textContent = st.n4.toFixed(1);
+    $("ecv").textContent = f1(st.c); $("eav").textContent = f1(st.a); $("ebv").textContent = f1(st.b);
+    let h;
+    if(tab === "kug"){
+      const x = st.n3, y = st.n4;
+      if(x <= 1 && y <= 1) h = "<b>不算事件：</b>Niño-3 和 Niño-4 都沒有超過 1 個標準差。";
+      else if(x <= 1) h = "<b>暖池型（WP）：</b>Niño-4 超過 1 個標準差，Niño-3 沒有。";
+      else if(y <= 1 || x >= 1.6*y) h = "<b>冷舌型（CT）：</b>Niño-3 遠大於 Niño-4。";
+      else h = "<b>混合型：</b>兩個都超過，大小接近。論文沒有給正式界線，圖上的斜線是示意。";
+    } else {
+      const e = st.a - .5*st.b - .5*st.c;
+      h = `EMI ＝ ${f1(st.a)} − 0.5 × (${f1(st.b)}) − 0.5 × (${f1(st.c)}) ＝ <b>${f1(e)}</b>°C。` +
+        (e >= .35 ? "達到典型聖嬰 Modoki 的門檻。" : e <= -.35 ? "負的而且超過門檻：反聖嬰 Modoki 那一邊。" : "沒有達到門檻（約 0.35°C）。");
+    }
+    $("st2").innerHTML = h;
+  }
+  chips("#tab2 .chip", "k", v => { tab = v; $("pn2k").hidden = v !== "kug"; $("pn2e").hidden = v !== "emi"; upd(); });
+  [["n3","n3"],["n4","n4"],["ec","c"],["ea","a"],["eb","b"]].forEach(q => $(q[0]).addEventListener("input", e => { st[q[1]] = +e.target.value; upd(); }));
+  document.querySelectorAll("#pre2 .chip").forEach(b => b.addEventListener("click", ()=>{ const v = b.dataset.v.split(",").map(Number); st.c = v[0]; st.a = v[1]; st.b = v[2]; $("ec").value = v[0]; $("ea").value = v[1]; $("eb").value = v[2]; upd(); }));
+  upd();
+  scene("c2", W, H, c => {
+    c.clearRect(0,0,W,H); c.fillStyle = "#fff"; c.fillRect(0,0,W,H);
+    if(tab === "kug"){
+      const ox = 70, oy = 288, sx = 132, sy = 100, X = v => ox + v*sx, Y = v => oy - v*sy;
+      const poly = (pts, col) => { c.fillStyle = col; c.beginPath(); pts.forEach((q,i) => i ? c.lineTo(X(q[0]),Y(q[1])) : c.moveTo(X(q[0]),Y(q[1]))); c.closePath(); c.fill(); };
+      poly([[0,0],[1,0],[1,1],[0,1]], "#eef1f5"); poly([[0,1],[1,1],[1,2.6],[0,2.6]], "#fde3c2");
+      poly([[1,0],[4,0],[4,2.5],[1.6,1],[1,1]], "#f8c9c4"); poly([[1,1],[1.6,1],[4,2.5],[4,2.6],[1,2.6]], "#e3d6f5");
+      c.strokeStyle = "#7c3aed"; c.setLineDash([6,5]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(1.6),Y(1)); c.lineTo(X(4),Y(2.5)); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = "#475569"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(1),Y(0)); c.lineTo(X(1),Y(2.6)); c.moveTo(X(0),Y(1)); c.lineTo(X(4),Y(1)); c.stroke();
+      c.strokeStyle = "#1f2937"; c.lineWidth = 2; c.beginPath(); c.moveTo(X(0),Y(2.6)); c.lineTo(X(0),Y(0)); c.lineTo(X(4),Y(0)); c.stroke();
+      for(let v=0;v<=4;v++) txt(c, v+"", X(v), oy+12, { size:11, col:"#475569" });
+      for(let v=0;v<=2;v++) txt(c, v+"", ox-10, Y(v), { size:11, col:"#475569" });
+      txt(c, "Niño-3（東）的標準化海溫距平 →", X(2), oy+30, { size:12, col:"#1f2937" });
+      c.save(); c.translate(22, Y(1.3)); c.rotate(-Math.PI/2); txt(c, "Niño-4（中）→", 0, 0, { size:12, col:"#1f2937" }); c.restore();
+      txt(c, "不算事件", X(.5), Y(.5), { size:12, col:"#64748b" }); txt(c, "暖池型 WP", X(.5), Y(1.9), { size:13, b:1, col:"#b45309" });
+      txt(c, "冷舌型 CT", X(2.9), Y(.6), { size:13, b:1, col:"#b91c1c" }); txt(c, "混合型", X(2.1), Y(2.1), { size:13, b:1, col:"#6d28d9" });
+      txt(c, "示意界線", X(3.3), Y(2.0)+16, { size:10.5, col:"#7c3aed" });
+      c.fillStyle = "#facc15"; c.strokeStyle = "#1f2937"; c.lineWidth = 2.5; c.beginPath(); c.arc(X(st.n3), Y(st.n4), 9, 0, TAU); c.fill(); c.stroke();
+    } else {
+      const base = 150, k = 44, cols = [["C 區（西）", st.c, 130],["A 區（中）", st.a, 320],["B 區（東）", st.b, 510]];
+      c.strokeStyle = "#94a3b8"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(40, base); c.lineTo(600, base); c.stroke();
+      txt(c, "0°C", 34, base, { size:10.5, col:"#64748b", al:"right" });
+      for(const q of cols){
+        const h = q[1]*k; c.fillStyle = q[1] >= 0 ? "#e25b52" : "#4f7fd6"; c.fillRect(q[2]-34, h >= 0 ? base-h : base, 68, Math.abs(h));
+        txt(c, q[0], q[2], 18, { size:13, b:1, col:"#6d28d9" }); txt(c, f1(q[1]) + "°C", q[2], h >= 0 ? base-h-11 : base-h+12, { size:13, b:1 });
+      }
+      txt(c, "× (−0.5)", 130, 36, { size:11.5, col:"#475569" }); txt(c, "× 1", 320, 36, { size:11.5, col:"#475569" }); txt(c, "× (−0.5)", 510, 36, { size:11.5, col:"#475569" });
+      const e = st.a - .5*st.b - .5*st.c, gy = 285, X = v => 320 + v*95;
+      c.fillStyle = "#f1f5f9"; c.fillRect(X(-2.6), gy-9, X(3)-X(-2.6), 18);
+      c.fillStyle = "#ede9fe"; c.fillRect(X(.35), gy-9, X(3)-X(.35), 18);
+      c.strokeStyle = "#7c3aed"; c.lineWidth = 2; c.beginPath(); c.moveTo(X(.35), gy-15); c.lineTo(X(.35), gy+15); c.stroke();
+      c.strokeStyle = "#94a3b8"; c.lineWidth = 1; c.beginPath(); c.moveTo(X(0), gy-12); c.lineTo(X(0), gy+12); c.stroke();
+      txt(c, "0", X(0), gy+24, { size:10.5, col:"#64748b" }); txt(c, "門檻 0.35", X(.35)+4, gy+24, { size:10.5, col:"#7c3aed", al:"left" });
+      txt(c, "EMI", X(-2.6)-6, gy, { size:13, b:1, al:"right" });
+      const ex = X(clamp(e, -2.6, 3)); c.fillStyle = "#facc15"; c.strokeStyle = "#1f2937"; c.lineWidth = 2.5; c.beginPath(); c.arc(ex, gy, 9, 0, TAU); c.fill(); c.stroke();
+      txt(c, f1(e), ex, gy-22, { size:14, b:1 });
+    }
+  });
+})();
+
+// ===================== ③ 赤道剖面 =====================
+(function(){
+  const W = 640, H = 400, XA = 40, XB = 610, LA = 120, LB = 280, kx = (XB-XA)/(LB-LA), SY = 200, OY = 208, kz = .58;
+  const X = lon => XA + (lon-LA)*kx, Z = d => OY + d*kz;
+  let type = "no", T = 0;
+  const D0 = lon => 170 - 120*clamp((lon-130)/150, 0, 1);
+  const D = lon => type === "ep" ? D0(lon) + 45*Math.tanh((lon-195)/28) : type === "cp" ? D0(lon) + 30*Math.exp(-(lon-210)*(lon-210)/(2*22*22)) - 8*Math.exp(-(lon-140)*(lon-140)/(2*15*15)) : D0(lon);
+  const TXT = {
+    no:"<b>平常：</b>信風把暖水吹到西邊。斜溫層西深東淺。對流在西太平洋，只有一個沃克環流胞。",
+    ep:"<b>東太平洋型：</b>斜溫層東邊變深、西邊變淺。對流向東伸。中、東太平洋是西風距平。次表層東暖西冷，整個海盆一起動。",
+    cp:"<b>中太平洋型：</b>只有中間（約 150°W）斜溫層變深。暖水很淺。西風距平和東風距平往中間吹，上升支在中太平洋，兩邊下沉。" };
+  chips("#ty3 .chip", "t", v => { type = v; $("st3").innerHTML = TXT[v]; }); $("st3").innerHTML = TXT.no;
+  const smooth = pts => { for(let k=0;k<3;k++){ const o = [pts[0]]; for(let i=0;i<pts.length-1;i++){ const a = pts[i], b = pts[i+1]; o.push([a[0]*.75+b[0]*.25, a[1]*.75+b[1]*.25], [a[0]*.25+b[0]*.75, a[1]*.25+b[1]*.75]); } o.push(pts[pts.length-1]); pts = o; } return pts; };
+  function loop(c, l1, l2, col, cw, lab){ // 一個環流胞：l1 上升、l2 下沉
+    const x1 = X(l1), x2 = X(l2), top = 52, bot = 172, m = 14, s = x2 > x1 ? 1 : -1;
+    const pts = smooth([[x1, bot],[x1, top+m],[x1+s*m, top],[x2-s*m, top],[x2, top+m],[x2, bot-m],[x2-s*m, bot],[x1+s*m*2.2, bot]]);
+    c.save(); c.strokeStyle = col; c.lineWidth = cw; c.lineCap = "round"; c.setLineDash([12,9]); c.lineDashOffset = -T*26;
+    c.beginPath(); pts.forEach((q,i) => i ? c.lineTo(q[0],q[1]) : c.moveTo(q[0],q[1])); c.stroke(); c.restore();
+    arrow(c, x1, top+50, x1, top+26, col, cw, 12); arrow(c, x2, bot-50, x2, bot-26, col, cw, 12);
+    arrow(c, (x1+x2)/2 - s*10, top, (x1+x2)/2 + s*10, top, col, cw, 12);
+    if(lab) txt(c, lab, (x1+x2)/2, top+62, { size:12, b:1, col, halo:"rgba(255,255,255,.85)" });
+  }
+  function cloud(c, lon, w){
+    const x = X(lon); c.fillStyle = "#b8c4d4";
+    for(let i=-2;i<=2;i++){ c.beginPath(); c.arc(x + i*w*.42, 96 + Math.abs(i)*4, 15 - Math.abs(i)*2, 0, TAU); c.fill(); }
+    c.strokeStyle = "#3b82f6"; c.lineWidth = 1.6;
+    for(let i=0;i<7;i++){ const xx = x - w + i*w/3, ph = (T*1.4 + i*.37) % 1, y = 114 + ph*52; c.globalAlpha = .8*(1-ph*.6); c.beginPath(); c.moveTo(xx, y); c.lineTo(xx-2, y+9); c.stroke(); }
+    c.globalAlpha = 1;
+  }
+  scene("c3", W, H, (c, dt) => {
+    T += dt; c.clearRect(0,0,W,H);
+    c.fillStyle = "#f3f8fd"; c.fillRect(XA, 16, XB-XA, SY-16);
+    const g = c.createLinearGradient(0, OY, 0, H-14); g.addColorStop(0, "#cfe6f7"); g.addColorStop(1, "#7fa9d6"); c.fillStyle = g; c.fillRect(XA, OY, XB-XA, H-14-OY);
+    c.fillStyle = "#d9d2c3"; c.fillRect(8, 150, XA-8, H-164); c.fillRect(XB, 150, W-8-XB, H-164);
+    txt(c, "印尼", 24, 140, { size:10.5, col:"#6b5a36" }); txt(c, "南美", W-24, 140, { size:10.5, col:"#6b5a36" });
+    // 次表層距平
+    const blob = (lon, d, rx, rz, col) => { const gr = c.createRadialGradient(X(lon), Z(d), 2, X(lon), Z(d), rx*kx); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(255,255,255,0)"); c.save(); c.translate(X(lon), Z(d)); c.scale(1, rz*kz/(rx*kx)); c.translate(-X(lon), -Z(d)); c.fillStyle = gr; c.beginPath(); c.arc(X(lon), Z(d), rx*kx, 0, TAU); c.fill(); c.restore(); };
+    if(type === "ep"){ blob(252, 75, 34, 70, "rgba(220,38,38,.75)"); blob(150, 150, 26, 55, "rgba(29,78,216,.7)"); }
+    if(type === "cp"){ blob(196, 45, 26, 52, "rgba(220,38,38,.62)"); }
+    // 斜溫層
+    c.setLineDash([6,5]); c.strokeStyle = "#94a3b8"; c.lineWidth = 2; c.beginPath(); for(let l=LA;l<=LB;l+=2){ const y = Z(D0(l)); l === LA ? c.moveTo(X(l), y) : c.lineTo(X(l), y); } c.stroke(); c.setLineDash([]);
+    c.strokeStyle = "#0f172a"; c.lineWidth = 3; c.beginPath(); for(let l=LA;l<=LB;l+=2){ const y = Z(D(l)); l === LA ? c.moveTo(X(l), y) : c.lineTo(X(l), y); } c.stroke();
+    txt(c, "斜溫層", X(136), Z(D(136)) + 15, { size:12, b:1, col:"#0f172a", halo:"rgba(255,255,255,.7)" });
+    if(type === "cp") txt(c, "暖水只到約 100 公尺", X(196), Z(120), { size:11.5, b:1, col:"#7f1d1d", halo:"rgba(255,255,255,.8)" });
+    if(type === "ep"){ txt(c, "東邊變深", X(252), Z(D(252)) + 16, { size:11.5, b:1, col:"#0f172a", halo:"rgba(255,255,255,.8)" }); txt(c, "西邊變淺", X(150), Z(D(150)) - 12, { size:11.5, b:1, col:"#0f172a", halo:"rgba(255,255,255,.8)" }); }
+    // 海面的海溫條
+    for(let l=LA;l<LB;l+=1){
+      let col;
+      if(type === "no"){ const f = clamp((l-150)/110, 0, 1); col = [232 - 150*f, 120 + 40*f, 90 + 130*f]; }
+      else col = sstRGB(sstField(type, 2, l+.5, 0));
+      c.fillStyle = `rgb(${col[0]|0},${col[1]|0},${col[2]|0})`; c.fillRect(X(l), SY, kx+.6, 8);
+    }
+    c.strokeStyle = "#475569"; c.lineWidth = 1; c.strokeRect(XA, SY, XB-XA, 8);
+    txt(c, type === "no" ? "海面：西邊是暖池，東邊是冷舌" : "海面：海溫距平", XA+4, SY+19, { size:10.5, col:"#334155", al:"left", halo:"rgba(255,255,255,.7)" });
+    // 大氣
+    if(type === "no"){ cloud(c, 140, 30); loop(c, 140, 258, "#64748b", 3, "沃克環流：一個胞"); arrow(c, X(250), 186, X(165), 186, "#64748b", 3, 11); txt(c, "信風（東風）", X(208), 176, { size:11, col:"#475569", halo:"#f3f8fd" }); }
+    if(type === "ep"){ cloud(c, 222, 56); loop(c, 225, 138, "#b91c1c", 3.5, "距平環流：一個胞"); arrow(c, X(172), 186, X(250), 186, "#b91c1c", 4, 12); txt(c, "西風距平", X(211), 176, { size:11.5, b:1, col:"#b91c1c", halo:"#f3f8fd" }); }
+    if(type === "cp"){ cloud(c, 188, 30); loop(c, 188, 134, "#b91c1c", 3.2, ""); loop(c, 188, 264, "#1d4ed8", 3.2, "");
+      txt(c, "兩個距平環流胞，共用中間的上升支", X(200), 30, { size:12, b:1, col:"#7f1d1d", halo:"rgba(255,255,255,.9)" });
+      arrow(c, X(136), 186, X(176), 186, "#b91c1c", 4, 12); txt(c, "西風距平", X(156), 176, { size:11, b:1, col:"#b91c1c", halo:"#f3f8fd" });
+      arrow(c, X(262), 186, X(212), 186, "#1d4ed8", 4, 12); txt(c, "東風距平", X(238), 176, { size:11, b:1, col:"#1d4ed8", halo:"#f3f8fd" }); }
+    for(const l of [150,180,210,240,270]) txt(c, lonLab(l), X(l), H-6, { size:10.5, col:"#475569" });
+    txt(c, "大氣", XA+6, 26, { size:11, col:"#64748b", al:"left" }); txt(c, "海洋", XA+6, H-22, { size:11, col:"#1e3a8a", al:"left" });
+  });
+})();
+
+// ===================== ④ 兩種回饋 =====================
+(function(){
+  const W = 640, H = 300; let tab = "za", u = .6, hh = .6, s = 0, hold = 0, T = 0;
+  const Tb = lon => { const f = clamp((lon-170)/100, 0, 1), q = f*f*(3-2*f); return 29.5 - 5.5*q; };
+  const tcol = v => { const f = clamp((v-23.5)/6.5, 0, 1); return `rgb(${Math.round(60+185*f)},${Math.round(120+50*Math.sin(f*Math.PI))},${Math.round(215-160*f)})`; };
+  function upd(){
+    $("u4v").textContent = u > .02 ? "向東" : u < -.02 ? "向西" : "沒有"; $("h4v").textContent = hh > .02 ? "比平常深" : hh < -.02 ? "比平常淺" : "和平常一樣";
+    $("st4").innerHTML = tab === "za"
+      ? (u > .02 ? "<b>洋流距平向東：</b>把西邊的暖水搬過來，中太平洋變暖。暖池型的發展期就是這樣。" : u < -.02 ? "<b>洋流距平向西：</b>把東邊的冷水搬過來，中太平洋變冷。暖池型的衰退期就是這樣。" : "沒有洋流距平：這一項是零。")
+      : (hh > .02 ? "<b>斜溫層變深：</b>湧升帶上來的水比平常暖，海面變暖。" : hh < -.02 ? "<b>斜溫層變淺：</b>湧升帶上來的水比平常冷，海面變冷。" : "斜溫層和平常一樣：這一項是零。");
+  }
+  chips("#tab4 .chip", "k", v => { tab = v; $("sl4a").hidden = v !== "za"; $("sl4b").hidden = v !== "th"; s = 0; upd(); });
+  $("u4").addEventListener("input", e => { u = +e.target.value; s = 0; hold = 0; upd(); }); $("h4").addEventListener("input", e => { hh = +e.target.value; upd(); });
+  upd();
+  function gauge(c, x, y, v, lab){ // 溫度距平量表
+    c.fillStyle = "#f1f5f9"; c.fillRect(x-9, y-70, 18, 140); c.strokeStyle = "#94a3b8"; c.lineWidth = 1; c.strokeRect(x-9, y-70, 18, 140);
+    const h = clamp(v, -2, 2)*35; c.fillStyle = v >= 0 ? "#e25b52" : "#4f7fd6"; c.fillRect(x-9, h >= 0 ? y-h : y, 18, Math.abs(h));
+    c.strokeStyle = "#1f2937"; c.beginPath(); c.moveTo(x-14, y); c.lineTo(x+14, y); c.stroke();
+    txt(c, (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "°C", x, y-82, { size:13, b:1, col:v >= 0 ? "#b91c1c" : "#1d4ed8" }); txt(c, lab, x, y+84, { size:10.5, col:"#475569" });
+  }
+  scene("c4", W, H, (c, dt) => {
+    T += dt; c.clearRect(0,0,W,H); c.fillStyle = "#fff"; c.fillRect(0,0,W,H);
+    if(tab === "za"){
+      const XA = 30, XB = 540, LA = 130, LB = 280, kx = (XB-XA)/(LB-LA), X = l => XA + (l-LA)*kx;
+      if(Math.abs(s) < 26 && u !== 0) s += u*dt*9; else { hold += dt; if(hold > 1.6){ s = 0; hold = 0; } }
+      for(let l=LA;l<LB;l+=1){ c.fillStyle = tcol(Tb(l - s)); c.fillRect(X(l), 46, kx+.6, 84); }
+      c.strokeStyle = "#475569"; c.lineWidth = 1; c.strokeRect(XA, 46, XB-XA, 84);
+      c.strokeStyle = "#0f766e"; c.lineWidth = 3; c.strokeRect(X(160), 40, X(210)-X(160), 96); txt(c, "Niño-4 區", X(185), 30, { size:12, b:1, col:"#0f766e" });
+      txt(c, "西：暖池", XA+4, 30, { size:11, col:"#b91c1c", al:"left" }); txt(c, "東：冷舌", XB-4, 30, { size:11, col:"#1d4ed8", al:"right" });
+      if(u !== 0) for(let i=0;i<5;i++){ const x0 = XA + 40 + i*100 + ((T*40*u) % 100 + 100) % 100 - 50, d = u > 0 ? 1 : -1; if(x0 > XA+20 && x0 < XB-20) arrow(c, x0 - d*14, 88, x0 + d*14, 88, "rgba(15,23,42,.75)", 2 + 2*Math.abs(u), 10); }
+      // 曲線
+      const Y = v => 262 - (v-23.5)*13;
+      c.setLineDash([5,4]); c.strokeStyle = "#94a3b8"; c.lineWidth = 2; c.beginPath(); for(let l=LA;l<=LB;l+=2) l === LA ? c.moveTo(X(l), Y(Tb(l))) : c.lineTo(X(l), Y(Tb(l))); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = "#0f172a"; c.lineWidth = 2.6; c.beginPath(); for(let l=LA;l<=LB;l+=2) l === LA ? c.moveTo(X(l), Y(Tb(l-s))) : c.lineTo(X(l), Y(Tb(l-s))); c.stroke();
+      txt(c, "虛線：平均海溫（西暖東冷）　實線：被洋流搬動之後", XA, 286, { size:10.5, col:"#475569", al:"left" });
+      for(const l of [150,180,210,240,270]) txt(c, lonLab(l), X(l), 146, { size:10, col:"#64748b" });
+      let m = 0, n = 0; for(let l=160;l<=210;l+=2){ m += Tb(l-s) - Tb(l); n++; }
+      gauge(c, 595, 150, m/n, "Niño-4 區距平");
+      txt(c, "−u′ ∂T̄/∂x", 595, 268, { size:12, b:1, col:"#0f766e" });
+    } else {
+      const XA = 40, XB = 520, sfc = 44, ml = 92, th = 150 + hh*38, th0 = 150, src = 128;
+      const Tz = (y, t0) => 20 + 6*Math.tanh((t0 - y)/22);
+      for(let y=sfc;y<270;y+=3){ c.fillStyle = tcol(Tz(y, th) + 2.5); c.fillRect(XA, y, XB-XA, 3.4); }
+      c.strokeStyle = "#475569"; c.lineWidth = 1; c.strokeRect(XA, sfc, XB-XA, 226);
+      c.setLineDash([6,5]); c.strokeStyle = "#e2e8f0"; c.lineWidth = 2; c.beginPath(); c.moveTo(XA, th0); c.lineTo(XB, th0); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = "#0f172a"; c.lineWidth = 3; c.beginPath(); c.moveTo(XA, th); c.lineTo(XB, th); c.stroke();
+      txt(c, "斜溫層", XA+34, th+14, { size:12, b:1, col:"#0f172a", halo:"rgba(255,255,255,.75)" }); txt(c, "平常的位置", XB-42, th0-9, { size:10.5, col:"#f8fafc", halo:"rgba(15,23,42,.45)" });
+      c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 1.5; c.setLineDash([3,4]); c.beginPath(); c.moveTo(XA, ml); c.lineTo(XB, ml); c.stroke(); c.setLineDash([]);
+      txt(c, "混合層（上層 50 公尺）", XA+8, 66, { size:11.5, b:1, col:"#fff", al:"left", halo:"rgba(15,23,42,.5)" });
+      for(let i=0;i<3;i++){ const x = 170 + i*130, ph = (T*.7 + i*.33) % 1, y = 236 - ph*120; arrow(c, x, y+26, x, y, "rgba(255,255,255,.95)", 4, 12); }
+      txt(c, "平均湧升 w̄", 300, 256, { size:12, b:1, col:"#fff", halo:"rgba(15,23,42,.5)" });
+      txt(c, "東太平洋的垂直剖面", XA, 30, { size:11, col:"#475569", al:"left" });
+      gauge(c, 590, 150, (Tz(src, th) - Tz(src, th0))*.45, "海面距平");
+      txt(c, "−w̄ ∂T′/∂z", 590, 268, { size:12, b:1, col:"#0f766e" });
+    }
+  });
+})();
+
+// ===================== ⑤ 充放電 =====================
+(function(){
+  const W = 640, H = 400, XA = 50, XB = 600, LA = 120, LB = 280, kx = (XB-XA)/(LB-LA), X = l => XA + (l-LA)*kx;
+  let p = 280, eps = 1, ser = [], tt = 0, T = 0;
+  const eta = l => l <= p ? -.35 + 1.35*(l-LA)/(p-LA) : 1 - 1.1*(l-p)/70;
+  function calc(){
+    eps = Math.max(0, ((p-LA) - (LB-p))/(LB-LA));
+    let Ts = .2, h = 1; ser = []; const dt = .05;
+    for(let i=0;i<=48/dt;i++){ if(i % 4 === 0) ser.push([i*dt, Ts, h]); const dT = -.08*Ts + .18*h, dh = -.03*h - .18*eps*Ts; Ts += dT*dt; h += dh*dt; }
+    const pk = ser.reduce((a,b) => b[1] > a[1] ? b : a), after = ser.filter(q => q[0] > pk[0]);
+    const hmin = Math.min(...after.map(q => q[2])), tmin = Math.min(...after.map(q => q[1]));
+    $("p5v").textContent = p >= 278 ? "東邊界" : lonLab(p); $("r5e").textContent = Math.round(eps*100) + "%";
+    $("r5h").textContent = (hmin < 0 ? "−" : "") + Math.abs(hmin).toFixed(2); $("r5h").className = hmin < -.05 ? "dn" : "";
+    $("r5t").textContent = (tmin < 0 ? "−" : "") + Math.abs(tmin).toFixed(2); $("r5t").className = tmin < -.05 ? "dn" : "";
+    $("st5").innerHTML = eps > .6 ? "<b>放電很有效：</b>熱含量變成負的，海溫跟著變負。聖嬰之後接著反聖嬰。" : eps < .3 ? "<b>放電沒效率：</b>熱含量幾乎沒有變負。聖嬰慢慢消失，沒有接著冷事件。" : "<b>介於中間：</b>有一點放電，之後只有弱的冷距平。";
+    document.querySelectorAll("#pre5 [data-p]").forEach(b => b.classList.toggle("on", +b.dataset.p === p)); tt = 0;
+  }
+  $("p5").addEventListener("input", e => { p = +e.target.value; calc(); });
+  document.querySelectorAll("#pre5 [data-p]").forEach(b => b.addEventListener("click", ()=>{ p = +b.dataset.p; $("p5").value = p; calc(); }));
+  $("play5").addEventListener("click", ()=>{ tt = 0; });
+  calc();
+  scene("c5", W, H, (c, dt) => {
+    T += dt; tt = Math.min(48, tt + dt*9); c.clearRect(0,0,W,H); c.fillStyle = "#fff"; c.fillRect(0,0,W,H);
+    // 上：海平面剖面
+    const Y = v => 78 - v*44;
+    txt(c, "高峰時沿赤道的海平面距平（代表斜溫層深淺）", XA, 14, { size:11.5, b:1, col:"#334155", al:"left" });
+    c.strokeStyle = "#cbd5e1"; c.lineWidth = 1; c.setLineDash([4,4]); c.beginPath(); c.moveTo(XA, Y(0)); c.lineTo(XB, Y(0)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "rgba(226,91,82,.18)"; c.beginPath(); c.moveTo(XA, Y(0)); for(let l=LA;l<=LB;l+=2) c.lineTo(X(l), Y(eta(l))); c.lineTo(XB, Y(0)); c.closePath(); c.fill();
+    c.strokeStyle = "#b91c1c"; c.lineWidth = 3; c.beginPath(); for(let l=LA;l<=LB;l+=2) l === LA ? c.moveTo(X(l), Y(eta(l))) : c.lineTo(X(l), Y(eta(l))); c.stroke();
+    c.fillStyle = "#b91c1c"; c.beginPath(); c.arc(X(p), Y(1), 5, 0, TAU); c.fill(); txt(c, "最高點", clamp(X(p), XA+26, XB-26), Y(1)-12, { size:11, b:1, col:"#b91c1c" });
+    // 中：從上面看，赤道兩側的經向輸送
+    const ey = 150; c.fillStyle = "#eef6fc"; c.fillRect(XA, ey-30, XB-XA, 60); c.strokeStyle = "#94a3b8"; c.lineWidth = 1; c.strokeRect(XA, ey-30, XB-XA, 60);
+    c.setLineDash([5,4]); c.beginPath(); c.moveTo(XA, ey); c.lineTo(XB, ey); c.stroke(); c.setLineDash([]);
+    txt(c, "赤道", XA-6, ey, { size:10.5, col:"#475569", al:"right" });
+    const ph = (T*.9) % 1;
+    for(let l=132;l<=272;l+=14){
+      const out = l < p, col = out ? "#d97706" : "#1d4ed8", x = X(l), a = 5 + ph*6;
+      if(out){ arrow(c, x, ey-a, x, ey-a-15, col, 2.5, 8); arrow(c, x, ey+a, x, ey+a+15, col, 2.5, 8); }
+      else { arrow(c, x, ey-26+ph*6, x, ey-11+ph*6, col, 2.5, 8); arrow(c, x, ey+26-ph*6, x, ey+11-ph*6, col, 2.5, 8); }
+    }
+    txt(c, "橘：往赤道外送（放電）", XA, ey+44, { size:11, b:1, col:"#b45309", al:"left" }); txt(c, "藍：往赤道送回來", XB, ey+44, { size:11, b:1, col:"#1d4ed8", al:"right" });
+    for(const l of [150,180,210,240,270]) txt(c, lonLab(l), X(l), ey-38, { size:10, col:"#64748b" });
+    // 下：時間序列
+    const TX = m => 60 + m*11.2, TY = v => 305 - v*62;
+    txt(c, "之後四年（概念模型）", 60, 218, { size:11.5, b:1, col:"#334155", al:"left" });
+    c.strokeStyle = "#94a3b8"; c.lineWidth = 1; c.beginPath(); c.moveTo(TX(0), TY(0)); c.lineTo(TX(48), TY(0)); c.stroke();
+    c.fillStyle = "rgba(79,127,214,.10)"; c.fillRect(TX(0), TY(0), TX(48)-TX(0), 80); txt(c, "偏冷（反聖嬰）", TX(48)-4, TY(0)+68, { size:10.5, col:"#1d4ed8", al:"right" }); txt(c, "偏暖（聖嬰）", TX(48)-4, TY(0)-66, { size:10.5, col:"#b91c1c", al:"right" });
+    for(let m=0;m<=48;m+=12){ c.strokeStyle = "#e2e8f0"; c.beginPath(); c.moveTo(TX(m), TY(1.3)); c.lineTo(TX(m), TY(-1.2)); c.stroke(); txt(c, m === 0 ? "開始" : "第 " + m/12 + " 年", TX(m), 392, { size:10.5, col:"#64748b" }); }
+    const line = (k, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); let first = true; for(const q of ser){ if(q[0] > tt) break; first ? c.moveTo(TX(q[0]), TY(q[k])) : c.lineTo(TX(q[0]), TY(q[k])); first = false; } c.stroke(); };
+    line(2, "#1d4ed8", 2.4); line(1, "#b91c1c", 3.2);
+    const cur = ser[Math.min(ser.length-1, Math.floor(tt/.2))];
+    c.fillStyle = "#b91c1c"; c.beginPath(); c.arc(TX(cur[0]), TY(cur[1]), 4.5, 0, TAU); c.fill(); c.fillStyle = "#1d4ed8"; c.beginPath(); c.arc(TX(cur[0]), TY(cur[2]), 4, 0, TAU); c.fill();
+    txt(c, "紅：海溫距平", 250, 218, { size:11, b:1, col:"#b91c1c", al:"left" }); txt(c, "藍：赤道熱含量", 350, 218, { size:11, b:1, col:"#1d4ed8", al:"left" });
+  });
+})();
+
+// ===================== ⑥ 遙相關 =====================
+(function(){
+  const R = [
+    { n:"日本（夏）", m:"明顯偏乾、偏暖", e:"偏涼、偏濕", k:"正好相反。" },
+    { n:"北美西岸（夏）", m:"偏乾", e:"北美西北部偏濕", k:"和一般對聖嬰的印象相反。" },
+    { n:"印度（夏）", m:"南部較大範圍偏乾", e:"只影響中東部", k:"" },
+    { n:"澳洲（夏）", m:"東南部和東部大部分少雨", e:"只有中西部多雨", k:"" },
+    { n:"南美 赤道到 40°S（夏）", m:"", e:"", k:"Ashok 等說，兩者在這一帶的影響相反。" },
+    { n:"赤道太平洋（冬）", m:"東太平洋偏乾；中太平洋到墨西哥有一條多雨帶", e:"中到東太平洋多雨", k:"" },
+    { n:"紐西蘭（冬）", m:"多雨", e:"北部較乾、較冷", k:"" },
+    { n:"印度洋海溫", m:"中太平洋型比較影響南印度洋", e:"東太平洋型：秋季出現印度洋偶極，之後全海盆增暖", k:"這一項來自 Kao 與 Yu。" }
+  ];
+  const box = $("rg6");
+  R.forEach((r, i) => { const b = document.createElement("button"); b.className = "chip" + (i ? "" : " on"); b.textContent = r.n; b.addEventListener("click", ()=>{ [...box.children].forEach(x => x.classList.remove("on")); b.classList.add("on"); show(i); }); box.appendChild(b); });
+  function show(i){ const r = R[i]; $("st6").innerHTML = `<b>${r.n}</b>` + (r.m ? `<br><span style="color:#b45309"><b>中太平洋型（Modoki）：</b></span>${r.m}<br><span style="color:#b91c1c"><b>傳統聖嬰：</b></span>${r.e}` : "") + (r.k ? `<br>${r.k}` : "") + `<br><small style="color:var(--sub)">夏＝北半球 6–9 月，冬＝12–2 月。</small>`; }
+  show(0);
+})();
+
+// 動畫主迴圈
+(function(){
+  let last = performance.now();
+  function loop(now){
+    const dt = Math.min(.05, (now - last)/1000); last = now;
+    for(const s of scenes) if(s.vis) s.draw(s.ctx, dt);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+// ===================== 先猜再看 =====================
+document.querySelectorAll(".predict").forEach(box => {
+  const bs = [...box.querySelectorAll(".pb button")], watch = box.querySelector(".watch"), res = box.querySelector(".res");
+  let pick = -1;
+  bs.forEach((b, i) => b.addEventListener("click", ()=>{ if(!res.hidden) return; pick = i; bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); watch.hidden = false; }));
+  box.querySelector(".rev").addEventListener("click", ()=>{
+    const ok = pick === +box.dataset.ans;
+    res.hidden = false; res.innerHTML = (ok ? "<b>你猜對了。</b>" : "<b>跟你猜的不一樣。</b>猜錯沒關係，先猜過再看，會記得比較久。") + box.dataset.exp;
+    bs[+box.dataset.ans].classList.add("ok"); logEv({ type:"predict", q:box.dataset.id, ok });
+  });
+});
+
+// ===================== ⑦ 考考你 =====================
+(function(){
+  const SEC = { s1:"① 兩種型態", s2:"② 怎麼判定", s3:"③ 海洋和大氣", s4:"④ 為什麼會暖", s5:"⑤ 會不會變反聖嬰", s6:"⑥ 影響和背景" };
+  // 選擇題：o 的第一個是正確答案（出題時會打亂）；其他每個選項後面是「你可能是這樣想的」
+  const Q = [
+    // ---- ① 型態
+    {id:"a1", s:"s1", q:"衛星資料顯示：赤道太平洋最暖的距平中心在 170°W 附近，南美沿岸的海溫接近正常、甚至偏冷。這比較像哪一型？",
+      o:[["中太平洋型（暖池型）",""],["東太平洋型（冷舌型）","東太平洋型最暖的地方在東邊界沿岸，南美外海會明顯偏暖。"],["反聖嬰","反聖嬰是中、東太平洋偏冷。這裡中太平洋是偏暖。"],["正常年","有明顯的暖距平中心，就不是正常年。"]],
+      why:"中太平洋型的海溫距平侷限在換日線附近，東邊界甚至有弱的冷距平。"},
+    {id:"a2", s:"s1", q:"某次聖嬰在 12 月最強，到了隔年 3 到 5 月，海溫距平幾乎消失。這比較像哪一型？",
+      o:[["中太平洋型",""],["東太平洋型","東太平洋型持續比較久（約 15 個月），到春天還看得到。"],["兩型都是這樣","兩型衰退的速度不同，這正是分辨的線索。"],["看不出來","消失的快慢就是線索：中太平洋型一季內就快速減弱。"]],
+      why:"Kug 等：暖池型在冬季後一季內快速減弱。Kao 與 Yu：中太平洋型只持續約 8 個月。"},
+    {id:"a3", s:"s1", q:"聖嬰 Modoki 的「三極」，指的是什麼？",
+      o:[["赤道中太平洋偏暖，東、西兩側都偏冷",""],["東、中、西太平洋三處都偏暖","三處都暖的話，EMI 會接近零，不是 Modoki。"],["赤道、北半球、南半球三處","三極是沿著赤道東西向排的，不是南北向。"],["海溫、氣壓、降水三種變數","三極講的是海溫距平的空間型態。氣壓也有類似的三極，但名字不是這樣來的。"]],
+      why:"Ashok 等：中太平洋的暖距平，東西兩側被冷距平夾住。"},
+    {id:"a4", s:"s1", q:"東太平洋型的暖海溫距平，通常從哪裡出現、往哪裡發展？",
+      o:[["從南美沿岸出現，沿赤道向西伸",""],["從換日線附近出現，原地發展","這是中太平洋型：先出現在換日線附近，看不到明顯的傳播。"],["從西太平洋暖池出現，海面的暖水一路向東移到南美","海面距平是從沿岸向西伸。向東傳的是次表層（斜溫層）的訊號。"],["從副熱帶出現，向赤道移動","和副熱帶相連的是中太平洋型的馬蹄形暖區，不是東太平洋型的起點。"]],
+      why:"Kao 與 Yu：東太平洋型的海溫距平從南美沿岸出現，向西傳到中太平洋。"},
+    {id:"a5", s:"s1", q:"某次典型的暖池型聖嬰，高峰時中心偏暖約 1°C。照 Kug 等的比例，一次典型冷舌型的最大距平大約是多少？",
+      o:[["約 3°C",""],["約 1°C，兩型一樣強","兩型強度差很多：冷舌型的最大距平約是暖池型的三倍。"],["約 0.3°C，暖池型比較強","反了。比較強的是冷舌型。"],["約 10°C","沒有這麼大。論文說的是約三倍。"]],
+      why:"Kug 等：冷舌型的最大海溫距平約為暖池型的三倍。"},
+    {id:"a6", s:"s1", q:"把熱帶太平洋的海溫距平做 EOF 分析，Modoki 的三極型態出現在哪裡？",
+      o:[["第二個模態，約占 12% 變異",""],["第一個模態，約占 45% 變異","第一個模態是傳統聖嬰的型態。"],["排在很後面，占不到 1%","它是第二重要的型態，占 12%。"],["EOF 找不到，要用別的方法","Ashok 等正是用 EOF 找到它的。"]],
+      why:"Ashok 等：第一模態約 45%（傳統聖嬰），第二模態 12%（Modoki）。"},
+    // ---- ② 判定
+    {id:"b1", s:"s2", q:"某年 9 月到隔年 2 月：標準化後的 Niño-3 是 0.5，Niño-4 是 1.6。照 Kug 等的分法，這是哪一類？",
+      o:[["暖池型",""],["冷舌型","冷舌型的 Niño-3 要很大。這裡 Niño-3 連 1 個標準差都沒超過。"],["不算事件","只要 Niño-3 或 Niño-4 其中一個超過 1 個標準差，就算事件。"],["混合型","混合型是兩個都超過、大小接近。這裡 Niño-3 沒超過。"]],
+      why:"暖池型：Niño-4 大於 1 個標準差，Niño-3 小於 1 個標準差。"},
+    {id:"b2", s:"s2", q:"另一年：標準化後的 Niño-3 是 3.2，Niño-4 是 1.2。這是哪一類？",
+      o:[["冷舌型",""],["暖池型","暖池型的 Niño-3 都小於 1 個標準差。這裡是 3.2。"],["混合型","混合型是兩者大小接近。這裡 Niño-3 遠大於 Niño-4。"],["不算事件","兩個都超過 1 個標準差，當然算。"]],
+      why:"冷舌型：Niño-3 遠大於 Niño-4。"},
+    {id:"b3", s:"s2", q:"三個區的海溫距平：A（中）0.9°C，B（東）1.1°C，C（西）0.9°C。EMI 大約是多少？",
+      o:[["約 −0.1，不是 Modoki",""],["約 2.9","你把三區加起來了。公式是 A 減掉一半的 B、再減掉一半的 C。"],["約 0.9","你只看了 A 區。東、西兩區各要扣掉一半。"],["約 1.9","東、西兩區是用減的，而且各乘 0.5。"]],
+      why:"EMI ＝ 0.9 − 0.5 × 1.1 − 0.5 × 0.9 ＝ −0.1。到處都暖，EMI 就接近零。"},
+    {id:"b4", s:"s2", q:"EMI 的公式為什麼要減掉東、西兩區？",
+      o:[["因為 Modoki 的特徵是中間比兩側暖；整片一起暖不算",""],["為了扣掉全球暖化的趨勢","不是。減掉兩側是為了抓出三極的型態。"],["因為東、西兩區的資料比較不準","和資料品質無關，是定義的需要。"],["為了讓指數的數字小一點","不是為了縮小數字。三極型態時，減掉負的兩側反而讓 EMI 變大。"]],
+      why:"Modoki 是中太平洋暖、東西兩側冷。兩側越冷，EMI 越大。"},
+    {id:"b5", s:"s2", q:"Niño-3.4 指數顯示 +0.8°C。只靠這個數字，能判定是哪一型嗎？",
+      o:[["不能。Niño-3.4 區跨在兩型之間，分不出來",""],["能，弱的聖嬰一定是中太平洋型","弱不等於中太平洋型。要看暖中心的位置。"],["能，Niño-3.4 在東邊，所以是東太平洋型","Niño-3.4 區（170°W–120°W）在中間偏東，兩型的暖區都會蓋到它。"],["能，超過 0.5°C 就是東太平洋型","0.5°C 是判斷有沒有聖嬰的門檻，不是分型的門檻。"]],
+      why:"Kao 與 Yu：Niño-3.4 指數分不出這兩型，需要新的指數。Kug 等也說需要兩個指數。"},
+    {id:"b6", s:"s2", q:"1991–92 年在 Ashok 等的清單裡是 Modoki 年，在 Kug 等的分類裡卻是混合型。最合理的理解是什麼？",
+      o:[["兩篇的定義和門檻不同，介於中間的事件歸類會不一樣",""],["一定有一篇算錯了","不一定是誰錯。兩篇用的指數和判斷方式本來就不同。"],["那一年同時發生了兩次聖嬰","是同一次事件，只是歸類不同。"],["兩篇用的資料不同，所以完全不能比較","可以比較。大部分年份兩篇是一致的，只有介於中間的事件不同。"]],
+      why:"分型的界線不是絕對的。Kug 等自己也說分組是依位置做的定性判斷。"},
+    // ---- ③ 海洋和大氣
+    {id:"c1", s:"s3", q:"觀測顯示：赤道中太平洋有強烈的上升運動和降雨，印尼和南美外海則都是下沉、少雨。這是哪一種環流型態？",
+      o:[["中太平洋型（Modoki）：兩個距平沃克環流胞",""],["傳統聖嬰：一個距平環流胞","單胞只有一邊下沉。這裡東西兩邊都在下沉。"],["正常年","正常年的上升支在西太平洋和印尼一帶，印尼應該多雨。"],["反聖嬰","反聖嬰時對流更集中在西太平洋，中太平洋是下沉。"]],
+      why:"Ashok 等：兩個環流胞共用中太平洋的上升支，東西兩側下沉、少雨。"},
+    {id:"c2", s:"s3", q:"海洋浮標顯示：赤道東太平洋的斜溫層比平常深很多，西太平洋則變淺。這比較像哪一型？",
+      o:[["東太平洋型",""],["中太平洋型","中太平洋型只有中間局部變深，東太平洋變化很小。"],["正常年","正常年斜溫層是西深東淺，不會東邊變深。"],["反聖嬰","反聖嬰相反：東邊更淺，西邊更深。"]],
+      why:"冷舌型的海平面（斜溫層）是東深西淺的蹺蹺板型態。"},
+    {id:"c3", s:"s3", q:"中太平洋型的暖水距平，在垂直方向上有多深？",
+      o:[["很淺，從表層到約 100 公尺，在斜溫層之上",""],["一直延伸到斜溫層以下 300 公尺","Kao 與 Yu 說它在當地斜溫層（約 150–200 公尺）之上。"],["只在海面最上面一公尺","比那深。它先出現在表層，再向下延伸到約 100 公尺。"],["橫跨整個海盆，東西兩側反相","那是東太平洋型的次表層結構。"]],
+      why:"Kao 與 Yu：中太平洋型的距平先出現在表層，再向下延伸到約 100 公尺的淺層。"},
+    {id:"c4", s:"s3", q:"暖池型聖嬰期間，赤道東太平洋（Niño-3 區）的低層風是什麼距平？",
+      o:[["東風距平",""],["強西風距平","那是冷舌型成熟期的情形。暖池型的西風距平偏西，只到 160°W 左右。"],["沒有任何距平","有。東太平洋出現東風距平，和西邊的西風距平往中間輻合。"],["南風距平","論文討論的是緯向（東西向）風。東太平洋是東風距平。"]],
+      why:"Kug 等：暖池型的西風距平在 130°E–160°W，東太平洋出現東風距平。"},
+    {id:"c5", s:"s3", q:"冷舌型的海溫距平是暖池型的三倍，但上升運動只有 1.5 倍。Kug 等怎麼解釋？",
+      o:[["中太平洋的背景海溫比較高，同樣的距平更容易激發對流",""],["暖池型的風比較強","論文的解釋不是風，而是背景海溫。"],["觀測誤差","不是誤差。作者給了物理上的理由。"],["東太平洋的海水比較鹹","和鹽度無關。"]],
+      why:"中太平洋本來就暖，再暖一點就能激發更多對流，所以對大氣比較有效。"},
+    // ---- ④ 回饋
+    {id:"d1", s:"s4", q:"暖池型聖嬰的發展期，中太平洋的洋流距平朝哪個方向？造成什麼效果？",
+      o:[["向東，把西邊的暖水搬過來（暖平流）",""],["向西，把東邊的冷水搬過來","這是衰退期。洋流距平轉向西，帶來冷平流。"],["向下，把暖水壓到深處","緯向平流回饋講的是東西向的洋流。"],["沒有洋流距平","有。Kug 等算出這一項和海溫變化同步、大小相當。"]],
+      why:"−u′ ∂T̄/∂x：發展期洋流距平向東，把暖池的暖水往東搬。"},
+    {id:"d2", s:"s4", q:"赤道太平洋的平均海溫是西暖東冷。當洋流距平 u′ 向西（負值）時，−u′ ∂T̄/∂x 這一項是正還是負？",
+      o:[["負，海溫下降",""],["正，海溫上升","符號算反了。∂T̄/∂x 是負的，u′ 也是負的，前面還有一個負號，結果是負。"],["零","只有 u′ 是零時這一項才是零。"],["無法判斷","可以判斷。往東越冷，所以 ∂T̄/∂x 是負的。"]],
+      why:"向西的洋流把東邊的冷水搬過來，所以變冷。"},
+    {id:"d3", s:"s4", q:"東太平洋的斜溫層變深時，為什麼海面會變暖？（斜溫層回饋）",
+      o:[["平均湧升還在，但被帶上來的水變暖了",""],["湧升完全停止了","−w̄ ∂T′/∂z 裡的 w̄ 是平均湧升，沒有停。變的是次表層的水溫。"],["太陽輻射增加了","和太陽輻射無關。這一項講的是垂直平流。"],["洋流距平向東流","那是緯向平流回饋，不是斜溫層回饋。"]],
+      why:"斜溫層變深，湧升水的來源深度變得比較暖，帶上來的就是暖水。"},
+    {id:"d4", s:"s4", q:"Kug 等對暖池型做了混合層熱收支。結論是什麼？",
+      o:[["緯向平流回饋和海溫變化同步，是關鍵；垂直平流比較小",""],["斜溫層回饋最大","斜溫層回饋是冷舌型的關鍵。暖池型裡垂直平流比較小。"],["所有平流都不重要，主要靠日照","論文的結論是緯向平流最重要。"],["論文沒有算暖池型，只算了冷舌型","反了。論文只算了暖池型；冷舌型的部分是引用前人研究。"]],
+      why:"−u′ ∂T̄/∂x 對暖池型的發展和衰退都是關鍵。"},
+    {id:"d5", s:"s4", q:"關於「中太平洋為什麼會變暖」，三篇論文的說法是？",
+      o:[["重點不同，機制還沒有定論",""],["三篇完全一致，都說是斜溫層回饋","不一致。Kug 等算出垂直平流較小；Kao 與 Yu 說和斜溫層關係小。"],["三篇完全一致，都說是緯向平流回饋","只有 Kug 等這樣算。Ashok 等歸因於次表層過程。"],["三篇都說是太陽輻射","沒有任何一篇這樣說。"]],
+      why:"Ashok 等講風輻合與次表層；Kug 等講緯向平流；Kao 與 Yu 講局地海氣耦合與大氣強迫。"},
+    // ---- ⑤ 充放電
+    {id:"e1", s:"s5", q:"一次冷舌型聖嬰過了高峰之後，赤道的熱含量會怎樣？",
+      o:[["被快速放電到赤道外，變成負的，接著轉成反聖嬰",""],["一直維持正的","冷舌型的海平面坡度很陡，放電很有效，熱含量會變負。"],["全部流到西太平洋堆起來","放電是往赤道外（向極）送，不是往西。"],["蒸發到大氣裡","論文講的是海洋內部的輸送，不是蒸發。"]],
+      why:"Kug 等：陡的海平面坡度產生向極的地轉流，把赤道熱含量放掉。"},
+    {id:"e2", s:"s5", q:"暖池型聖嬰的海平面最大值在 150°W。它的西側和東側，熱是怎麼輸送的？",
+      o:[["西側往赤道外送，東側往赤道送回來，互相抵銷",""],["兩側都往赤道外送","那是冷舌型：海平面一路向東升高，整段都往外送。"],["兩側都往赤道送","西側的海平面是向東升高的，那裡是往外送。"],["兩側都沒有輸送","有輸送，只是方向相反、互相抵銷。"]],
+      why:"向東的梯度造成向極輸送，向西的梯度造成向赤道輸送，兩者抵銷，放電沒有效率。"},
+    {id:"e3", s:"s5", q:"預報員看到一次典型的暖池型聖嬰剛過高峰。依 Kug 等的結論，接下來最可能怎樣？",
+      o:[["聖嬰消失，不太會接著反聖嬰",""],["接著出現強的反聖嬰","那是冷舌型的典型走向。暖池型的熱含量不會變負。"],["繼續增強，變成冷舌型","論文沒有這樣說。暖池型在冬季後很快減弱。"],["維持三年不變","暖池型的衰退反而比較快。"]],
+      why:"Kug 等：暖池型聖嬰之後，很少接著冷事件。"},
+    {id:"e4", s:"s5", q:"依 Kao 與 Yu，東太平洋型「位相反轉」的訊號是從哪裡來的？",
+      o:[["西太平洋的次表層距平沿斜溫層向東傳，在東邊浮出海面",""],["海面的冷水從南美沿岸向西擴散","反轉的訊號來自次表層，不是海面。"],["大氣裡的冷空氣南下","論文講的是海洋次表層的訊號。"],["東太平洋型沒有位相反轉","有。沒有位相反轉的是中太平洋型。"]],
+      why:"這符合延遲振盪子理論：次表層訊號東傳，使聖嬰轉成反聖嬰。"},
+    {id:"e5", s:"s5", q:"「像一個循環」和「像一次事件」，各是在說哪一型？",
+      o:[["東太平洋型像循環，中太平洋型像一次事件",""],["反過來","東太平洋型有位相反轉，才像循環。"],["兩型都像循環","中太平洋型看不到位相反轉。"],["兩型都像隨機事件","東太平洋型的演變符合振盪子理論，不是隨機的。"]],
+      why:"Kao 與 Yu：東太平洋型是循環；中太平洋型像事件或時期。Kug 等也說暖池型較像隨機事件。"},
+    // ---- ⑥ 影響和背景
+    {id:"f1", s:"s6", q:"北半球夏季，日本的天氣在聖嬰 Modoki 年和傳統聖嬰年有什麼不同？",
+      o:[["Modoki 年偏乾、偏暖；傳統聖嬰年偏涼、偏濕",""],["Modoki 年偏涼、偏濕；傳統聖嬰年偏乾、偏暖","反了。"],["兩種年份都一樣","Ashok 等特別指出兩者正好相反。"],["兩種年份對日本都沒有影響","有影響，而且方向相反。"]],
+      why:"Ashok 等：Modoki 時日本明顯偏乾、偏暖，和傳統聖嬰的影響正好相反。"},
+    {id:"f2", s:"s6", q:"Ashok 等認為，聖嬰 Modoki 在 1979 年以後更常出現，和什麼背景變化有關？",
+      o:[["赤道東風減弱，斜溫層的東西傾斜變小（變平）",""],["赤道東風增強，斜溫層傾斜得更厲害","反了。作者比較兩個時期，發現東風是減弱的。"],["太陽活動增強","論文沒有提太陽活動。"],["火山爆發變多","論文沒有提火山。"]],
+      why:"作者說這「似乎是」原因，用語保守；和全球暖化的關係還需要研究。"},
+    {id:"f3", s:"s6", q:"反聖嬰（冷事件）也能像聖嬰一樣清楚分成兩型嗎？Kug 等怎麼說？",
+      o:[["不容易，因為傳統的反聖嬰本來就偏西",""],["可以，而且比聖嬰更清楚","論文說冷事件不容易這樣分。"],["反聖嬰不會出現在中太平洋","反而是：傳統反聖嬰的冷中心本來就偏向中太平洋。"],["論文沒有討論","有討論，在結論的部分。"]],
+      why:"所以 Kug 等認為暖池型聖嬰比較像隨機事件，不像振盪。"},
+    {id:"f4", s:"s6", q:"某年秋季印度洋出現明顯的偶極型態，同時太平洋有聖嬰。依 Kao 與 Yu，這次聖嬰比較可能是哪一型？",
+      o:[["東太平洋型",""],["中太平洋型","中太平洋型比較影響南印度洋，不是秋季的印度洋偶極。"],["和型態無關","Kao 與 Yu 發現兩型和印度洋的關係不同。"],["這代表其實是反聖嬰","題目說的是聖嬰。"]],
+      why:"Kao 與 Yu：東太平洋型和熱帶印度洋關係強，秋季出現印度洋偶極型態。"},
+    {id:"f5", s:"s6", q:"關於「兩型是不是兩個獨立的模態」，這三篇論文的態度是？",
+      o:[["還沒有定論；Kao 與 Yu 說也可能是同一套動力的非線性表現",""],["三篇都已經證明是兩個獨立的現象","Ashok 等主張是獨立的模態，但 Kao 與 Yu 明白保留。"],["三篇都說只是觀測誤差","沒有一篇這樣說。"],["三篇都說是全球暖化造成的","Ashok 等只說和暖化的關係需要研究。"]],
+      why:"Kao 與 Yu：需要更多分析，才能確定它們是不是不同的模態。"},
+    {id:"f6", s:"s6", q:"北半球夏季，聖嬰 Modoki 對北美西岸的影響是什麼？",
+      o:[["偏乾，和一般對聖嬰的印象相反",""],["偏濕，和傳統聖嬰一樣","Ashok 等說這和傳統聖嬰的影響形成強烈對比。"],["沒有影響","有影響：偏乾。"],["偏冷多雪","題目是夏季，而且論文說的是偏乾。"]],
+      why:"Ashok 等：Modoki 時北美西岸偏乾；傳統聖嬰時北美西北部偏濕。"}
+  ];
+  const KEY = "enso_types_quiz_v1"; let ST = {};
+  try{ ST = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
+  const rec = id => ST[id] || (ST[id] = { n:0, ok:0, last:"" });
+  const isWrong = q => { const r = ST[q.id]; return r && (r.last === "no" || r.last === "guess"); };
+  const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  const box = $("quiz"), ana = $("ana"), back = $("backBtn");
+  let round = [], idx = 0, okN = 0, misses = [];
+
+  // 跳回去看那一段，再跳回題目
+  function goSec(s){
+    const el = $(s); el.scrollIntoView({ behavior:"smooth", block:"start" });
+    el.classList.add("flash"); setTimeout(()=> el.classList.remove("flash"), 2600); back.hidden = false;
+  }
+  back.addEventListener("click", ()=>{ $("s7").scrollIntoView({ behavior:"smooth", block:"start" }); back.hidden = true; });
+  const jumpBtn = s => `<button class="chip jump" data-go="${s}">回去看 ${SEC[s]}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) goSec(b.dataset.go); });
+
+  function build(onlyWrong){
+    const pri = q => isWrong(q) ? 0 : !ST[q.id] || !ST[q.id].n ? 1 : 2;
+    const pool = shuf(Q.filter(q => !onlyWrong || isWrong(q))).sort((a,b) => pri(a)-pri(b));
+    const out = [], cnt = {};
+    // 每一段先各出一題，再補到 10 題，確保六個概念都考到
+    for(const cap of (onlyWrong ? [99] : [1,2,99]))
+      for(const q of pool){ if(out.length >= 10) break; if(out.includes(q) || (cnt[q.s]||0) >= cap) continue; cnt[q.s] = (cnt[q.s]||0)+1; out.push(q); }
+    return shuf(out);
+  }
+  function start(onlyWrong){
+    round = build(onlyWrong); idx = 0; okN = 0; misses = [];
+    if(!round.length){ box.innerHTML = `<p class="lead">錯題本是空的。先練一回吧。</p>`; return; }
+    show();
+  }
+  function finish(q, right, diag){
+    const guess = box.querySelector(".guess input").checked, r = rec(q.id);
+    r.n++; if(right) r.ok++; r.last = !right ? "no" : guess ? "guess" : "ok"; save();
+    pracCount++; if(right){ pracOk++; okN++; } if(r.last !== "ok") misses.push(q);
+    logEv({ type:"quiz", q:q.id, sec:q.s, ok:right, guess });
+    const fb = box.querySelector(".fb"); fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
+    let h = right ? (guess ? "<b>答對了。</b>不過你說是用猜的，我先把它放進錯題本，之後再考你一次。" : "<b>答對了。</b>") : "<b>這題沒答對。</b>";
+    if(!right && diag) h += `<p><span class="dx">你可能是這樣想的</span>${esc(diag)}</p>`;
+    h += `<p><span class="dx k">關鍵</span>${esc(q.why)}</p>`;
+    h += `<div class="ctrl">${right && !guess ? "" : jumpBtn(q.s)}<button class="chip on" id="nextQ">${idx+1 < round.length ? "下一題" : "看這一回的結果"}</button></div>`;
+    fb.innerHTML = h; box.querySelector(".guess").style.display = "none";
+    $("nextQ").addEventListener("click", ()=>{ idx++; idx < round.length ? show() : summary(); });
+    renderAna();
+  }
+  function show(){
+    const q = round[idx];
+    let h = `<div class="q"><div class="qhead"><span>第 ${idx+1} / ${round.length} 題</span><span class="tag">${SEC[q.s]}</span></div><p class="t">${esc(q.q)}</p>`;
+    h += `<label class="guess"><input type="checkbox"> 這題我不太確定，是用猜的</label>`;
+    h += q.seq ? `<div class="ans"></div><div class="pool"></div><button class="chip" id="resetO">重排</button>` : `<div class="opts"></div>`;
+    h += `<div class="fb" hidden></div></div>`;
+    box.innerHTML = h;
+    if(q.seq){
+      const ans = box.querySelector(".ans"), pool = box.querySelector(".pool"); let pick = [], done = false;
+      const paint = () => {
+        ans.innerHTML = pick.length ? pick.map((t,i) => `<span class="oc">${i+1}. ${t}</span>`).join("<i>→</i>") : `<span class="ph">照順序點下面的選項</span>`;
+        [...pool.children].forEach(b => b.disabled = pick.includes(b.textContent));
+      };
+      shuf(q.seq).forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t;
+        b.addEventListener("click", ()=>{ if(done) return; pick.push(t); paint();
+          if(pick.length === q.seq.length){ done = true; $("resetO").style.display = "none";
+            const k = pick.findIndex((x,i) => x !== q.seq[i]), right = k < 0;
+            if(!right) ans.children[k*2].classList.add("no");
+            finish(q, right, right ? "" : (k === 0 ? `第一個應該是「${q.seq[0]}」。` : `「${q.seq[k-1]}」的下一個應該是「${q.seq[k]}」，不是「${pick[k]}」。`)); } });
+        pool.appendChild(b); });
+      $("resetO").addEventListener("click", ()=>{ if(!done){ pick = []; paint(); } }); paint();
+    } else {
+      const opts = box.querySelector(".opts"), order = shuf(q.o.map((_,i) => i)); let done = false;
+      order.forEach(i => { const b = document.createElement("button"); b.textContent = q.o[i][0]; b.dataset.i = i;
+        b.addEventListener("click", ()=>{ if(done) return; done = true; const right = i === 0;
+          b.classList.add(right ? "ok" : "no"); opts.querySelector('[data-i="0"]').classList.add("ok"); finish(q, right, q.o[i][1]); });
+        opts.appendChild(b); });
+    }
+  }
+  function summary(){
+    const bySec = {}; misses.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
+    let h = `<div class="q"><p class="t">這一回：${round.length} 題答對 ${okN} 題</p>`;
+    if(!misses.length) h += `<p>全部答對，而且都不是用猜的。很紮實。</p>`;
+    else {
+      h += `<p>下面這幾段再看一次，然後按「只練錯題」。</p>`;
+      for(const s in bySec) h += `<div class="miss"><b>${SEC[s]}</b>（${bySec[s].length} 題）${jumpBtn(s)}<ul>${bySec[s].map(q => `<li>${esc(q.q)}</li>`).join("")}</ul></div>`;
+    }
+    h += `<div class="ctrl"><button class="chip on" id="again">再練一回（錯的和沒做過的先出）</button>${misses.length ? `<button class="chip" id="onlyW">只練錯題</button>` : ""}</div></div>`;
+    box.innerHTML = h;
+    $("again").addEventListener("click", ()=> start(false));
+    if($("onlyW")) $("onlyW").addEventListener("click", ()=> start(true));
+    cloudSend({ type:"小測驗", detail:`兩種聖嬰 一回 ${round.length} 題；要再看：${Object.keys(bySec).map(s => SEC[s]).join("、") || "無"}`, score:`${okN}/${round.length}` });
+  }
+  function renderAna(){
+    const wrong = Q.filter(isWrong), seen = Q.filter(q => ST[q.id] && ST[q.id].n).length;
+    let h = `<p class="lead">題庫共 ${Q.length} 題，你做過 ${seen} 題。紀錄只存在這台裝置的瀏覽器。</p><div class="bars">`;
+    let weak = null, weakRate = 2;
+    for(const s in SEC){
+      let n = 0, ok = 0; Q.filter(q => q.s === s).forEach(q => { const r = ST[q.id]; if(r){ n += r.n; ok += r.ok; } });
+      const rate = n ? ok/n : 0; if(n >= 2 && rate < weakRate){ weakRate = rate; weak = s; }
+      h += `<div class="bar"><span class="nm">${SEC[s]}</span><span class="tr"><i style="width:${Math.round(rate*100)}%;background:${!n ? "#e5e7eb" : rate >= .8 ? "#16a34a" : rate >= .5 ? "#d97706" : "#dc2626"}"></i></span><span class="pc">${n ? `答對 ${ok}／${n}` : "還沒做"}</span></div>`;
+    }
+    h += `</div>`;
+    if(weak && weakRate < .8) h += `<div class="key">目前最需要再看的是 <b>${SEC[weak]}</b>。${jumpBtn(weak)}</div>`;
+    h += `<h3>錯題本（${wrong.length} 題）</h3>`;
+    if(!wrong.length) h += `<p style="color:var(--sub)">目前沒有錯題。答錯或用猜的題目會出現在這裡，之後答對就會移除。</p>`;
+    else h += `<ul class="wb">${wrong.map(q => `<li>${esc(q.q)} <span class="tag">${ST[q.id].last === "guess" ? "用猜的" : "答錯"}</span> ${jumpBtn(q.s)}</li>`).join("")}</ul><div class="ctrl"><button class="chip on" id="anaW">只練錯題（${Math.min(10, wrong.length)} 題）</button></div>`;
+    h += `<div class="ctrl"><button class="chip" id="clr">清除我的作答紀錄</button></div>`;
+    ana.innerHTML = h;
+    if($("anaW")) $("anaW").addEventListener("click", ()=>{ start(true); $("s7").scrollIntoView({ behavior:"smooth" }); });
+    $("clr").addEventListener("click", ()=>{ if(confirm("確定要清除這一課的作答紀錄和錯題本嗎？清掉就救不回來。")){ ST = {}; save(); renderAna(); } });
+  }
+  box.innerHTML = `<div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`;
+  $("go").addEventListener("click", ()=> start(false));
+  renderAna();
+})();
+</script>
+</body>
+</html>
