@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大氣科學｜聖嬰現象的兩種型態：三篇論文摘要</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --bg:#f4f6f8; --card:#ffffff;
+    --pri:#0f766e; --pri-soft:#d5f2ee; --red:#dc2626; --red-soft:#fee2e2;
+    --green:#15803d; --green-soft:#dcfce7; --amber:#b45309; --amber-soft:#fef3c7;
+    --blue:#1d4ed8; --blue-soft:#dbeafe; --vio:#6d28d9; --vio-soft:#ede9fe; --border:#e5e7eb; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.85;}
+  .wrap{max-width:860px; margin:0 auto; padding:20px 16px 80px;}
+  a{color:var(--blue);}
+
+  header.hero{background:linear-gradient(135deg,#b91c1c,#b45309 45%,#1d4ed8); color:#fff; border-radius:var(--radius); padding:26px 24px; margin-bottom:16px;}
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.22); border-radius:99px; padding:2px 12px; font-size:.8rem; margin-bottom:8px;}
+  header.hero h1{font-size:1.5rem; margin-bottom:6px;}
+  header.hero p{opacity:.95; font-size:.95rem;}
+
+  nav.toc{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  nav.toc a{background:#fff; border:1px solid var(--border); border-radius:99px; padding:3px 12px; font-size:.86rem; text-decoration:none; color:var(--ink);}
+  nav.toc a:hover{border-color:var(--pri); color:var(--pri);}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px;}
+  .card h2{font-size:1.18rem; color:var(--pri); margin-bottom:8px;}
+  .card h3{font-size:1rem; margin:14px 0 6px;}
+  .card ul,.card ol{margin-left:1.3em;}
+  .card p{margin-bottom:6px;}
+  .lead{font-size:.98rem; margin-bottom:10px;}
+  .pg{display:inline-block; background:#f1f5f9; color:#475569; border-radius:6px; padding:0 8px; font-size:.78rem; margin-left:6px; font-weight:normal; vertical-align:2px;}
+  .life{background:var(--amber-soft); border-left:4px solid var(--amber); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.94rem;}
+  .life b{color:var(--amber);}
+  .key{background:var(--pri-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.95rem; color:#134e4a;}
+  .note{background:var(--blue-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.9rem; color:#1e3a8a;}
+  .sup{border:2px solid #c4b5fd; background:#faf8ff; border-radius:10px; padding:8px 14px; margin:10px 0; font-size:.9rem;}
+  .sup .sl{display:inline-block; background:var(--vio); color:#fff; border-radius:6px; padding:0 8px; font-size:.78rem; font-weight:bold; margin-right:6px;}
+  .sup small{color:var(--sub);}
+  .term{border-bottom:2px dotted var(--pri); font-weight:bold;}
+  details.more{margin-top:10px; border:1px solid var(--border); border-radius:10px; padding:6px 14px; background:#fafbfc; font-size:.92rem;}
+  details.more summary{cursor:pointer; color:var(--sub); font-weight:bold; font-size:.9rem;}
+  details.more[open] summary{margin-bottom:6px;}
+
+  .ctrl{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0;}
+  .ctrl .lab{font-size:.86rem; color:var(--sub); margin-right:2px;}
+  .chip{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 13px; cursor:pointer; font-family:inherit; font-size:.88rem; color:var(--ink);}
+  .chip:hover{border-color:var(--pri); color:var(--pri);}
+  .chip.on{background:var(--pri); border-color:var(--pri); color:#fff;}
+  .chip.on:hover{color:#fff;}
+  .chip.big{padding:8px 16px; font-size:.95rem; font-weight:bold;}
+  .ck{font-size:.9rem; cursor:pointer;}
+  .slider{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0; font-size:.9rem;}
+  .slider input[type=range]{flex:1; min-width:180px; accent-color:var(--pri);}
+  .slider b{min-width:5.5em; display:inline-block;}
+  .slider .ends{display:flex; justify-content:space-between; width:100%; font-size:.78rem; color:var(--sub); margin-top:-6px;}
+
+  .stage{background:#fbfcfd; border:1px solid #e2e8f0; border-radius:12px; padding:6px;}
+  .stage canvas{display:block; width:100%; max-width:640px; margin:0 auto; touch-action:pan-y;}
+  .legend{display:flex; gap:12px; flex-wrap:wrap; font-size:.84rem; color:var(--sub); margin:6px 2px;}
+  .legend i{display:inline-block; width:18px; height:0; border-top:3px solid #000; margin-right:4px; vertical-align:4px;}
+  .legend i.d{border-top-style:dashed;}
+
+  .count{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-top:8px;}
+  .count div{background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:6px 10px; text-align:center;}
+  .count small{display:block; color:var(--sub); font-size:.78rem;}
+  .count b{font-size:1.15rem; color:var(--pri);}
+  .count b.up{color:var(--red);} .count b.dn{color:var(--blue);}
+  .status{border:2px solid #facc15; background:#fefce8; border-radius:12px; padding:8px 14px; margin-top:10px; font-size:.95rem;}
+
+  table{border-collapse:collapse; width:100%; font-size:.92rem; margin-top:10px;}
+  th,td{border:1px solid var(--border); padding:6px 8px; text-align:center;}
+  th{background:#f8fafc;}
+  td.l{text-align:left;}
+  td.chg{background:var(--amber-soft); font-weight:bold;}
+  tr.now td{outline:2px solid #facc15; outline-offset:-2px;}
+  .tw{overflow-x:auto;}
+
+  .q{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .q p.t{font-weight:bold; margin-bottom:6px;}
+  .q .opts{display:grid; gap:6px;}
+  .q button{border:1px solid var(--border); background:#fff; border-radius:8px; padding:7px 12px; font-family:inherit; font-size:.94rem; cursor:pointer; text-align:left; color:var(--ink);}
+  .q button:hover{border-color:var(--pri);}
+  .q button.ok{background:var(--green-soft); border-color:var(--green);}
+  .q button.no{background:var(--red-soft); border-color:var(--red);}
+  .q .qhead{display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--sub); margin-bottom:4px;}
+  .tag{display:inline-block; background:#f1f5f9; border-radius:99px; padding:0 9px; font-size:.78rem; color:#475569; white-space:nowrap;}
+  .guess{display:block; font-size:.88rem; color:var(--sub); margin:2px 0 8px; cursor:pointer;}
+  .fb{margin-top:10px; border-radius:10px; padding:10px 12px; font-size:.94rem;}
+  .fb.good{background:var(--green-soft);} .fb.bad{background:var(--red-soft);}
+  .fb p{margin-top:6px;}
+  .dx{display:inline-block; background:#fff; border:1px solid #fca5a5; color:#b91c1c; border-radius:6px; padding:0 7px; font-size:.8rem; font-weight:bold; margin-right:6px;}
+  .dx.k{border-color:#86efac; color:#15803d;}
+  .chip.jump{border-color:var(--blue); color:var(--blue);}
+  .ans{min-height:44px; border:2px dashed var(--border); border-radius:10px; padding:6px 8px; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;}
+  .ans .oc{background:var(--blue-soft); border-radius:8px; padding:1px 8px; font-size:.9rem;} .ans .oc.no{background:var(--red-soft); outline:2px solid var(--red);}
+  .ans i{color:var(--sub); font-style:normal;} .ans .ph{color:var(--sub); font-size:.88rem;}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;} .pool .chip:disabled{opacity:.3; cursor:default;}
+  .miss{border-top:1px dashed var(--border); padding-top:8px; margin-top:8px;} .miss ul{font-size:.9rem; color:var(--sub);} .miss .chip{margin-left:6px;}
+  .bars{display:grid; gap:6px;}
+  .bar{display:grid; grid-template-columns:10.5em 1fr 6.5em; gap:8px; align-items:center; font-size:.88rem;}
+  .bar .tr{height:12px; background:#f1f5f9; border-radius:99px; overflow:hidden;} .bar .tr i{display:block; height:100%; border-radius:99px;}
+  .bar .pc{color:var(--sub); text-align:right;}
+  .wb{font-size:.92rem;} .wb li{margin-bottom:6px;} .wb .chip{padding:2px 10px; font-size:.8rem;}
+  .card.flash{animation:flash 2.6s;} @keyframes flash{0%,60%{box-shadow:0 0 0 4px #facc15;}100%{box-shadow:0 0 0 0 transparent;}}
+  #backBtn{position:fixed; right:14px; bottom:16px; z-index:20; background:var(--blue); color:#fff; border:none; border-radius:99px; padding:11px 18px; font-family:inherit; font-size:1rem; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer;}
+  .predict{border:2px dashed #93c5fd; background:#f0f7ff; border-radius:12px; padding:10px 14px; margin:10px 0; font-size:.95rem;}
+  .predict .pb{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;}
+  .predict .pb button{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 14px; font-family:inherit; font-size:.9rem; cursor:pointer; color:var(--ink);}
+  .predict .pb button.on{border-color:var(--blue); background:var(--blue-soft);} .predict .pb button.ok{border-color:var(--green); background:var(--green-soft);}
+  [hidden]{display:none !important;}
+  footer{text-align:center; color:var(--sub); font-size:.8rem; margin-top:24px;}
+  .src{font-size:.86rem;} .src li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">大氣科學／海洋科學 · 聖嬰現象 · 論文摘要</span>
+  <h1>聖嬰現象的兩種型態：三篇論文摘要</h1>
+  <p>三篇論文用不同的名字，描述同一類現象：暖海溫中心不在東太平洋、而在中太平洋的聖嬰。這一頁只做摘要和機制說明。想看會動的圖，請開<a href="聖嬰現象的兩種型態_東太平洋型和中太平洋型.html" style="color:#fff">互動教材</a>。</p>
+</header>
+
+<nav class="toc">
+  <a href="#t0">名稱對照</a><a href="#p1">① Ashok 等 2007</a><a href="#p2">② Kug 等 2009</a><a href="#p3">③ Kao 與 Yu 2009</a><a href="#cmp">三篇合看</a><a href="#err">要留意的地方</a><a href="#gl">名詞對照</a>
+</nav>
+
+<div class="card" id="t0">
+  <h2>三篇論文的名稱對照</h2>
+  <div class="tw"><table>
+    <tr><th>論文</th><th>傳統的那一型</th><th>中太平洋的那一型</th><th>怎麼分</th></tr>
+    <tr><td class="l">Ashok 等（2007）</td><td>聖嬰（El Niño）</td><td>聖嬰 Modoki（El Niño Modoki，又譯類聖嬰）</td><td class="l">海溫距平的第二個 EOF 模態；EMI 指數</td></tr>
+    <tr><td class="l">Kug 等（2009）</td><td>冷舌型聖嬰（cold tongue El Niño，CT）</td><td>暖池型聖嬰（warm pool El Niño，WP）</td><td class="l">比較 Niño-3 區和 Niño-4 區的海溫</td></tr>
+    <tr><td class="l">Kao 與 Yu（2009）</td><td>東太平洋型（eastern-Pacific type，EP）</td><td>中太平洋型（central-Pacific type，CP）</td><td class="l">先做迴歸、再做 EOF</td></tr>
+  </table></div>
+  <p style="font-size:.88rem;color:var(--sub)">Kug 等認為這些名稱是「從略為不同的角度看同一現象」。但三篇的定義和挑出的年份不完全相同，見「三篇合看」。</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="card" id="p1">
+  <h2>① Ashok 等（2007）：聖嬰 Modoki 及其可能的遙相關</h2>
+  <p style="font-size:.86rem;color:var(--sub)">Ashok, K., S. K. Behera, S. A. Rao, H. Weng, and T. Yamagata (2007), El Niño Modoki and its possible teleconnection, <i>J. Geophys. Res.</i>, 112, C11007, doi:10.1029/2006JC003798.</p>
+
+  <h3>研究問題</h3>
+  <p>2004 年赤道太平洋的海表溫度距平（sea surface temperature anomaly，SSTA）呈現「緯向三極」：中太平洋偏暖，東、西兩側偏冷。這是傳統聖嬰演變的一部分，還是另一個獨立的現象？</p>
+  <p>作者稱它為聖嬰 Modoki。Modoki 是日文古語，意思是「相似但不同」。</p>
+
+  <h3>資料和方法</h3>
+  <ul>
+    <li>主要分析期間：1979 年 1 月到 2005 年 2 月。選 1979 年以後，是為了資料品質，也避開 1970 年代中期的太平洋氣候型態轉變（regime shift）。</li>
+    <li>資料：HadISST 海溫、GPCP 降水、NCEP/NCAR 再分析的氣壓與風、SODA 海面高度與次表層溫度等。</li>
+    <li>方法：經驗正交函數（empirical orthogonal function，EOF）分析、合成分析、偏相關（去掉 Niño-3 和印度洋偶極的影響）。</li>
+  </ul>
+
+  <h3>重點內容</h3>
+  <ol>
+    <li><b>EOF 結果。</b>熱帶太平洋月平均海溫距平的第一模態約占 45% 變異，是傳統聖嬰的型態。第二模態占 12%，是緯向三極：中太平洋一個符號，東、西兩側相反。中太平洋的訊號向兩個半球的東側延伸，呈馬蹄形（horseshoe pattern）。</li>
+    <li><b>它和傳統聖嬰幾乎不相關。</b>第二模態的時間序列（PC2）和 Niño-3 指數的相關只有 −0.09；第一模態（PC1）和 Niño-3 的相關是 0.98。兩個模態互相最多只能解釋約 30% 的變異。暖中心不會傳到 Niño-1+2 區，只到中太平洋。</li>
+    <li><b>聖嬰 Modoki 指數（El Niño Modoki index，EMI）。</b><br>
+      EMI ＝ [SSTA]<sub>A</sub> − 0.5 × [SSTA]<sub>B</sub> − 0.5 × [SSTA]<sub>C</sub>，方括號是區域平均。<br>
+      A 區：165°E–140°W，10°S–10°N（中）。B 區：110°W–70°W，15°S–5°N（東）。C 區：125°E–145°E，10°S–20°N（西）。<br>
+      EMI 和 PC2 的相關是 0.91；和 Niño-4 是 0.73，和 Niño-3 只有 0.13。</li>
+    <li><b>典型事件。</b>EMI 的振幅達到 0.7 個季節標準差（夏季標準差 0.5°C，冬季 0.54°C）以上算典型。聖嬰 Modoki 年：1986、1990、1991、1992、1994、2002、2004。</li>
+    <li><b>時間特徵。</b>事件從北半球夏季持續到冬季，在其中一季達到高峰。EMI 有約 4 年的年際訊號，和約 12 年的緩慢變化訊號；Niño-3 沒有顯著的年代際訊號。</li>
+    <li><b>大氣也是三極。</b>中太平洋大範圍低壓，東、西兩側高壓。因為大氣和海洋一起變化，整體稱為 ENSO Modoki。</li>
+    <li><b>兩個沃克環流胞。</b>低層（850 hPa）西側是西風距平、東側是東風距平，在中太平洋輻合；高層（200 hPa）相反。形成兩個距平的沃克環流（Walker circulation）胞，共同的上升支在赤道中太平洋，東、西兩側下沉、少雨。傳統聖嬰只有單一環流胞。</li>
+  </ol>
+
+  <h3>機制和成因</h3>
+  <p style="font-size:.88rem;color:var(--sub)">作者的用語很保守，多用「可能」「似乎」。</p>
+  <ol>
+    <li><b>高峰前約 12 個月：</b>西太平洋出現西風距平，可能激發下沉的赤道凱爾文波（downwelling equatorial Kelvin wave），使中到東太平洋的斜溫層（thermocline）加深。</li>
+    <li><b>高峰前約 6 個月：</b>東太平洋也出現東風距平。兩股風在中太平洋輻合，中太平洋的斜溫層更深。</li>
+    <li><b>高峰：</b>從西邊來的下沉凱爾文波，和從東邊來的羅士比波（Rossby wave），一起加強中太平洋的增暖。作者把海溫增暖歸因於次表層的海洋過程。</li>
+    <li><b>衰退：</b>東側的東風和赤道湧升增強，羅士比波向西傳，西側的西風減弱。</li>
+    <li>整體看起來，幾乎是停在中太平洋的駐波模態（standing mode）。</li>
+  </ol>
+  <p><b>為什麼近年變多：</b>把 1979–2004 年的平均和 1958–1978 年相比，赤道東風減弱。這使海溫的緯向梯度變小，斜溫層的緯向傾斜也變小（變平）。作者認為這「似乎是」聖嬰 Modoki 更常出現、更持久的原因。和全球暖化有沒有關係，作者說還需要研究。</p>
+
+  <h3>遙相關（teleconnection）</h3>
+  <div class="tw"><table>
+    <tr><th>季節</th><th>地區</th><th>聖嬰 Modoki</th><th>傳統聖嬰</th></tr>
+    <tr><td rowspan="5">北半球夏季（6–9 月）</td><td>日本</td><td class="l">明顯偏乾、偏暖</td><td class="l">偏涼、偏濕（正好相反）</td></tr>
+    <tr><td>北美西岸</td><td class="l">偏乾</td><td class="l">北美西北部偏濕</td></tr>
+    <tr><td>印度</td><td class="l">南部較大範圍偏乾</td><td class="l">只有中東部</td></tr>
+    <tr><td>澳洲</td><td class="l">東南部和東部大部分少雨</td><td class="l">只有中西部多雨</td></tr>
+    <tr><td>南美（赤道到 40°S）</td><td class="l" colspan="2">兩者的影響相反</td></tr>
+    <tr><td rowspan="2">北半球冬季（12–2 月）</td><td>赤道太平洋</td><td class="l">東太平洋偏乾；中太平洋到墨西哥有一條多雨帶</td><td class="l">中到東太平洋多雨</td></tr>
+    <tr><td>紐西蘭</td><td class="l">多雨</td><td class="l">北部較乾、較冷</td></tr>
+  </table></div>
+  <p style="font-size:.88rem">作者提出的可能途徑：中太平洋加熱激發的羅士比波列；東亞方面有太平洋–日本型（Pacific-Japan pattern）等假說。機制仍待釐清。</p>
+
+  <h3>作者自己說的限制</h3>
+  <ul>
+    <li>資料只有 26 年，年代際變化的解讀要小心。</li>
+    <li>大部分討論受限於線性的觀點。</li>
+    <li>遙相關的機制還沒有確定，需要模式實驗。</li>
+    <li>反聖嬰 Modoki（La Niña Modoki）的影響只是「預期」相反，沒有實際分析。文中只提到 1998 年。</li>
+  </ul>
+</div>
+
+<!-- ============ 2 ============ -->
+<div class="card" id="p2">
+  <h2>② Kug 等（2009）：冷舌型聖嬰和暖池型聖嬰</h2>
+  <p style="font-size:.86rem;color:var(--sub)">Kug, J.-S., F.-F. Jin, and S.-I. An (2009), Two types of El Niño events: Cold tongue El Niño and warm pool El Niño, <i>J. Climate</i>, 22, 1499–1515.</p>
+
+  <h3>資料和分類方法</h3>
+  <ul>
+    <li>資料：ERSST v2 海溫、NCEP/NCAR 再分析（1970–2005 年）；CMAP 降水、GODAS 海洋資料（1980–2005 年）。</li>
+    <li>挑事件：9 月到隔年 2 月平均的 Niño-3 區（5°S–5°N，150°–90°W）或 Niño-4 區（5°S–5°N，160°E–150°W）海溫距平，超過各自的一個標準差。共 12 次。</li>
+    <li>分組：依赤道海溫距平的東西位置分成三組。這一步是定性判斷，論文沒有給正式的不等式。</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>組別</th><th>年份</th><th>特徵</th></tr>
+    <tr><td>冷舌型（CT），4 次</td><td class="l">1972–73、1976–77、1982–83、1997–98</td><td class="l">Niño-3 遠大於 Niño-4</td></tr>
+    <tr><td>暖池型（WP），5 次</td><td class="l">1977–78、1990–91、1994–95、2002–03、2004–05</td><td class="l">Niño-4 都大於 1 個標準差，Niño-3 都小於</td></tr>
+    <tr><td>混合型，3 次</td><td class="l">1986–87、1987–88、1991–92</td><td class="l">最大距平在 120°–150°W 之間</td></tr>
+  </table></div>
+  <p>多數暖池型事件發生在 1990 年以後。</p>
+
+  <h3>重點內容：兩型長得哪裡不一樣</h3>
+  <div class="tw"><table>
+    <tr><th></th><th>冷舌型（CT）</th><th>暖池型（WP）</th></tr>
+    <tr><td>海溫距平</td><td class="l">夏季在東太平洋發展，最大值在東邊界沿岸</td><td class="l">侷限在中太平洋；慢慢發展到冬季，幾乎不移動；之後一季內快速減弱</td></tr>
+    <tr><td>降水、上升運動</td><td class="l">向東延伸到東太平洋</td><td class="l">中心偏西，侷限在國際換日線附近</td></tr>
+    <tr><td>低層緯向風</td><td class="l">成熟期在中、東太平洋有強西風距平</td><td class="l">西風距平偏西（130°E–160°W），東西範圍較小；東太平洋出現東風距平</td></tr>
+    <tr><td>海平面（代表斜溫層深度）</td><td class="l">東高西低的蹺蹺板型態很清楚</td><td class="l">正距平在中太平洋，最大值在 150°W 附近；東太平洋距平很小</td></tr>
+  </table></div>
+  <p>冷舌型的最大海溫距平約是暖池型的三倍，但上升運動的最大值只有 1.5 倍。原因是中太平洋的背景海溫較高，同樣大小的距平對大氣更有效。</p>
+
+  <h3>機制一：為什麼冷舌型之後會轉成反聖嬰，暖池型不會</h3>
+  <ul>
+    <li><b>冷舌型：</b>海平面的緯向坡度很陡。這個坡度產生向極的地轉流，把赤道的熱含量（heat content）強烈「放電」（discharge）到赤道以外。高峰之後赤道熱含量快速變成負的，於是轉成反聖嬰（La Niña）。這符合充電振盪子（recharge oscillator）理論。</li>
+    <li><b>暖池型：</b>海平面最大值在 150°W。它的西側，海平面向東升高，造成向極的輸送；它的東側，海平面向東降低，造成向赤道的輸送。兩者互相抵銷，放電沒有效率。高峰之後赤道熱含量不會變成負的，所以之後很少接著冷事件。</li>
+  </ul>
+
+  <h3>機制二：混合層熱收支</h3>
+  <p style="font-size:.88rem;color:var(--sub)">論文只對暖池型的 4 次事件計算收支，混合層（mixed layer）取海洋上層 50 公尺。上橫線代表氣候平均，撇號代表距平。</p>
+  <ul>
+    <li><b>緯向平流回饋（zonal advective feedback）：−u′ ∂T̄/∂x。</b>距平洋流搬運平均海溫。這一項和觀測到的海溫變化同步，大小也相當，對暖池型的發展和衰退都是關鍵。發展期洋流距平向東，帶來暖平流；衰退期洋流距平向西，帶來冷平流。</li>
+    <li><b>斜溫層回饋（thermocline feedback）：−w̄ ∂T′/∂z。</b>平均湧升搬運次表層的溫度距平。在暖池型裡它一直是增暖，但整體比水平平流小。作者推測是因為中太平洋的混合層較深。</li>
+    <li><b>冷舌型：</b>這篇沒有計算。作者引用前人的研究：平均湧升造成的垂直平流，在發展期和衰退期都占主導。</li>
+    <li>暖池型期間，東太平洋的東風距平會透過湧升、蒸發和混合，抑制當地增暖。作者稱這是「可能的機制」。</li>
+  </ul>
+
+  <h3>其他論點</h3>
+  <ul>
+    <li>冷事件不容易這樣分成兩型，因為傳統的反聖嬰本來就偏西。所以暖池型聖嬰比較像隨機發生的事件，不像振盪。</li>
+    <li>暖池型頻繁發生，會讓平均狀態累積增暖。近年變多的原因，作者說「還不清楚」。</li>
+  </ul>
+
+  <h3>作者自己說的限制</h3>
+  <ul>
+    <li>降水的合成只用了 2 次冷舌型、4 次暖池型事件；海洋分析只有 4 次暖池型事件。</li>
+    <li>再分析資料本身有不確定性。</li>
+    <li>熱收支不閉合：平流各項加起來，比觀測到的變化偏正。</li>
+  </ul>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="card" id="p3">
+  <h2>③ Kao 與 Yu（2009）：對比東太平洋型和中太平洋型 ENSO</h2>
+  <p style="font-size:.86rem;color:var(--sub)">Kao, H.-Y., and J.-Y. Yu (2009), Contrasting eastern-Pacific and central-Pacific types of ENSO, <i>J. Climate</i>, 22, 615–632.</p>
+
+  <h3>資料和方法</h3>
+  <ul>
+    <li>資料：HadISST 海溫（只用 1950 年以後）、GECCO 海洋同化資料的次表層溫度（1952–2001 年）、NCEP/NCAR 風應力、GPCP 降水（1979–2007 年）。</li>
+    <li>問題：直接做 EOF，前兩個模態（55.7%、11.1%）各自都混有兩種型態。</li>
+    <li>做法：先用迴歸去掉另一型的訊號，再做 EOF。
+      <ul>
+        <li>去掉和 Niño-1+2 指數有關的部分，第一模態（殘餘變異的 38%）就是<b>中太平洋型</b>。</li>
+        <li>去掉和 Niño-4 指數有關的部分，第一模態（殘餘變異的 36%）就是<b>東太平洋型</b>。</li>
+      </ul>
+    </li>
+    <li>兩個模態的時間序列就是 CP 指數和 EP 指數。作者另外用群集分析（cluster analysis）確認，這兩種型態不是方法造成的假象。</li>
+    <li>挑事件：指數超過一個標準差、持續三個月以上。共 EP 聖嬰 7 次、EP 反聖嬰 14 次、CP 聖嬰 17 次、CP 反聖嬰 10 次。</li>
+  </ul>
+
+  <h3>重點內容：兩型對照</h3>
+  <div class="tw"><table>
+    <tr><th></th><th>東太平洋型（EP）</th><th>中太平洋型（CP）</th></tr>
+    <tr><td>海溫距平位置</td><td class="l">從南美沿岸沿赤道伸向中太平洋，主要在 Niño-1+2 和 Niño-3 區</td><td class="l">侷限在 160°E–120°W（Niño-3.4 和 Niño-4 區），並向東北伸到墨西哥、中美洲外海的副熱帶</td></tr>
+    <tr><td>次表層</td><td class="l">涵蓋整個海盆。太平洋東、西兩側有大而反相的次表層溫度距平</td><td class="l">先出現在表層，再向下延伸到約 100 公尺的淺層，在當地斜溫層（約 150–200 公尺）之上</td></tr>
+    <tr><td>風應力距平</td><td class="l">涵蓋熱帶太平洋的大部分</td><td class="l">限於赤道中、西太平洋（130°E–160°W）和澳洲外海</td></tr>
+    <tr><td>降水</td><td class="l">反映沃克環流的東西移動；印尼和亞馬遜是相反的符號</td><td class="l">偶極型，和間熱帶輻合區（ITCZ）的南北移動有關；對印尼影響小很多</td></tr>
+    <tr><td>怎麼開始、怎麼傳</td><td class="l">從南美沿岸出現，向西傳到中太平洋，在赤道外衰退</td><td class="l">先出現在換日線附近，原地發展成 V 字形，原地衰退；看不到明顯的傳播</td></tr>
+    <tr><td>位相反轉</td><td class="l">有。成熟後西太平洋的次表層距平沿斜溫層向東傳，在東邊浮出海面，使位相反轉</td><td class="l">沒有可辨認的位相反轉訊號</td></tr>
+    <tr><td>季節</td><td class="l">春季起始（Niño-1+2 區 3 月），北半球冬季成熟</td><td class="l">夏季起始，12–1 月最強，隔年早春衰退</td></tr>
+    <tr><td>持續時間</td><td class="l">約 15 個月</td><td class="l">約 8 個月</td></tr>
+    <tr><td>週期</td><td class="l">1976/77 年以前約 2 年，之後約 4 年</td><td class="l">約 2 年；1976/77 年前後沒有突然改變</td></tr>
+  </table></div>
+
+  <h3>機制和成因</h3>
+  <ul>
+    <li><b>東太平洋型：</b>演變過程符合延遲振盪子理論（delayed-oscillator theory）。它是涵蓋整個海盆的海氣耦合現象，生成和位相反轉都靠斜溫層的變化。行為像一個循環（cycle）。</li>
+    <li><b>中太平洋型：</b>和斜溫層變化的關係較小，可能更受大氣強迫影響。它是局地的海氣耦合現象。行為像一次事件（event）或一段時期（epoch），不像循環。</li>
+    <li><b>作者的推測（沒有檢驗）：</b>局地的大氣強迫，可能來自季內振盪（Madden–Julian oscillation，MJO）和亞洲、澳洲季風。兩型的差別，可能和觸發機制發生的時間點有關。</li>
+  </ul>
+
+  <h3>遙相關</h3>
+  <ul>
+    <li>東太平洋型和熱帶印度洋的關係強：聖嬰年秋季出現印度洋偶極（Indian Ocean dipole，IOD）型態，高峰後轉為全海盆增暖。</li>
+    <li>中太平洋型比較影響南印度洋的海溫。</li>
+    <li>對中緯度的影響「可能不同」，作者只是推測。</li>
+  </ul>
+
+  <h3>其他論點和限制</h3>
+  <ul>
+    <li>CP 指數和 Ashok 等的 EMI 相關 0.82。</li>
+    <li>1980 年代以後，許多聖嬰事件呈現中太平洋型。</li>
+    <li>Niño-3.4 指數分不出這兩型，需要新的指數。</li>
+    <li>作者說：需要更多分析，才能確定它們是不是兩個不同的模態；也可能是同一套 ENSO 動力的非線性表現。</li>
+  </ul>
+</div>
+
+<!-- ============ compare ============ -->
+<div class="card" id="cmp">
+  <h2>三篇合看</h2>
+  <h3>共同的結論</h3>
+  <p>暖中心在中太平洋的那一型：範圍較小、強度較弱；暖中心不會傳到東邊界；和整個海盆的斜溫層蹺蹺板關係較弱；之後不容易轉成反聖嬰；1980 或 1990 年代以後比較常見。</p>
+  <h3>三篇對機制的說法，重點不同</h3>
+  <div class="tw"><table>
+    <tr><th>論文</th><th>中太平洋為什麼會暖</th><th>為什麼不轉成反聖嬰</th></tr>
+    <tr><td class="l">Ashok 等</td><td class="l">東、西兩股風距平在中太平洋輻合，加上波動，使中太平洋斜溫層加深。歸因於次表層海洋過程</td><td class="l">沒有討論放電。強調它多半不是聖嬰演變的一部分</td></tr>
+    <tr><td class="l">Kug 等</td><td class="l">緯向平流回饋為主；垂直平流（斜溫層回饋）較小</td><td class="l">海平面最大值在中太平洋，向極和向赤道的輸送互相抵銷，放電沒有效率</td></tr>
+    <tr><td class="l">Kao 與 Yu</td><td class="l">淺層、局地的海氣耦合；可能受大氣強迫；和斜溫層變化關係小</td><td class="l">次表層沒有東傳的反相訊號，看不到位相反轉</td></tr>
+  </table></div>
+  <p><b>要注意：</b>這三種說法並不完全一致。Ashok 等把增暖歸因於次表層和斜溫層；Kug 等算出來垂直平流比較小；Kao 與 Yu 說和斜溫層變化關係小。三篇都承認機制還沒有定論。</p>
+  <h3>定義和年份不完全相同</h3>
+  <ul>
+    <li>聖嬰 Modoki 的定義要求東、西兩側都偏冷（三極）。暖池型和中太平洋型的定義沒有這個要求。</li>
+    <li>1986–87 和 1991–92 年：Kug 等歸為混合型；Ashok 等把 1986、1991、1992 列為聖嬰 Modoki 年。</li>
+    <li>1977–78 年：Kug 等歸為暖池型，Kao 與 Yu 也拿它當中太平洋型的例子；Ashok 等的分析從 1979 年開始，沒有涵蓋。</li>
+  </ul>
+  <div class="sup"><span class="sl">補充（三篇論文沒寫）</span>2015 年的一篇回顧（Capotondi 等，<i>Bull. Amer. Meteor. Soc.</i>）主張，把 ENSO 的多樣性看成「連續的變化，加上顯眼的極端」，比看成截然不同的兩型更合適；而且較強的聖嬰，暖中心傾向偏東。<br><small>來源：美國 NOAA 物理科學實驗室 2015 年 7 月 28 日的研究介紹：<a href="https://psl.noaa.gov/news/2015/072815.html" target="_blank" rel="noopener">psl.noaa.gov/news/2015/072815.html</a></small></div>
+</div>
+
+<div class="card" id="err">
+  <h2>要留意的地方</h2>
+  <h3>論文內看起來前後不一致的地方（請對照原文確認，這裡沒有自行更正）</h3>
+  <ul>
+    <li><b>Ashok 等：</b>摘要寫分析期間是 1979–2005，內文和圖說寫 1979–2004。EMI 和 PC2 的相關，一處寫 0.91，另一處寫 0.93。比較用的早期基準，一處寫 1960–1978，另一處寫 1958–1978。相似年份的清單，一處沒有 1992 和 2004，另一處有。</li>
+    <li><b>Kug 等：</b>熱收支方程式的第 4 到 6 項，印出來時速度沒有上橫線，和第 7 到 9 項重複；照內文應該是平均流（ū、v̄、w̄）。第 3 節描述冷舌型的風，寫赤道「東」太平洋有顯著東風，但前後文的意思像是「西」太平洋。</li>
+    <li><b>Kao 與 Yu：</b>第 5 節有一句寫印度洋「東側變暖、西側變冷」，和它前後的句子相反，東西可能寫反。同一節的「圖 13b」應該是圖 14b。文中的「1971–72」聖嬰，一般寫成 1972–73。</li>
+  </ul>
+  <h3>這份摘要本身的限制</h3>
+  <ul>
+    <li>Ashok 等那一篇的檔案超過下載上限，只讀到文字版，圖沒有看到。EMI 公式裡的兩個減號在文字版遺失，這裡是照三極的定義補上的。</li>
+    <li>三篇都是依文字和圖說整理。只能從圖上讀出來的數值（例如每一次事件的指數大小）沒有列入。</li>
+    <li>這是摘要，不是全文翻譯。引用時請回到原文。</li>
+  </ul>
+</div>
+
+<div class="card" id="gl">
+  <h2>名詞對照</h2>
+  <div class="tw"><table>
+    <tr><th>中文</th><th>原文</th><th>說明</th></tr>
+    <tr><td>聖嬰／反聖嬰</td><td>El Niño / La Niña</td><td class="l">赤道中、東太平洋海溫偏暖／偏冷的事件</td></tr>
+    <tr><td>聖嬰–南方振盪</td><td>El Niño–Southern Oscillation (ENSO)</td><td class="l">海洋的聖嬰加上大氣的南方振盪</td></tr>
+    <tr><td>海表溫度距平</td><td>sea surface temperature anomaly (SSTA)</td><td class="l">海表溫度減去氣候平均</td></tr>
+    <tr><td>冷舌／暖池</td><td>cold tongue / warm pool</td><td class="l">赤道東太平洋的低溫帶／西太平洋的高溫區</td></tr>
+    <tr><td>斜溫層</td><td>thermocline</td><td class="l">海洋裡溫度隨深度快速下降的那一層</td></tr>
+    <tr><td>混合層</td><td>mixed layer</td><td class="l">海洋最上層、溫度上下均勻的一層</td></tr>
+    <tr><td>沃克環流</td><td>Walker circulation</td><td class="l">赤道太平洋上空東西向的大氣環流</td></tr>
+    <tr><td>經驗正交函數</td><td>empirical orthogonal function (EOF)</td><td class="l">把資料拆成幾個主要空間型態的統計方法；對應的時間序列叫主成分（PC）</td></tr>
+    <tr><td>緯向平流回饋</td><td>zonal advective feedback</td><td class="l">距平洋流搬運平均海溫：−u′ ∂T̄/∂x</td></tr>
+    <tr><td>斜溫層回饋</td><td>thermocline feedback</td><td class="l">平均湧升搬運次表層溫度距平：−w̄ ∂T′/∂z</td></tr>
+    <tr><td>充放電</td><td>recharge–discharge</td><td class="l">赤道熱含量的累積和流失</td></tr>
+    <tr><td>充電振盪子</td><td>recharge oscillator</td><td class="l">用充放電解釋 ENSO 循環的理論（Jin 1997）</td></tr>
+    <tr><td>延遲振盪子</td><td>delayed oscillator</td><td class="l">用海洋波動的延遲回饋解釋 ENSO 循環的理論</td></tr>
+    <tr><td>凱爾文波／羅士比波</td><td>Kelvin wave / Rossby wave</td><td class="l">沿赤道向東傳／向西傳的海洋波動</td></tr>
+    <tr><td>遙相關</td><td>teleconnection</td><td class="l">一地的異常影響到遠方的天氣和氣候</td></tr>
+    <tr><td>間熱帶輻合區</td><td>intertropical convergence zone (ITCZ)</td><td class="l">赤道附近的雨帶</td></tr>
+    <tr><td>印度洋偶極</td><td>Indian Ocean dipole (IOD)</td><td class="l">印度洋東西兩側海溫相反的型態</td></tr>
+    <tr><td>Niño-3、Niño-4、Niño-3.4、Niño-1+2 區</td><td>（沿用原文）</td><td class="l">赤道太平洋上用來算指數的固定區域</td></tr>
+    <tr><td>Modoki</td><td>（沿用原文）</td><td class="l">日文古語，「相似但不同」</td></tr>
+  </table></div>
+</div>
+
+<footer>依 Ashok 等（2007）、Kug 等（2009）、Kao 與 Yu（2009）三篇論文整理的中文摘要。不是全文翻譯，引用請回到原文。</footer>
+</div>
+</body>
+</html>
