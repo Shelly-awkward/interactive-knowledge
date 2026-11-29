@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國二歷史｜宋元到明清：誰打誰、錢怎麼流、東西怎麼傳</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --bg:#f7f5f2; --card:#ffffff;
+    --pri:#9a3412; --pri-soft:#ffedd5;
+    --shen:#ea580c; --shen-soft:#ffedd5; --liu:#0d9488; --liu-soft:#ccfbf1;
+    --red:#dc2626; --red-soft:#fee2e2;
+    --green:#15803d; --green-soft:#dcfce7; --amber:#b45309; --amber-soft:#fef3c7;
+    --blue:#1d4ed8; --blue-soft:#dbeafe; --border:#e5e7eb; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.85;}
+  .wrap{max-width:860px; margin:0 auto; padding:20px 16px 80px;}
+  a{color:var(--blue);}
+
+  header.hero{background:linear-gradient(135deg,#c2410c,#9a3412 50%,#0f766e); color:#fff; border-radius:var(--radius); padding:26px 24px; margin-bottom:16px;}
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.22); border-radius:99px; padding:2px 12px; font-size:.8rem; margin-bottom:8px;}
+  header.hero h1{font-size:1.5rem; margin-bottom:6px;}
+  header.hero p{opacity:.95; font-size:.95rem;}
+
+  nav.toc{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  nav.toc a{background:#fff; border:1px solid var(--border); border-radius:99px; padding:3px 12px; font-size:.86rem; text-decoration:none; color:var(--ink);}
+  nav.toc a:hover{border-color:var(--pri); color:var(--pri);}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px;}
+  .card h2{font-size:1.18rem; color:var(--pri); margin-bottom:8px;}
+  .card h2.s{color:var(--shen);} .card h2.l{color:var(--liu);}
+  .card h3{font-size:1rem; margin:14px 0 6px;}
+  .card ul,.card ol{margin-left:1.3em;}
+  .card li{margin-bottom:2px;}
+  .lead{font-size:.98rem; margin-bottom:10px;}
+  .sup{background:var(--amber-soft); border-left:4px solid var(--amber); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.93rem;}
+  .sup > b:first-child{color:var(--amber);}
+  .sup ul{margin-top:2px;}
+  .key{background:var(--pri-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.95rem; color:#7c2d12;}
+  .key.l{background:var(--liu-soft); color:#134e4a;}
+  .note{background:var(--blue-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.9rem; color:#1e3a8a;}
+  mark{background:#fef08a; border-radius:3px; padding:0 2px;}
+
+  .ctrl{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0;}
+  .ctrl .lab{font-size:.86rem; color:var(--sub); margin-right:2px;}
+  .chip{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 13px; cursor:pointer; font-family:inherit; font-size:.88rem; color:var(--ink);}
+  .chip:hover{border-color:var(--pri); color:var(--pri);}
+  .chip.on{background:var(--pri); border-color:var(--pri); color:#fff;}
+  .chip.on:hover{color:#fff;}
+  .chip.big{padding:8px 16px; font-size:.95rem; font-weight:bold;}
+  .chip.s.on{background:var(--shen); border-color:var(--shen);} .chip.l.on{background:var(--liu); border-color:var(--liu);}
+  .chip:disabled{opacity:.4; cursor:default;}
+
+  /* 時間軸 */
+  .tlw{overflow-x:auto; padding-bottom:4px;}
+  .tl{display:grid; grid-template-columns:repeat(7,minmax(96px,1fr)); gap:5px; min-width:700px;}
+  .tl .band{font-size:.82rem; font-weight:bold; text-align:center; border-radius:6px; padding:1px 4px; color:#fff;}
+  .tl .b1{background:#6b7280;} .tl .b2{background:var(--pri);}
+  .tl button{border:1px solid var(--border); background:#fff; border-radius:10px; padding:6px 6px; font-family:inherit; font-size:.82rem; cursor:pointer; color:var(--ink); line-height:1.45; text-align:center;}
+  .tl button b{display:block; font-size:.98rem; color:var(--pri);}
+  .tl button.on{border-color:var(--pri); background:var(--pri-soft);}
+  .tl button.x{border-style:dashed;}
+  .tlinfo{border:2px solid #facc15; background:#fefce8; border-radius:12px; padding:10px 14px; margin-top:10px; font-size:.95rem;}
+  .chain{display:grid; gap:6px; margin-top:8px;}
+  .chain .r{display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:6px; align-items:center; font-size:.9rem;}
+  .chain .r > div{border:1px solid var(--border); border-radius:10px; padding:6px 8px; text-align:center; background:#fff;}
+  .chain .r > i{font-style:normal; color:var(--sub);}
+  .chain .r > div small{display:block; color:var(--sub); font-size:.78rem;}
+  @media (max-width:560px){ .chain .r{grid-template-columns:1fr;} .chain .r > i{text-align:center; transform:rotate(90deg);} }
+
+  /* 地圖 */
+  .mapbox{display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; margin-top:8px;}
+  .mapbox .m{flex:0 1 300px; background:#eef7fd; border:1px solid #cfe5f3; border-radius:12px; padding:4px;}
+  .mapbox .m.w{flex:1 1 380px;}
+  .mapbox .side{flex:1 1 240px; min-width:220px;}
+  .mp{display:block; width:100%; height:auto; touch-action:manipulation;}
+  .mp text{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif; font-size:12px; fill:#1f2937;}
+  .mp .land{fill:#fbf3cf; stroke:#b9a15a; stroke-width:1;}
+  .mp .land2{fill:#f3e3a6; stroke:#b9a15a; stroke-width:1;}
+  .mp .dot{fill:#fff; stroke:#1f2937; stroke-width:1.6;}
+  .mp .lb{paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round;}
+  .mp .sea{fill:#3b82a6; font-size:11px; font-style:italic;}
+  .mp .flow{stroke-dasharray:7 5; animation:dash 1s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-24;}}
+  .mp .now{animation:pulse 1s ease-in-out infinite;}
+  @keyframes pulse{50%{opacity:.35;}}
+  .mp .hit{cursor:pointer;}
+  .mp .port{cursor:pointer;}
+  .mp .port.sel .dot{fill:#facc15;}
+  .mp.quizzing .pl{display:none;}
+  .mp .it{cursor:pointer;}
+  .mp .it.sel .glow{opacity:1;}
+  .mp .glow{opacity:0; stroke:#facc15; fill:none;}
+  .mp .bd{font-size:10px; font-weight:bold; fill:#fff;}
+  .info{border:2px solid #facc15; background:#fefce8; border-radius:12px; padding:10px 14px; font-size:.94rem;}
+  .info h3{margin:0 0 2px;}
+  .info .who{display:inline-block; color:#fff; border-radius:99px; padding:0 9px; font-size:.78rem; margin-right:6px;}
+  .who.s{background:var(--shen);} .who.l{background:var(--liu);}
+  .stepbar{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:8px 0;}
+  .stepbar .n{font-size:.86rem; color:var(--sub);}
+  .legend{display:flex; gap:12px; flex-wrap:wrap; font-size:.84rem; color:var(--sub); margin:6px 2px;}
+  .legend i{display:inline-block; width:18px; height:4px; border-radius:2px; margin-right:4px; vertical-align:3px;}
+
+  table{border-collapse:collapse; width:100%; font-size:.92rem; margin-top:10px;}
+  th,td{border:1px solid var(--border); padding:6px 8px; text-align:center;}
+  th{background:#f8fafc;}
+  th.s{background:var(--shen); color:#fff;} th.l{background:var(--liu); color:#fff;}
+  td.l{text-align:left;}
+  .tw{overflow-x:auto;}
+  .hide{background:#e5e7eb; color:transparent; border-radius:6px; cursor:pointer; user-select:none; padding:0 6px;}
+  .hide.show{background:var(--amber-soft); color:var(--ink);}
+
+  /* 行政區 */
+  .adm{display:grid; gap:8px; margin-top:8px;}
+  .adm .fu{border:2px solid var(--border); border-radius:12px; padding:8px 10px; background:#fff;}
+  .adm .fu .hd{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px;}
+  .adm .fu .hd b{font-size:1.02rem;}
+  .adm .fu .hd small{color:var(--sub);}
+  .adm .pos{display:inline-block; background:#1f2937; color:#fff; border-radius:6px; padding:0 7px; font-size:.78rem;}
+  .adm .u{display:inline-block; border-radius:8px; padding:0 9px; margin:2px 3px 2px 0; font-size:.88rem; border:1px solid var(--border);}
+  .adm .u.x{background:#dbeafe; border-color:#93c5fd;} .adm .u.t{background:#fef3c7; border-color:#fcd34d;} .adm .u.z{background:#fce7f3; border-color:#f9a8d4;}
+  .adm .u.new{outline:2px solid var(--liu);}
+  .adm .f1{border-color:#fdba74; background:#fff7ed;} .adm .f2{border-color:#86efac; background:#f0fdf4;} .adm .f3{border-color:#f9a8d4; background:#fdf2f8;} .adm .f4{border-color:#fde047; background:#fefce8;}
+  .count{display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:8px; margin-top:8px;}
+  .count div{background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:6px 10px; text-align:center;}
+  .count small{display:block; color:var(--sub); font-size:.78rem;}
+  .count b{font-size:1.25rem; color:var(--pri);}
+
+  /* 誰做的 */
+  .whoq{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .whoq .it{font-weight:bold; font-size:1.05rem; margin:4px 0 8px;}
+  .whoq .res{font-size:.92rem; margin-top:6px; min-height:1.8em;}
+
+  .q{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .q p.t{font-weight:bold; margin-bottom:6px;}
+  .q .opts{display:grid; gap:6px;}
+  .q button{border:1px solid var(--border); background:#fff; border-radius:8px; padding:7px 12px; font-family:inherit; font-size:.94rem; cursor:pointer; text-align:left; color:var(--ink);}
+  .q button:hover{border-color:var(--pri);}
+  .q button.ok{background:var(--green-soft); border-color:var(--green);}
+  .q button.no{background:var(--red-soft); border-color:var(--red);}
+  .q .qhead{display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--sub); margin-bottom:4px;}
+  .q .chip{border-radius:99px; text-align:center;}
+  .q .chip.on{background:var(--pri); color:#fff;}
+  .tag{display:inline-block; background:#f1f5f9; border-radius:99px; padding:0 9px; font-size:.78rem; color:#475569; white-space:nowrap;}
+  .guess{display:block; font-size:.92rem; color:#374151; margin:2px 0 8px; cursor:pointer; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; padding:4px 10px;}
+  .guess input{transform:scale(1.25); margin-right:6px;}
+  .fb{margin-top:10px; border-radius:10px; padding:10px 12px; font-size:.94rem;}
+  .fb.good{background:var(--green-soft);} .fb.bad{background:var(--red-soft);}
+  .fb p{margin-top:6px;}
+  .dx{display:inline-block; background:#fff; border:1px solid #fca5a5; color:#b91c1c; border-radius:6px; padding:0 7px; font-size:.8rem; font-weight:bold; margin-right:6px;}
+  .dx.k{border-color:#86efac; color:#15803d;}
+  .chip.jump{border-color:var(--blue); color:var(--blue);}
+  .ans{min-height:44px; border:2px dashed var(--border); border-radius:10px; padding:6px 8px; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;}
+  .ans .oc{background:var(--blue-soft); border-radius:8px; padding:1px 8px; font-size:.9rem;} .ans .oc.no{background:var(--red-soft); outline:2px solid var(--red);}
+  .ans i{color:var(--sub); font-style:normal;} .ans .ph{color:var(--sub); font-size:.88rem;}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;} .pool .chip:disabled{opacity:.3; cursor:default;}
+  .miss{border-top:1px dashed var(--border); padding-top:8px; margin-top:8px;} .miss ul{font-size:.9rem; color:var(--sub);} .miss .chip{margin-left:6px;}
+  .bars{display:grid; gap:6px;}
+  .bar{display:grid; grid-template-columns:9.5em 1fr 6.5em; gap:8px; align-items:center; font-size:.88rem;}
+  .bar .tr{height:12px; background:#f1f5f9; border-radius:99px; overflow:hidden;} .bar .tr i{display:block; height:100%; border-radius:99px;}
+  .bar .pc{color:var(--sub); text-align:right;}
+  .wb{font-size:.92rem;} .wb li{margin-bottom:6px;} .wb .chip{padding:2px 10px; font-size:.8rem;}
+  .card.flash{animation:flash 2.6s;} @keyframes flash{0%,60%{box-shadow:0 0 0 4px #facc15;}100%{box-shadow:0 0 0 0 transparent;}}
+  #backBtn{position:fixed; right:14px; bottom:16px; z-index:20; background:var(--blue); color:#fff; border:none; border-radius:99px; padding:11px 18px; font-family:inherit; font-size:1rem; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer;}
+  .predict{border:2px dashed #93c5fd; background:#f0f7ff; border-radius:12px; padding:10px 14px; margin:10px 0; font-size:.95rem;}
+  .predict .pb{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;}
+  .predict .pb button{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 14px; font-family:inherit; font-size:.9rem; cursor:pointer; color:var(--ink);}
+  .predict .pb button.on{border-color:var(--blue); background:var(--blue-soft);} .predict .pb button.ok{border-color:var(--green); background:var(--green-soft);}
+  [hidden]{display:none !important;}
+  footer{text-align:center; color:var(--sub); font-size:.8rem; margin-top:24px;}
+  /* ===== 這一課加的樣式 ===== */
+  header.hero{background:linear-gradient(135deg,#1d4ed8,#0f766e 55%,#9a3412);}
+  .chain .r > div .hide{display:block; margin-top:4px;}
+  .pyr{display:grid; gap:6px; justify-items:center; margin:8px 0;}
+  .pyr button{border:none; color:#fff; border-radius:10px; padding:9px 8px; font-family:inherit; font-size:1rem; font-weight:bold; cursor:pointer; opacity:.82;}
+  .pyr button.on{opacity:1; outline:3px solid #facc15;}
+  .sorter{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:6px;}
+  .sorter .qhead{font-size:.84rem; color:var(--sub);}
+  .sorter .it{font-weight:bold; font-size:1.02rem; margin:4px 0 8px;}
+  .sorter .res{font-size:.92rem; margin-top:6px; min-height:1.8em;}
+  .sorter .chip.sok{background:var(--green-soft); border-color:var(--green); color:var(--ink);}
+  .sorter .chip.sno{background:var(--red-soft); border-color:var(--red); color:var(--ink);}
+  .sorter .res .chip{margin-left:6px;}
+  .typebox{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin:8px 0;}
+  .tp{border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:.92rem;}
+  .tg{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:8px 0; max-width:230px;}
+  .tg.whole{gap:0; border:3px solid #78350f; border-radius:6px; overflow:hidden;}
+  .tg span{display:block; text-align:center; font-size:1.25rem; font-weight:bold; padding:6px 0; background:#fef3c7; border:1px solid #d6b36a; border-radius:5px;}
+  .tg.whole span{border-radius:0; border-color:#e7d3a1;}
+  .tg span.bad{color:#dc2626; background:#fee2e2;}
+  .tg span.redo{animation:redo 1.2s;} .tg span.swap{animation:swap 1.2s; background:#dcfce7;} .tg span.move{animation:mv .8s;}
+  @keyframes redo{0%,70%{background:#fca5a5;}100%{background:#fef3c7;}}
+  @keyframes swap{0%{transform:translateY(-14px); opacity:0;}100%{transform:none; opacity:1;}}
+  @keyframes mv{0%{transform:scale(.6);}100%{transform:none;}}
+  .cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0;}
+  .cards3 button{border:1px solid var(--border); background:#fff; border-radius:12px; padding:10px 4px; font-family:inherit; font-size:.98rem; font-weight:bold; cursor:pointer; color:var(--ink);}
+  .cards3 button span{display:block; font-size:1.6rem;}
+  .cards3 button.on{border-color:var(--pri); background:var(--pri-soft);}
+  .money{display:grid; gap:8px; margin:8px 0;}
+  .money .bar{grid-template-columns:3.5em 1fr 6.5em;}
+  .money .bar .tr{height:18px;} .money .bar .tr i{transition:width .6s;}
+  .bridge{display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:center; margin:8px 0;}
+  .bridge .side{background:#1f2937; color:#fff; border-radius:10px; padding:8px 14px; font-weight:bold;}
+  .bridge .mid{text-align:center; border-radius:99px; padding:6px 8px; font-weight:bold; transition:background .4s;}
+  .bridge .mid.ok{background:var(--green-soft); color:var(--green);} .bridge .mid.warn{background:var(--amber-soft); color:var(--amber);}
+  .bridge .mid.cut{background:var(--red-soft); color:var(--red); border:2px dashed var(--red);}
+  .info{margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">國二社會 · 歷史 · 講義 p.13～18、p.22～24（第 3 章宋元、4-2、4-3）</span>
+  <h1>宋元到明清：誰打誰、錢怎麼流、東西怎麼傳</h1>
+  <p>這九頁講義可以收成三句話：<b>① 北方民族一個接一個崛起，最後蒙古人統一中國。② 生意越做越大，從海路、陸路做到全世界，白銀流進中國。③ 人和貨一走動，科技、宗教、學問也跟著傳來傳去。</b></p>
+</header>
+
+<nav class="toc">
+  <a href="#s1">① 一條線：誰滅了誰</a><a href="#s2">② 遼與北宋</a><a href="#s3">③ 金與南宋</a><a href="#s4">④ 蒙古與元</a><a href="#s5">⑤ 宋元的生意</a><a href="#s6">⑥ 理學與科技</a><a href="#s7">⑦ 伊斯蘭文化</a><a href="#s8">⑧ 朝貢與海禁</a><a href="#s9">⑨ 白銀與全球貿易</a><a href="#s10">⑩ 東西文化交流</a><a href="#sQ">⑪ 考考你</a><a href="#sA">⑫ 錯題本</a>
+</nav>
+
+<div class="note">
+  <b>怎麼用這一頁：</b>內容和用詞都照講義。<b>灰色格子</b>就是講義上的【　】填空，先自己想，再點開對答案。
+  這一頁只做照片裡的九頁，<b>沒有 4-1（講義 p.19～21）</b>，也沒有加課外內容。
+  圖都是<b>示意圖</b>，只表示相對位置，不是真正的地圖。
+</div>
+
+<!-- ============ ① ============ -->
+<div class="card" id="s1">
+  <h2>① 一條線：誰滅了誰（講義 p.13～15）</h2>
+  <p class="lead">唐帝國衰亡後，亞洲北部的草原民族一個接一個興起建國。先記住誰是誰：<b>契丹族＝遼、女真族＝金、党項人＝西夏、蒙古人＝元</b>。</p>
+  <div class="predict" data-id="p1" data-ans="1" data-exp="金滅了遼之後，回頭揮兵南下，攻陷汴京，擄走兩位皇帝，北宋滅亡。這件事叫靖康之禍。">
+    <p><b>先猜再看：</b>北宋和新興的金國聯盟，一起打敗了老對手遼國。你猜接下來會怎樣？</p>
+    <div class="pb"><button>宋和金和平相處一百多年</button><button>金回頭把北宋也滅了</button><button>北宋趁機把金滅了</button></div>
+    <p class="watch" hidden>先不告訴你對不對。按下面的「下一步」，把九格看完。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="mapbox">
+    <div class="m w"><svg class="mp" id="mapWar"></svg></div>
+    <div class="side">
+      <div class="info" id="warInfo"></div>
+      <div class="stepbar"><button class="chip" id="warPrev">上一步</button><button class="chip on" id="warNext">下一步</button><span class="n" id="warN"></span></div>
+      <div class="legend"><span><i style="background:#c4b5fd"></i>遼</span><span><i style="background:#fcd34d"></i>西夏</span><span><i style="background:#fca5a5"></i>女真／金</span><span><i style="background:#93c5fd"></i>宋</span><span><i style="background:#6ee7b7"></i>蒙古／元</span></div>
+    </div>
+  </div>
+  <div class="key"><b>同一招用了兩次，兩次都吃虧：</b>北宋聯<b>金</b>滅遼，結果被金滅。南宋聯<b>蒙古</b>滅金，結果被蒙古（元）滅。</div>
+  <div class="key"><b>講義上的手寫筆記：</b>北宋外患：<span class="hide">遼、西夏、金</span>。南宋外患：<span class="hide">金、西夏、蒙古</span>。蒙古先後滅了：<span class="hide">① 西夏 ② 金 ③ 南宋</span>。</div>
+</div>
+
+<!-- ============ ② ============ -->
+<div class="card" id="s2">
+  <h2>② 遼國稱霸與北宋建立（講義 p.13）</h2>
+  <h3>遼國</h3>
+  <ul>
+    <li>遼由<span class="hide">契丹</span>族所建立，在唐朝滅亡後趁亂崛起。</li>
+    <li>取得軍事重地<span class="hide">燕雲十六</span>州（五代後晉的石敬瑭割讓此地給遼），以「大遼」為國號，成為當時北方的強權。</li>
+    <li>東北的<span class="hide">女真</span>、西北的<span class="hide">西夏</span>，也向遼稱臣。</li>
+  </ul>
+  <h3>北宋</h3>
+  <ul>
+    <li>建國者：<span class="hide">趙匡胤</span>，是為<span class="hide">宋太</span>祖（藉由<mark>陳橋兵變</mark>而獲得帝位）。首都：<span class="hide">汴京</span>（今河南開封）。</li>
+    <li><b>國勢偏弱：</b>北宋偏重<span class="hide">文人</span>政治（<mark>重文輕武</mark>），縮減武將權力，由文人指揮軍隊，造成自身軍事實力貧弱，難以應付強敵環伺局面。</li>
+  </ul>
+  <h3>宋遼關係：澶淵之盟</h3>
+  <div class="predict" data-id="p2" data-ans="2" data-exp="盟約簽下去之後，宋遼之間維持了一百多年的和平。">
+    <p><b>先猜再看：</b>北宋每年要送銀和絹給遼。你猜，這個盟約之後兩國怎麼樣？</p>
+    <div class="pb"><button>遼拿了錢繼續打</button><button>北宋很快就滅亡</button><button>和平了一百多年</button></div>
+    <p class="watch" hidden>先不告訴你對不對。把下面三張卡片點開。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="chain">
+    <div class="r"><div><b>原因</b><small>11 世紀初</small><span class="hide">遼軍南侵，宋真宗率軍親征</span></div><i>→</i><div><b>結果</b><small>簽訂盟約</small><span class="hide">雙方兄弟相稱，宋每年給遼銀、絹，稱為歲幣</span></div><i>→</i><div><b>影響</b><small>此後</small><span class="hide">宋遼之間維持了一百多年的和平</span></div></div>
+  </div>
+  <div class="key"><b>重點字：</b>「兄弟相稱」表示兩國是<mark>對等</mark>關係。講義寫：這是中國首度與周邊國家建立對等關係。「歲」是每年，所以歲幣是<b>每年</b>給。</div>
+</div>
+
+<!-- ============ ③ ============ -->
+<div class="card" id="s3">
+  <h2>③ 金國崛起與南宋偏安（講義 p.14 上半）</h2>
+  <h3>金國</h3>
+  <ul>
+    <li>北宋末年，位於<b>東北</b>的<span class="hide">女真</span>族建國，國號<span class="hide">金</span>。</li>
+    <li><b>滅遼：</b>與<span class="hide">北宋</span>聯盟，共同攻打遼國。</li>
+    <li><b>滅北宋：</b><span class="hide">靖康</span>之禍。金國滅遼國後，於北宋靖康 2 年（<mark>1127 年</mark>）揮兵南下，再攻陷<span class="hide">汴京</span>，擄走兩位皇帝，北宋滅亡。</li>
+  </ul>
+  <h3>南宋</h3>
+  <ul>
+    <li>北宋滅亡後，宋室<b>南遷</b>，定都<span class="hide">臨安</span>（今浙江杭州）。</li>
+    <li>南宋依靠<mark>岳飛</mark>等名將打敗金兵，才免於亡國。宋、金兩國之間<span class="hide">時戰時和</span>，形成<span class="hide">長期對峙</span>的局面。</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th></th><th>北宋</th><th>南宋</th></tr>
+    <tr><td>首都</td><td><span class="hide">汴京（今河南開封）</span></td><td><span class="hide">臨安（今浙江杭州）</span></td></tr>
+    <tr><td>主要對手</td><td><span class="hide">遼（契丹族）</span></td><td><span class="hide">金（女真族）</span></td></tr>
+    <tr><td>兩國關係</td><td><span class="hide">澶淵之盟後和平一百多年</span></td><td><span class="hide">時戰時和，長期對峙</span></td></tr>
+    <tr><td>被誰滅</td><td><span class="hide">金（靖康之禍，1127 年）</span></td><td><span class="hide">元（忽必烈）</span></td></tr>
+  </table></div>
+</div>
+
+<!-- ============ ④ ============ -->
+<div class="card" id="s4">
+  <h2>④ 蒙古帝國與元朝（講義 p.14 下半、p.15）</h2>
+  <ul>
+    <li><b>起源：</b>南宋中期（<span class="hide">13</span>世紀初），<span class="hide">鐵木真</span>統一蒙古各部落，建蒙古國，被推戴為<span class="hide">成吉思汗</span>（指偉大的君主）。元朝建立後被追封為<mark>元太祖</mark>。</li>
+    <li><b>向外擴張：</b>成吉思汗和繼位者發動<span class="hide">三</span>次西征，建立<mark>四大汗國</mark>。西征期間，滅<span class="hide">西夏</span>，又與<span class="hide">南宋</span>合作滅金，取得金國在黃河流域的統治範圍，成為橫跨歐、亞的大帝國。</li>
+    <li><b>建立元朝：</b><span class="hide">忽必烈</span>即位後改國號為元，是為<span class="hide">元世</span>祖。首都<span class="hide">大都</span>（今北京）。南下滅<span class="hide">南宋</span>，完成中國的統一。<span class="hide">蒙古</span>人成為第一個統治整個中國的草原民族。</li>
+    <li><b>滅亡：</b><span class="hide">元世祖</span>之後，帝位繼承紛爭不斷，財政混亂，<mark>民變紛起</mark>，龐大的帝國因而瓦解。</li>
+  </ul>
+  <div class="key"><b>兩個人不要搞混：</b>鐵木真＝成吉思汗＝元太祖（建<b>蒙古國</b>）。忽必烈＝元世祖（改國號為<b>元</b>、滅南宋）。</div>
+
+  <h3>元帝國差別待遇的種族政策</h3>
+  <p class="lead">目的：蒙古人統治期間，為了<mark>維持本族的地位</mark>而實施。全國人民分成四個等級。點每一層看說明。</p>
+  <div class="predict" data-id="p3" data-ans="1" data-exp="講義寫：漢人包括原本受金國統治的漢人、契丹人、女真人。所以「漢人」這一等看的是原本被誰統治，不是只看民族。">
+    <p><b>先猜再看：</b>元朝的時候，原本住在金國的<b>契丹人、女真人</b>，算四等級裡的哪一等？</p>
+    <div class="pb"><button>色目人</button><button>漢人</button><button>南人</button></div>
+    <p class="watch" hidden>先不告訴你對不對。把下面四層都點過。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="pyr" id="pyr"></div>
+  <div class="info" id="pyrInfo">點上面任一層。</div>
+  <h3>練習：這是哪一等？</h3>
+  <div class="sorter" id="sortRank"></div>
+</div>
+
+<!-- ============ ⑤ ============ -->
+<div class="card" id="s5">
+  <h2>⑤ 宋元時期的經濟貿易（講義 p.16）</h2>
+  <h3>農業</h3>
+  <ul><li>北宋自<span class="hide">占城</span>（今越南）引進<span class="hide">早熟稻</span>，稻米產量大增，成為最重要的糧食作物。糧食增加促進人口增長，使經濟活動更加活躍。</li></ul>
+  <h3>國內商業：城市變熱鬧了</h3>
+  <ul>
+    <li>宋代的<span class="hide">汴京</span>（開封）、<span class="hide">臨安</span>（杭州）等大城，市況繁盛，大量人口湧進都市。</li>
+    <li>從<b>北宋</b>畫家<mark>張擇端</mark>的<span class="hide">清明上河圖</span>，可看出人們愛在瓦子（表演場所）聽說書；在<mark>正店</mark>（酒樓）、茶坊飲宴休憩。可以感受當時首都<span class="hide">汴京</span>城的榮景。</li>
+    <li>商人可以到處做買賣，隨時交易，不再受過去坊（<span class="hide">住宅</span>區）、市（<span class="hide">商業</span>區）分離的限制，<span class="hide">夜市</span>也因此興旺。</li>
+  </ul>
+  <div class="predict" data-id="p4" data-ans="1" data-exp="唐代中期以前，坊、市之間築牆區隔，都有固定開放與關閉時間。到了宋代才可以隨時交易，夜市興旺。">
+    <p><b>先猜再看：</b>唐代中期以前，晚上肚子餓，想去「市」買東西吃，可以嗎？</p>
+    <div class="pb"><button>可以，市整晚都開</button><button>不行，市有固定的關閉時間</button></div>
+    <p class="watch" hidden>先不告訴你對不對。到下面的城市，切到「唐代中期以前」，把時間拉到晚上看看。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="ctrl"><span class="lab">時代</span><button class="chip on" id="cityT">唐代中期以前（坊市制度）</button><button class="chip" id="cityS">宋代</button></div>
+  <div class="ctrl"><span class="lab">時間</span><input type="range" id="cityH" min="0" max="23" value="10" style="flex:1; min-width:150px"><b id="cityHL" style="min-width:5.5em"></b></div>
+  <div class="m" style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:4px"><svg class="mp" id="city"></svg></div>
+  <div class="legend"><span><i style="background:#fb923c; height:10px; width:12px"></i>店</span><span><i style="background:#cbd5e1; height:10px; width:12px"></i>住家</span><span><i style="background:#1d4ed8; height:8px; width:8px; border-radius:50%"></i>人（晚上畫成淺黃色）</span><span><i style="background:#78350f"></i>牆</span></div>
+  <div class="key" id="cityInfo"></div>
+  <p style="font-size:.84rem; color:var(--sub)">示意圖。幾點開門、幾點關門只是示意，講義沒有寫確切時間。</p>
+
+  <h3>國際貿易與貨幣</h3>
+  <ul>
+    <li><b>宋代：</b>以<mark>海路</mark>為主。在<span class="hide">泉州</span>、廣州等主要港口，設有<span class="hide">市舶司</span>加以管理，其稅收是政府的重要收入。</li>
+    <li><b>元代：</b>海上貿易依舊興盛。陸路方面，各地廣設<span class="hide">驛站</span>。隨著<span class="hide">蒙古</span>帝國的擴張，打通東西陸路貿易，國際貿易體系隨之成形。</li>
+    <li><b>貨幣：</b>因應商業發達的需要，宋元時期除了流通<mark>銅錢</mark>等金屬貨幣，還出現了<span class="hide">紙幣</span>（北宋稱為<mark>交子</mark>；元代稱為<span class="hide">寶鈔</span>），逐漸廣泛使用。</li>
+  </ul>
+  <h3>練習：市舶司還是驛站？</h3>
+  <div class="sorter" id="sortShi"></div>
+</div>
+
+<!-- ============ ⑥ ============ -->
+<div class="card" id="s6">
+  <h2>⑥ 理學與科技（講義 p.17）</h2>
+  <h3>理學</h3>
+  <ul>
+    <li>宋代學術主流：<span class="hide">理</span>學，又稱<mark>新儒學</mark>。</li>
+    <li><b>背景：</b><span class="hide">宋</span>代政府實施<span class="hide">文人</span>政治，提倡儒學。</li>
+    <li><b>內容：</b><span class="hide">儒</span>家學者融合<span class="hide">佛</span>學等思想。</li>
+    <li><b>集大成的學者：</b>南宋<span class="hide">朱熹</span>，在江西<mark>白鹿洞書院</mark>講學。他將<mark>論語、孟子、大學、中庸</mark>合稱為<span class="hide">四書</span>。</li>
+    <li><b>影響：</b>朱熹的著作《<span class="hide">四書集注</span>》，在<span class="hide">元</span>代以後成為<mark>科舉考試</mark>的定本。宋代理學日後也傳入<mark>朝鮮</mark>和<mark>日本</mark>，頗受重視。</li>
+  </ul>
+  <h3>科技</h3>
+  <p class="lead">宋元的科技成就豐碩，北宋<mark>沈括</mark>的《<mark>夢溪筆談</mark>》記錄許多當時的科技成就。</p>
+  <div class="tw"><table>
+    <tr><th>項目</th><th>說明</th><th>影響</th></tr>
+    <tr><td><span class="hide">火藥</span></td><td class="l">引爆後產生的聲響與威力，可用於嚇阻與殺傷敵人</td><td class="l"><span class="hide">宋</span>代運用於戰爭；<span class="hide">蒙古</span>人改良後傳入歐洲</td></tr>
+    <tr><td><span class="hide">活字印刷術</span></td><td class="l">發明者：北宋<span class="hide">畢昇</span>。先製作每個字的<span class="hide">膠泥</span>，使用時便可<mark>自由組字</mark>，減少刻字錯誤出現</td><td class="l">改善以往印刷不能重新排版的缺點，提高了印刷效率</td></tr>
+    <tr><td><span class="hide">指南針</span></td><td class="l">以磁石磨擦鐵針，再用燈芯草包覆放在盛水的碗中，即有指南的效果</td><td class="l"><span class="hide">宋</span>代開始用於<mark>航海</mark>，有助於對外貿易的發展；<span class="hide">阿拉伯</span>人傳入歐洲，有助於日後新航路的發現</td></tr>
+  </table></div>
+  <div class="predict" data-id="p5" data-ans="1" data-exp="活字是一個字一個字分開的，錯了只要換那一個。以往的印刷是整塊版，不能重新排版。">
+    <p><b>先猜再看：</b>一頁書排好了，才發現有一個錯字。用活字印刷，要重做多少？</p>
+    <div class="pb"><button>整頁重刻</button><button>只換那一個字</button></div>
+    <p class="watch" hidden>先不告訴你對不對。按下面的「發現錯字」。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="typebox">
+    <div class="tp"><b>以往的印刷（整塊版）</b><div class="tg whole" id="tpA"></div><p id="tpAn"></p></div>
+    <div class="tp"><b>活字印刷（一字一塊膠泥）</b><div class="tg" id="tpB"></div><p id="tpBn"></p></div>
+  </div>
+  <div class="ctrl"><button class="chip on" id="tpFix">發現錯字，要改</button><button class="chip" id="tpNew">要印另一頁</button><button class="chip" id="tpReset">重來</button></div>
+  <p style="font-size:.84rem; color:var(--sub)">示意。字數只是用來比較，不是真實的數量。</p>
+  <h3>練習：這是哪一項科技？</h3>
+  <div class="sorter" id="sortTech"></div>
+  <div class="note"><b>請向老師確認：</b>講義 p.17 指南針「阿拉伯人傳入歐洲」旁邊有手寫「→造紙」，照片看不出完整的意思，這一頁沒有寫進去。</div>
+</div>
+
+<!-- ============ ⑦ ============ -->
+<div class="card" id="s7">
+  <h2>⑦ 宗教文化的交流：伊斯蘭文化（講義 p.18）</h2>
+  <ul>
+    <li><b>背景：</b>宋元時期因暢通的海陸交通，對外貿易發達，<span class="hide">伊斯蘭教</span>商人東來貿易者眾多，<span class="hide">伊斯蘭</span>教也隨之廣泛傳播。</li>
+    <li><b>影響：</b>大批伊斯蘭教徒帶來的知識與文化，影響<span class="hide">天文</span>曆法、<mark>醫藥</mark>、<mark>宗教</mark>的發展。</li>
+  </ul>
+  <p class="lead">點三張卡片，看伊斯蘭文化在中國留下什麼。</p>
+  <div class="cards3" id="isl"></div>
+  <div class="info" id="islInfo">點上面的卡片。</div>
+  <div class="key"><b>串起來想：</b>第 ⑤ 段說宋代在泉州設市舶司管海路貿易。商人從海路來到泉州，所以泉州才會有阿拉伯建築風格的清真寺。</div>
+</div>
+
+<!-- ============ ⑧ ============ -->
+<div class="card" id="s8">
+  <h2>⑧ 明清的經濟：專業市鎮、朝貢與海禁（講義 p.22）</h2>
+  <h3>國內經濟</h3>
+  <ul><li><span class="hide">專業市鎮</span>興起：明清時期，<span class="hide">手工</span>業分工日益細密，專業市鎮紛紛興起。例如江西<mark>景德鎮</mark>以<span class="hide">瓷器</span>聞名。</li></ul>
+  <h3>天朝體制</h3>
+  <p class="lead">以<span class="hide">中國</span>為宗主國，並由周邊<span class="hide">藩屬</span>國前往朝見、<span class="hide">進貢</span>，以換取<mark>經濟利益</mark>或<mark>政治保護</mark>的一種國際交往體系。</p>
+  <div class="predict" data-id="p6" data-ans="1" data-exp="外國須接受冊封，才能藉「進貢」名義通商。這叫朝貢貿易。">
+    <p><b>先猜再看：</b>明朝時，一個外國想和中國做生意。它要先做什麼？</p>
+    <div class="pb"><button>付關稅就可以</button><button>接受冊封，用進貢的名義來</button><button>什麼都不用，直接來</button></div>
+    <p class="watch" hidden>先不告訴你對不對。按下面的「下一步」，把五格看完。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="mapbox">
+    <div class="m w"><svg class="mp" id="mapSea"></svg></div>
+    <div class="side">
+      <div class="info" id="seaInfo"></div>
+      <div class="stepbar"><button class="chip" id="seaPrev">上一步</button><button class="chip on" id="seaNext">下一步</button><span class="n" id="seaN"></span></div>
+      <div class="legend"><span><i style="background:#15803d"></i>官方准許</span><span><i style="background:#dc2626"></i>禁止</span><span><i style="background:#7c3aed"></i>私自出海</span></div>
+    </div>
+  </div>
+  <div class="key"><b>海禁防的是誰：</b><span class="hide">明</span>代為防備<span class="hide">倭寇</span>，<span class="hide">清</span>代為防備<span class="hide">鄭氏</span>政權，都曾禁止民間私自出海。</div>
+</div>
+
+<!-- ============ ⑨ ============ -->
+<div class="card" id="s9">
+  <h2>⑨ 全球經濟網路與白銀（講義 p.23）</h2>
+  <p class="lead"><b>背景：</b>15 世紀歐洲<span class="hide">新航路</span>開通後，歐洲人紛紛來到東亞尋找貿易據點，世界經貿往來日益頻繁。</p>
+  <p class="lead">按下面的按鈕，看三種東西怎麼流動。</p>
+  <div class="ctrl"><button class="chip on" data-fl="all">全部</button><button class="chip" data-fl="silver">白銀</button><button class="chip" data-fl="crop">美洲作物</button><button class="chip" data-fl="goods">絲綢、瓷器</button></div>
+  <div class="m" style="background:#eef7fd; border:1px solid #cfe5f3; border-radius:12px; padding:4px"><svg class="mp" id="flow"></svg></div>
+  <div class="info" id="flowInfo"></div>
+  <ul style="margin-top:10px">
+    <li><b>美洲作物傳入中國：</b><span class="hide">玉米</span>、番薯與<span class="hide">馬鈴薯</span>等傳入，緩和了因人口增加所造成的<mark>糧食不足</mark>問題。</li>
+    <li><b>加速全球經濟網絡的形成：</b>歐洲人以<span class="hide">美洲白銀</span>購買中國的<span class="hide">絲綢</span>、瓷器等商品，再轉賣到世界各地。</li>
+  </ul>
+
+  <h3>銀銅雙本位制度：錢是怎麼換的</h3>
+  <div class="predict" data-id="p7" data-ans="1" data-exp="紙幣濫發、嚴重貶值，民間拒絕使用。中國對外貿易持續出超，白銀流通量增加，逐漸成為主要貨幣。">
+    <p><b>先猜再看：</b>明初主要用紙幣。後來紙幣印太多，越來越不值錢。你猜大家改用什麼當主要的錢？</p>
+    <div class="pb"><button>全部改用銅錢</button><button>白銀</button><button>黃金</button></div>
+    <p class="watch" hidden>先不告訴你對不對。按下面的「下一步」，把四格看完。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="money" id="money"></div>
+  <div class="info" id="monInfo"></div>
+  <div class="stepbar"><button class="chip" id="monPrev">上一步</button><button class="chip on" id="monNext">下一步</button><span class="n" id="monN"></span></div>
+  <p style="font-size:.84rem; color:var(--sub)">長條只是示意誰多誰少，不是真實的數字。</p>
+  <div class="note"><b>請向老師確認：</b>講義 p.23「明初貨幣以【　】為主」這一格，手寫先寫了「白銀」又劃掉，改成「紙幣」。這一頁照改過的「紙幣」寫。</div>
+</div>
+
+<!-- ============ ⑩ ============ -->
+<div class="card" id="s10">
+  <h2>⑩ 東亞世界與西方的文化交流（講義 p.24）</h2>
+  <p class="lead"><b>背景：</b>隨著<span class="hide">大航海</span>時代來臨，東西方的商貿活動頻繁，西方傳教士也積極到東亞尋求傳教的機會，促成東亞與西方廣泛的文化交流。</p>
+  <h3>中西文化交流</h3>
+  <ul>
+    <li>明末<span class="hide">天主</span>教傳入中國，其中以<mark>耶穌會</mark>的<span class="hide">利瑪竇</span>對中國的影響最大。</li>
+    <li><b>作法：</b>為使傳教活動能順利進行，容許中國教徒可以<span class="hide">祭祖</span>、祭孔。</li>
+    <li><b>西方文化在華傳播：</b>利瑪竇的變通作法，以及傳播的教義與西學，獲得士大夫的認同，奠定天主教在華發展的基礎。傳教士將<mark>天文曆法</mark>、<mark>火炮</mark>、<span class="hide">數</span>學和<span class="hide">地理</span>學傳入中國。</li>
+    <li><b>中國文化西傳：</b>中國的<span class="hide">儒家</span>經典和園林建築和<span class="hide">瓷器</span>等，也經由傳教士傳到歐洲，一度形成歐洲的「<mark>中國熱</mark>」。</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th colspan="2">利瑪竇的貢獻</th></tr>
+    <tr><td>《<span class="hide">坤輿萬國全圖</span>》（地理學）</td><td>《<span class="hide">幾何原本</span>》（數學）</td></tr>
+    <tr><td class="l">進獻繪有<mark>經緯度</mark>的地圖，並有系統地介紹西方地理學</td><td class="l">與<span class="hide">徐光啟</span>（明代大臣）合譯，介紹西方數學知識</td></tr>
+  </table></div>
+  <h3>練習：這樣東西是往哪邊傳？</h3>
+  <div class="sorter" id="sortDir"></div>
+
+  <h3>中西交流怎麼中斷的</h3>
+  <div class="bridge" id="bridge"></div>
+  <div class="info" id="brInfo"></div>
+  <div class="stepbar"><button class="chip" id="brPrev">上一步</button><button class="chip on" id="brNext">下一步</button><span class="n" id="brN"></span></div>
+
+  <h3>日本與西方的文化交流</h3>
+  <div class="predict" data-id="p8" data-ans="0" data-exp="日本實施鎖國，只允許中國、荷蘭商船到長崎貿易。荷蘭商人帶來的西方學術，日人稱為「蘭學」。">
+    <p><b>先猜再看：</b>日本鎖國以後，還准哪些國家的商船來？</p>
+    <div class="pb"><button>中國、荷蘭</button><button>葡萄牙、西班牙</button><button>全部都不准</button></div>
+    <p class="watch" hidden>先不告訴你對不對。把下面三格點開。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="chain">
+    <div class="r"><div><b>原因</b><span class="hide">天主教在明代傳至日本，與當地文化產生衝突，引起社會不安，日本實施鎖國</span></div><i>→</i><div><b>結果</b><span class="hide">限制西方傳教士與商人在日本的活動，只允許中國、荷蘭商船到長崎貿易</span></div><i>→</i><div><b>蘭學</b><span class="hide">荷蘭商人帶來的西方學術，日人稱為「蘭學」，為近代日本的科學發展奠定基礎</span></div></div>
+  </div>
+  <div class="key"><b>比一比：</b>中國全面禁教後，失去吸收西方新觀念的機會。日本雖然鎖國，還留了<mark>長崎</mark>這個窗口，靠蘭學繼續學西方學術。</div>
+</div>
+
+<!-- ============ ⑪ ============ -->
+<div class="card" id="sQ">
+  <h2>⑪ 考考你：是真的懂，還是只是背起來？</h2>
+  <p class="lead">題目大多是<b>情境題和理解題</b>。一回 10 題，一次一題，十段每一段都會出到。</p>
+  <ul style="font-size:.92rem">
+    <li>答錯時，會告訴你<b>可能是哪裡想錯</b>，還有一個按鈕直接跳回那一段。</li>
+    <li>不確定就勾「用猜的」。猜對的題目也會進錯題本，之後再考一次。</li>
+    <li>下一回會先出<b>上次錯的</b>和<b>還沒做過的</b>。</li>
+  </ul>
+  <div id="quiz"></div>
+</div>
+
+<div class="card" id="sA">
+  <h2>⑫ 我的弱點和錯題本</h2>
+  <div id="ana"></div>
+</div>
+<button id="backBtn" hidden>↩ 回到題目</button>
+
+<div class="card">
+  <h2>這一頁參考的教法和資料</h2>
+  <ul style="font-size:.9rem">
+    <li><b>內容來源：</b>學校歷史講義 p.13～18、p.22～24（第 3 章 宋元多民族並立的時期 3-1～3-3、4-2 明清的經濟與全球貿易、4-3 東亞世界與西方的文化交流）。用詞照講義。</li>
+    <li><b>歷史思考六概念</b>（加拿大 The Historical Thinking Project）：其中「分析原因與結果」「辨認延續與變遷」是這一頁排版的依據，所以每一段都排成「原因 → 結果 → 影響」，並用前後對照（唐和宋的城市、明初和後來的貨幣）。<a href="https://historicalthinking.ca/historical-thinking-concepts">historicalthinking.ca</a></li>
+    <li><b>哥倫比亞大學 Asia for Educators</b> 的宋代教學單元：用《清明上河圖》帶出城市、商業、紙幣、印刷、火藥、指南針和北方的遼、金、西夏、蒙古。這一頁「坊市」和科技的做法參考它的編排。<a href="https://afe.easia.columbia.edu/songdynasty-module/">afe.easia.columbia.edu/songdynasty-module</a></li>
+    <li><b>哥倫比亞大學 Asia for Educators</b>「China and Europe, 1500–2000」單元：把美洲白銀流入中國當作一個主題來教。這一頁的白銀流動圖參考它的做法。<a href="https://afe.easia.columbia.edu/chinawh/web/s5/index.html">afe.easia.columbia.edu/chinawh</a></li>
+    <li><b>提取練習</b>（retrievalpractice.org）：把知識從腦中「拿出來」比重讀更能記住，也幫助自己知道哪裡不會。所以填空先遮住、先猜再看、測驗附錯題本。<a href="https://www.retrievalpractice.org/why-it-works">retrievalpractice.org</a></li>
+  </ul>
+  <p style="font-size:.84rem; color:var(--sub)">上面的資料只用來決定怎麼教、怎麼畫，沒有把講義以外的內容加進來。</p>
+</div>
+
+<footer>國二歷史 · 宋元到明清（講義 p.13～18、p.22～24）<br>圖和文字為原創示意，位置為大約。作答紀錄只存在這台裝置的瀏覽器。</footer>
+</div>
+
+<script>
+// ===== 學習紀錄（存在此瀏覽器的 localStorage，供「學習紀錄」頁面讀取）=====
+const LOG_KEY = "study_log_v1", CH = "歷史 宋元到明清（講義 p.13～24）";
+function logEv(ev){
+  try{
+    const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    a.push(Object.assign({ t: Date.now(), ch: CH }, ev));
+    localStorage.setItem(LOG_KEY, JSON.stringify(a));
+  }catch(e){}
+}
+// 上傳網址不寫在教材裡；家長在「學習紀錄」頁設定一次，存於此瀏覽器。
+let CLOUD_URL = "";
+try{ CLOUD_URL = localStorage.getItem("cloud_url_v1") || ""; }catch(e){}
+function cloudSend(row){
+  if(!CLOUD_URL) return;
+  const body = JSON.stringify(Object.assign({ ch: CH }, row));
+  try{ navigator.sendBeacon(CLOUD_URL, new Blob([body], { type: "text/plain" })); }
+  catch(e){ try{ fetch(CLOUD_URL, { method: "POST", mode: "no-cors", body }); }catch(_){} }
+}
+let studySec = 0, pracCount = 0, pracOk = 0;
+(function(){
+  const vid = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  logEv({ type: "visit", vid, min: 0 });
+  setInterval(()=>{
+    if(document.visibilityState !== "visible") return;
+    studySec += 30;
+    try{
+      const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      const v = a.find(e => e.vid === vid);
+      if(v){ v.min = Math.round(studySec / 6) / 10; localStorage.setItem(LOG_KEY, JSON.stringify(a)); }
+    }catch(e){}
+  }, 30000);
+})();
+window.addEventListener("pagehide", ()=>{
+  const min = Math.round(studySec / 6) / 10;
+  if(min < 0.5 && pracCount === 0) return;
+  cloudSend({ type: "念書時段", detail: `停留 ${min} 分鐘、練習 ${pracCount} 題、答對 ${pracOk} 題`, score: "" });
+  studySec = 0; pracCount = 0; pracOk = 0;
+});
+
+// ===== 共用工具 =====
+const $ = id => document.getElementById(id);
+document.querySelectorAll(".hide").forEach(e => e.addEventListener("click", ()=> e.classList.toggle("show")));
+
+
+// ===================== 共用：一步一步看 =====================
+function story(prefix, roots, steps, cb){
+  let i = 0;
+  const prev = $(prefix + "Prev"), next = $(prefix + "Next"), n = $(prefix + "N"), info = $(prefix + "Info");
+  function show(){
+    roots.forEach(s => s.querySelectorAll("[data-from]").forEach(el => {
+      const f = +el.dataset.from, t = el.dataset.to === undefined ? 99 : +el.dataset.to;
+      el.style.display = (i >= f && i <= t) ? "" : "none";
+    }));
+    info.innerHTML = `<h3>${steps[i].t}</h3>${steps[i].d}`;
+    n.textContent = `第 ${i+1} / ${steps.length} 格`;
+    prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+    next.textContent = i === steps.length - 1 ? "看完了" : "下一步";
+    if(cb) cb(i);
+  }
+  prev.addEventListener("click", ()=>{ if(i > 0){ i--; show(); } });
+  next.addEventListener("click", ()=>{ if(i < steps.length - 1){ i++; show(); } });
+  show();
+}
+const svgEl = (id, w, h, html) => { const s = $(id); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.innerHTML = html; return s; };
+const arrowDef = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${col}"/></marker>`;
+const TX = (x, y, s, o) => { o = o || {}; return `<text x="${x}" y="${y}" class="lb" text-anchor="${o.a || "middle"}" style="${o.b ? "font-weight:bold;" : ""}${o.z ? "font-size:" + o.z + "px;" : ""}${o.f ? "fill:" + o.f + ";" : ""}">${s}</text>`; };
+
+// ===================== 共用：分類練習 =====================
+function sorter(id, cats, items){
+  const box = $(id); let order, k, ok;
+  const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  function start(){ order = shuf(items); k = 0; ok = 0; show(); }
+  function show(){
+    if(k >= order.length){
+      box.innerHTML = `<p class="it">做完了：${order.length} 題對 ${ok} 題。</p><div class="ctrl"><button class="chip on">再來一次</button></div>`;
+      box.querySelector("button").addEventListener("click", start);
+      logEv({ type:"sort", q:id, ok, n:order.length }); return;
+    }
+    const it = order[k];
+    box.innerHTML = `<div class="qhead"><span>第 ${k+1} / ${order.length} 題</span></div><p class="it">${it[0]}</p><div class="ctrl">${cats.map((c,i) => `<button class="chip" data-c="${i}">${c}</button>`).join("")}</div><p class="res"></p>`;
+    let done = false;
+    box.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", ()=>{
+      if(done) return; done = true; const right = +b.dataset.c === it[1]; if(right) ok++;
+      b.classList.add(right ? "sok" : "sno"); box.querySelector(`[data-c="${it[1]}"]`).classList.add("sok");
+      box.querySelector(".res").innerHTML = (right ? "<b style='color:#15803d'>對。</b>" : "<b style='color:#b91c1c'>不對。</b>") + it[2] + ` <button class="chip on nx">下一題</button>`;
+      box.querySelector(".nx").addEventListener("click", ()=>{ k++; show(); });
+    }));
+  }
+  start();
+}
+
+// ===================== ① 誰滅了誰（示意圖）=====================
+(function(){
+  const C = { liao:"#c4b5fd", xia:"#fcd34d", jin:"#fca5a5", song:"#93c5fd", mon:"#6ee7b7", none:"#e5e7eb" };
+  const R = {
+    M:  { d:"M10,10H380V60H10Z", l:[195,40] },
+    NE: { d:"M380,10H510V90H380Z", l:[445,55] },
+    N:  { d:"M150,60H380V90H510V125H150Z", l:[285,98] },
+    NW: { d:"M10,60H150V165H10Z", l:[80,118] },
+    YY: { d:"M250,125H420V150H250Z", l:[300,142] },
+    C:  { d:"M10,165H150V125H250V150H420V125H510V215H10Z", l:[120,196] },
+    S:  { d:"M10,215H510V320H10Z", l:[200,275] }
+  };
+  const city = (x, y, name, cap) => `<circle cx="${x}" cy="${y}" r="${cap ? 5 : 3.5}" class="dot" ${cap ? 'style="fill:#facc15"' : ""}/>` + TX(x + 8, y + 4, name, { a:"start", z:11 });
+  const arr = (x1, y1, x2, y2, col, txt, tx, ty) => `<path d="M${x1},${y1}L${x2},${y2}" stroke="${col}" stroke-width="3.5" fill="none" class="flow" marker-end="url(#wa-${col.slice(1)})"/>` + (txt ? TX(tx, ty, txt, { z:11, b:1, f:col }) : "");
+  // 每一格：各區 [名稱, 顏色]，加上城市和箭頭
+  const S = [
+    { r:{ M:["草原各部落","none"], NE:["女真","jin"], N:["遼（契丹族）","liao"], NW:["西夏","xia"], YY:["燕雲十六州","liao"], C:["（五代）","none"], S:["","none"] },
+      x: TX(445,75,"向遼稱臣",{z:10}) + TX(80,138,"向遼稱臣",{z:10}),
+      t:"遼國稱霸", d:"遼由<b>契丹族</b>建立，唐朝滅亡後趁亂崛起。五代後晉的石敬瑭把軍事重地<b>燕雲十六州</b>割讓給遼。東北的<b>女真</b>、西北的<b>西夏</b>也向遼稱臣。" },
+    { r:{ M:["草原各部落","none"], NE:["女真","jin"], N:["遼","liao"], NW:["西夏","xia"], YY:["燕雲十六州","liao"], C:["北宋","song"], S:["","song"] },
+      x: city(330,190,"汴京",1),
+      t:"北宋建立", d:"<b>趙匡胤</b>藉由陳橋兵變獲得帝位，是為宋太祖。首都<b>汴京</b>（今河南開封）。北宋重文輕武，軍事實力貧弱。燕雲十六州還在遼手上。" },
+    { r:{ M:["草原各部落","none"], NE:["女真","jin"], N:["遼","liao"], NW:["西夏","xia"], YY:["燕雲十六州","liao"], C:["北宋","song"], S:["","song"] },
+      x: city(330,190,"汴京",1) + `<path d="M352,160l6,10h-12z" fill="#1f2937"/>` + TX(362,170,"澶州",{a:"start",z:11}) + arr(330,100,350,152,"#7c3aed","遼軍南侵",395,112) + arr(300,205,265,118,"#b45309","歲幣：每年給銀、絹",195,238),
+      t:"澶淵之盟（11 世紀初）", d:"遼軍南侵，<b>宋真宗</b>率軍親征。最後簽訂盟約：雙方<b>兄弟相稱</b>，宋每年給遼銀、絹，稱為<b>歲幣</b>。此後宋遼維持了一百多年的和平。" },
+    { r:{ M:["草原各部落","none"], NE:["金（女真族）","jin"], N:["遼","liao"], NW:["西夏","xia"], YY:["燕雲十六州","liao"], C:["北宋","song"], S:["","song"] },
+      x: city(330,190,"汴京",1) + arr(430,75,395,100,"#dc2626","金",455,82) + arr(300,185,300,128,"#1d4ed8","北宋",272,168),
+      t:"金國崛起，聯宋滅遼", d:"北宋末年，東北的<b>女真族</b>建國，國號<b>金</b>。金與<b>北宋聯盟</b>，共同攻打遼國。遼滅亡。" },
+    { r:{ M:["草原各部落","none"], NE:["金","jin"], N:["金","jin"], NW:["西夏","xia"], YY:["","jin"], C:["金","jin"], S:["","song"] },
+      x: city(330,190,"汴京",0) + arr(335,105,332,178,"#dc2626","金兵南下",385,165) + TX(330,208,"1127 年被攻陷",{z:11,b:1,f:"#b91c1c"}),
+      t:"靖康之禍，北宋滅亡", d:"金滅遼後，於北宋靖康 2 年（<b>1127 年</b>）揮兵南下，攻陷<b>汴京</b>，擄走兩位皇帝。<b>北宋滅亡</b>。" },
+    { r:{ M:["草原各部落","none"], NE:["金","jin"], N:["金","jin"], NW:["西夏","xia"], YY:["","jin"], C:["金","jin"], S:["南宋","song"] },
+      x: city(430,250,"臨安",1) + `<path d="M40,215H480" stroke="#1f2937" stroke-width="2" stroke-dasharray="3 5"/>` + TX(330,232,"時戰時和，長期對峙",{z:11,b:1}),
+      t:"南宋偏安", d:"宋室<b>南遷</b>，定都<b>臨安</b>（今浙江杭州）。南宋依靠<b>岳飛</b>等名將打敗金兵，才免於亡國。宋、金時戰時和，長期對峙。" },
+    { r:{ M:["蒙古","mon"], NE:["金","jin"], N:["金","jin"], NW:["西夏","xia"], YY:["","jin"], C:["金","jin"], S:["南宋","song"] },
+      x: city(430,250,"臨安",1),
+      t:"蒙古崛起（13 世紀初）", d:"南宋中期，<b>鐵木真</b>統一蒙古各部落，建蒙古國，被推戴為<b>成吉思汗</b>。成吉思汗和繼位者發動三次西征，建立四大汗國。" },
+    { r:{ M:["蒙古","mon"], NE:["蒙古","mon"], N:["","mon"], NW:["（西夏已滅）","mon"], YY:["","mon"], C:["（金已滅）","mon"], S:["南宋","song"] },
+      x: city(430,250,"臨安",1) + arr(120,50,95,100,"#047857","① 滅西夏",60,84) + arr(300,45,300,150,"#047857","② 蒙古",340,80) + arr(330,262,330,190,"#1d4ed8","② 南宋",372,246),
+      t:"蒙古滅西夏，聯南宋滅金", d:"西征期間，蒙古<b>滅西夏</b>，又<b>與南宋合作滅金</b>，取得金國在黃河流域的統治範圍，成為橫跨歐、亞的大帝國。" },
+    { r:{ M:["","mon"], NE:["","mon"], N:["元","mon"], NW:["","mon"], YY:["","mon"], C:["","mon"], S:["（南宋已滅）","mon"] },
+      x: city(335,138,"大都",1) + arr(330,160,400,250,"#047857","③ 南下滅南宋",395,200),
+      t:"元朝統一中國", d:"<b>忽必烈</b>即位後改國號為<b>元</b>，是為元世祖，首都<b>大都</b>（今北京）。南下<b>滅南宋</b>，完成中國的統一。蒙古人成為第一個統治整個中國的草原民族。" }
+  ];
+  let h = `<defs>${["#7c3aed","#b45309","#dc2626","#1d4ed8","#047857"].map(c => arrowDef("wa-" + c.slice(1), c)).join("")}</defs>`;
+  S.forEach((st, i) => {
+    h += `<g data-from="${i}" data-to="${i}">`;
+    for(const k in R){ const [nm, col] = st.r[k]; h += `<path d="${R[k].d}" fill="${C[col]}" stroke="#fff" stroke-width="2"/>`; }
+    for(const k in R){ const nm = st.r[k][0]; if(nm) h += TX(R[k].l[0], R[k].l[1], nm, { b:1, z: k === "YY" ? 10 : 14 }); }
+    h += st.x + `</g>`;
+  });
+  h += TX(505, 316, "示意圖，不是真正的疆界", { a:"end", z:10, f:"#6b7280" });
+  const svg = svgEl("mapWar", 520, 330, h);
+  story("war", [svg], S);
+})();
+
+// ===================== ④ 四等級 =====================
+(function(){
+  const L = [
+    ["蒙古人", "#047857", "64%", "統治階層的中心，地位最高，擔任中央到地方的重要官職。屬於<b>統治者</b>，享受較多的特權。"],
+    ["色目人", "#0d9488", "76%", "指<b>西域</b>以西的民族。擅長理財，多擔任<b>財政</b>職務。和蒙古人一樣屬於統治者，享受較多的特權。"],
+    ["漢人", "#b45309", "88%", "包括原本受<b>金</b>國統治的漢人、契丹人、女真人。在政治、法律和<b>科舉</b>上都遭到不平等待遇。"],
+    ["南人", "#9a3412", "100%", "包括原本受<b>南宋</b>統治的漢人及南方其他各族，<b>地位最低</b>。在政治、法律和科舉上都遭到不平等待遇。"]
+  ];
+  const box = $("pyr");
+  box.innerHTML = L.map((l, i) => `<button data-i="${i}" style="width:${l[2]}; background:${l[1]}">${i+1}. ${l[0]}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", ()=>{
+    box.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    const l = L[+b.dataset.i]; $("pyrInfo").innerHTML = `<h3>${l[0]}</h3>${l[3]}`;
+  }));
+  sorter("sortRank", ["蒙古人","色目人","漢人","南人"], [
+    ["從西域以西來的商人，擅長理財", 1, "色目人指西域以西的民族。"],
+    ["原本受金國統治的漢人", 2, "原本受金國統治，算「漢人」。"],
+    ["原本住在金國的契丹人", 2, "契丹人也算在「漢人」這一等。"],
+    ["原本住在金國的女真人", 2, "女真人也算在「漢人」這一等。"],
+    ["原本受南宋統治的漢人", 3, "原本受南宋統治，算「南人」，地位最低。"],
+    ["南方其他各族", 3, "南方其他各族算「南人」。"],
+    ["擔任中央到地方重要官職的統治階層中心", 0, "這是蒙古人，地位最高。"],
+    ["多擔任財政職務的人", 1, "色目人擅長理財，多擔任財政職務。"]
+  ]);
+})();
+
+// ===================== ⑤ 坊市制度（示意）=====================
+(function(){
+  let mode = "T", hr = 10;
+  const BX = [15,185,355], BY = [15,135], W = 150, H = 95;
+  const blocks = []; BY.forEach(y => BX.forEach(x => blocks.push([x, y])));
+  const SHI = [2, 4]; // 唐：哪兩格是「市」
+  const P_T = [[385,60],[420,75],[455,55],[470,85],[215,180],[250,195],[285,170],[300,205],[172,70],[342,120],[172,190],[260,122]];
+  const P_S = [[172,40],[172,95],[342,60],[342,160],[90,122],[260,122],[430,122],[172,200],[342,215],[60,122],[470,122],[300,122]];
+  function draw(){
+    const night = hr < 6 || hr >= 18;
+    let h = `<rect x="0" y="0" width="520" height="256" fill="${night ? "#1e293b" : "#f1f5f9"}"/>`;
+    blocks.forEach((b, i) => {
+      const [x, y] = b, isShi = mode === "T" && SHI.includes(i);
+      if(mode === "T"){
+        h += `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="3" fill="${night ? "#334155" : "#fff"}" stroke="#78350f" stroke-width="5"/>`;
+        h += `<rect x="${x + W/2 - 12}" y="${y + H - 4}" width="24" height="8" fill="${night ? "#dc2626" : "#16a34a"}"/>`;
+        for(let r = 0; r < 2; r++) for(let c = 0; c < 4; c++)
+          h += `<rect x="${x + 16 + c*32}" y="${y + 22 + r*34}" width="20" height="18" rx="2" fill="${isShi ? (night ? "#57534e" : "#fb923c") : (night ? "#475569" : "#cbd5e1")}"/>`;
+        h += `<text x="${x + W/2}" y="${y + 15}" text-anchor="middle" style="font-size:11px; font-weight:bold; fill:${night ? "#f1f5f9" : "#1f2937"}">${isShi ? "市（商業區）" : "坊（住宅區）"}</text>`;
+        h += `<text x="${x + W/2}" y="${y + H + 16}" text-anchor="middle" style="font-size:10px; font-weight:bold; fill:${night ? "#fca5a5" : "#15803d"}">${night ? "門關" : "門開"}</text>`;
+      } else {
+        h += `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="3" fill="${night ? "#334155" : "#fff"}" stroke="${night ? "#475569" : "#e2e8f0"}" stroke-width="1"/>`;
+        for(let r = 0; r < 2; r++) for(let c = 0; c < 4; c++){
+          const shop = (c + r + i) % 2 === 0;
+          h += `<rect x="${x + 16 + c*32}" y="${y + 14 + r*46}" width="20" height="18" rx="2" fill="${shop ? (night ? "#fde047" : "#fb923c") : (night ? "#475569" : "#cbd5e1")}"/>`;
+          if(shop && night) h += `<circle cx="${x + 26 + c*32}" cy="${y + 23 + r*46}" r="15" fill="#fde047" opacity=".22"/>`;
+        }
+      }
+    });
+    const ppl = mode === "T" ? (night ? [] : P_T) : (night ? P_S : P_S.slice(0, 9));
+    ppl.forEach(p => h += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${night ? "#fef9c3" : "#1d4ed8"}"/>`);
+    svgEl("city", 520, 256, h);
+    $("cityHL").textContent = (hr < 6 || hr >= 18 ? "晚上 " : "白天 ") + hr + " 點";
+    $("cityInfo").innerHTML = mode === "T"
+      ? (night ? "<b>唐代中期以前・晚上：</b>坊、市的門都關了。市不營業，街上沒有人。坊和市有固定開放與關閉時間。" : "<b>唐代中期以前・白天：</b>坊（住宅區）和市（商業區）之間築牆區隔。要買東西，得走到「市」裡面。")
+      : (night ? "<b>宋代・晚上：</b>店還開著，街上還有人。商人可以隨時交易，<b>夜市</b>因此興旺。" : "<b>宋代・白天：</b>沒有牆了。住家旁邊就有店，商人可以到處做買賣，不再受坊、市分離的限制。");
+    $("cityT").classList.toggle("on", mode === "T"); $("cityS").classList.toggle("on", mode === "S");
+  }
+  $("cityT").addEventListener("click", ()=>{ mode = "T"; draw(); });
+  $("cityS").addEventListener("click", ()=>{ mode = "S"; draw(); });
+  $("cityH").addEventListener("input", e => { hr = +e.target.value; draw(); });
+  draw();
+  sorter("sortShi", ["市舶司","驛站"], [
+    ["首創於唐代，興盛於宋元", 0, "市舶司首創於唐代，興盛於宋元。"],
+    ["首創於元代", 1, "驛站首創於元代。"],
+    ["類似今日的海關", 0, "市舶司類似今日的海關。"],
+    ["負責管理船舶、檢查入港的貨物，並且徵稅", 0, "這是市舶司的工作。"],
+    ["供官員、官方信使與民間商人旅行使用的休息場所", 1, "這是驛站。"],
+    ["設在泉州、廣州等主要港口", 0, "市舶司管海路貿易，所以設在港口。"],
+    ["和打通東西「陸路」貿易有關", 1, "元代在各地廣設驛站，是陸路。"],
+    ["它的稅收是政府的重要收入", 0, "講義：市舶司的稅收是政府的重要收入。"]
+  ]);
+})();
+
+// ===================== ⑥ 活字印刷（示意）=====================
+(function(){
+  const BAD = "北宋畢昇發明活宇", GOOD = "北宋畢昇發明活字", NEXT = "活字發明北宋畢昇";
+  let a, b, na, nb, fixed, paged;
+  const cells = (s, cls) => [...s].map((c, i) => `<span class="${cls && cls(i) || ""}">${c}</span>`).join("");
+  function paint(fa, fb){
+    $("tpA").innerHTML = cells(a, fa); $("tpB").innerHTML = cells(b, fb);
+    $("tpAn").innerHTML = `累計要刻 <b>${na}</b> 個字`; $("tpBn").innerHTML = `累計要刻 <b>${nb}</b> 個字`;
+    $("tpFix").disabled = fixed; $("tpNew").disabled = paged;
+  }
+  function reset(){ a = BAD; b = BAD; na = 8; nb = 8; fixed = false; paged = false; paint(i => i === 7 ? "bad" : "", i => i === 7 ? "bad" : ""); }
+  $("tpFix").addEventListener("click", ()=>{ fixed = true; a = a.replace("宇","字"); b = b.replace("宇","字"); na += 8; nb += 1; paint(() => "redo", i => b[i] === "字" ? "swap" : ""); });
+  $("tpNew").addEventListener("click", ()=>{ paged = true; const w = fixed ? "字" : "宇"; a = NEXT.replace("字", w); b = NEXT.replace("字", w); na += 8; paint(() => "redo", () => "move"); });
+  $("tpReset").addEventListener("click", reset);
+  reset();
+  sorter("sortTech", ["火藥","活字印刷術","指南針"], [
+    ["發明者是北宋的畢昇", 1, "畢昇發明活字印刷術。"],
+    ["蒙古人改良後傳入歐洲", 0, "火藥：宋代運用於戰爭，蒙古人改良後傳入歐洲。"],
+    ["阿拉伯人傳入歐洲", 2, "指南針由阿拉伯人傳入歐洲。"],
+    ["宋代開始用於航海，有助於對外貿易的發展", 2, "指南針用於航海。"],
+    ["宋代運用於戰爭", 0, "火藥可用於嚇阻與殺傷敵人。"],
+    ["先製作每個字的膠泥，使用時自由組字", 1, "這是活字印刷術的特點。"],
+    ["以磁石磨擦鐵針，用燈芯草包覆，放在盛水的碗中", 2, "這是指南針的做法。"],
+    ["有助於日後新航路的發現", 2, "指南針傳入歐洲後，有助於日後新航路的發現。"],
+    ["改善以往印刷不能重新排版的缺點", 1, "活字可以重新排版，提高了印刷效率。"]
+  ]);
+})();
+
+// ===================== ⑦ 伊斯蘭文化 =====================
+(function(){
+  const D = [
+    ["天文曆法", "🌙", "<b>元代</b>的中國天文學家依據伊斯蘭曆法，重新制定中國曆法。"],
+    ["醫藥", "🌿", "伊斯蘭藥方總匯《<b>回回藥方</b>》（元代，中國的穆斯林統稱回回），具有阿拉伯的特色，例如：芳香揮發劑、糖漿等。"],
+    ["宗教", "🕌", "建於<b>北宋</b>的泉州<b>清淨寺</b>，是具有阿拉伯建築風格的清真寺。"]
+  ];
+  const box = $("isl");
+  box.innerHTML = D.map((d, i) => `<button data-i="${i}"><span>${d[1]}</span>${d[0]}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", ()=>{
+    box.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    const d = D[+b.dataset.i]; $("islInfo").innerHTML = `<h3>${d[0]}</h3>${d[2]}`;
+  }));
+})();
+
+// ===================== ⑧ 朝貢與海禁（示意）=====================
+(function(){
+  const G = "#15803d", Rd = "#dc2626", Pu = "#7c3aed";
+  const ln = (d, col, dash) => `<path d="${d}" stroke="${col}" stroke-width="3.5" fill="none" ${dash ? 'stroke-dasharray="3 6"' : 'class="flow"'} marker-end="url(#sa-${col.slice(1)})"/>`;
+  const no = (x, y) => `<g stroke="${Rd}" stroke-width="4"><path d="M${x-9},${y-9}L${x+9},${y+9}"/><path d="M${x+9},${y-9}L${x-9},${y+9}"/></g>`;
+  let h = `<defs>${[G, Rd, Pu].map(c => arrowDef("sa-" + c.slice(1), c)).join("")}</defs>`;
+  h += `<path d="M120,8H330V70Q345,95 318,128Q300,150 262,146Q215,150 190,128Q150,120 120,85Z" class="land"/>` + TX(225, 70, "中國", { b:1, z:16 }) + TX(225, 90, "（宗主國）", { z:10 });
+  h += `<ellipse cx="455" cy="55" rx="26" ry="36" class="land2"/>` + TX(455, 60, "日本", { b:1 });
+  h += `<path d="M300,190Q350,170 400,195Q420,225 380,240Q330,250 300,225Z" class="land2"/>` + TX(352, 220, "東南亞", { b:1 });
+  h += `<path d="M10,150Q50,140 62,180Q70,230 40,255H10Z" class="land2"/>` + TX(36, 205, "非洲", { b:1 }) + TX(36, 221, "東岸", { z:11 });
+  h += TX(170, 225, "印度洋", { z:12, f:"#3b82a6" });
+  // 0 朝貢
+  h += `<g data-from="0" data-to="0">${ln("M345,185Q320,165 290,150", G)}${TX(400, 165, "藩屬國：朝見、進貢", { z:11, b:1, f:G })}${ln("M300,120Q340,140 372,180", "#15803d")}${TX(418, 135, "冊封、通商", { z:11, b:1, f:G })}</g>`;
+  // 1 鄭和
+  h += `<g data-from="1" data-to="1">${ln("M285,148Q300,180 330,195", G)}${ln("M320,235Q220,255 110,215", G)}${ln("M110,215Q85,205 66,195", G)}${TX(210, 180, "鄭和七次出使西洋", { z:12, b:1, f:G })}${TX(120, 250, "最遠達非洲東岸", { z:10 })}</g>`;
+  // 2 海禁
+  h += `<g data-from="2" data-to="2">${ln("M300,140Q330,160 345,185", Rd, 1)}${no(322, 162)}${ln("M330,90Q380,70 425,60", Rd, 1)}${no(378, 74)}${TX(420, 110, "民間不准私自出海", { z:11, b:1, f:Rd })}${ln("M300,205Q270,180 262,152", G)}${TX(205, 190, "只剩官方朝貢貿易", { z:11, b:1, f:G })}</g>`;
+  // 3 走私
+  h += `<g data-from="3" data-to="3">${ln("M300,140Q330,160 345,185", Pu)}${ln("M330,90Q380,70 425,60", Pu)}${TX(425, 120, "沿海居民私自出海", { z:11, b:1, f:Pu })}${TX(425, 136, "武裝海商走私", { z:11, b:1, f:Pu })}</g>`;
+  // 4 趨緩
+  h += `<g data-from="4" data-to="4">${ln("M300,140Q330,160 345,185", G)}${ln("M330,90Q380,70 425,60", G)}${TX(425, 120, "海禁趨緩", { z:11, b:1, f:G })}${TX(425, 136, "海商遍及日本、東南亞", { z:10, b:1, f:G })}</g>`;
+  h += TX(515, 262, "示意圖，位置為大約", { a:"end", z:10, f:"#6b7280" });
+  const svg = svgEl("mapSea", 520, 268, h);
+  story("sea", [svg], [
+    { t:"朝貢貿易", d:"明、清帝國以<b>天朝</b>自居，透過<b>冊封</b>的方式，建立以中國為中心的世界觀。外國須接受冊封，才能藉<b>進貢</b>名義通商。" },
+    { t:"鄭和下西洋（15 世紀前期）", d:"<b>明成祖</b>派遣<b>鄭和</b>出使西洋（今<b>東南亞</b>和<b>印度洋</b>一帶）<b>七次</b>，最遠達<b>非洲</b>東岸。結果：各國受商利吸引，紛紛以進貢名義前來中國貿易。影響：沿海居民也大量移民至<b>東南亞</b>發展。" },
+    { t:"海禁政策", d:"<b>明代</b>為防備<b>倭寇</b>，<b>清代</b>為防備<b>鄭氏</b>政權，都曾禁止民間私自出海。外國商人禁止入境，只剩官方主導的<b>朝貢</b>貿易。" },
+    { t:"禁不住：走私", d:"東南沿海居民仍私自出海謀生，具有武裝力量的<b>海商</b>也進行<b>走私</b>貿易。" },
+    { t:"明代後期：海禁趨緩", d:"明代後期，海禁政策趨緩，沿海貿易再度興起，海商的活動遍及<b>日本</b>與<b>東南亞</b>。" }
+  ]);
+})();
+
+// ===================== ⑨ 全球流動（示意）=====================
+(function(){
+  const F = {
+    silver: { col:"#64748b", d:"M430,62Q380,60 338,100", lab:["白銀", 388, 52], txt:"<b>白銀：</b>美洲的白銀輸往中國。歐洲人用美洲白銀購買中國的商品。中國對外貿易持續出超，白銀流通量增加，取代因濫發而嚴重貶值的紙幣。" },
+    crop:   { col:"#15803d", d:"M430,90Q390,150 338,135", lab:["玉米、番薯、馬鈴薯", 420, 152], txt:"<b>美洲作物：</b>玉米、番薯與馬鈴薯等傳入中國，緩和了因人口增加所造成的糧食不足問題。" },
+    goods:  { col:"#dc2626", d:"M222,112Q170,120 132,78", lab:["絲綢、瓷器", 158, 128], txt:"<b>絲綢、瓷器：</b>歐洲人買了中國的絲綢、瓷器等商品，再轉賣到世界各地。" }
+  };
+  let h = `<defs>${Object.values(F).map(f => arrowDef("fa-" + f.col.slice(1), f.col)).join("")}</defs>`;
+  const land = (x, y, w, hh, nm, sub) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="14" class="land"/>` + TX(x + w/2, y + hh/2 + (sub ? -2 : 5), nm, { b:1, z:15 }) + (sub ? TX(x + w/2, y + hh/2 + 15, sub, { z:10 }) : "");
+  h += land(20, 30, 112, 62, "歐洲", "新航路開通") + land(224, 88, 114, 62, "中國", "明清") + land(430, 40, 112, 62, "美洲");
+  for(const k in F){ const f = F[k];
+    h += `<g data-fl="${k}"><path id="fp-${k}" d="${f.d}" stroke="${f.col}" stroke-width="3" fill="none" stroke-dasharray="2 5" marker-end="url(#fa-${f.col.slice(1)})"/>`;
+    for(let i = 0; i < 3; i++) h += `<circle r="5" fill="${f.col}"><animateMotion dur="3s" begin="${i}s" repeatCount="indefinite"><mpath href="#fp-${k}"/></animateMotion></circle>`;
+    h += TX(f.lab[1], f.lab[2], f.lab[0], { b:1, z:12, f:f.col }) + `</g>`;
+  }
+  h += TX(545, 192, "示意圖，不是真正的航線", { a:"end", z:10, f:"#6b7280" });
+  const svg = svgEl("flow", 560, 200, h);
+  const chips = document.querySelectorAll("[data-fl].chip");
+  function pick(k){
+    chips.forEach(c => c.classList.toggle("on", c.dataset.fl === k));
+    svg.querySelectorAll("g[data-fl]").forEach(g => g.style.display = (k === "all" || g.dataset.fl === k) ? "" : "none");
+    $("flowInfo").innerHTML = k === "all" ? "三種東西同時在動：<b>白銀</b>和<b>美洲作物</b>流進中國，中國的<b>絲綢、瓷器</b>賣到世界各地。" : F[k].txt;
+  }
+  chips.forEach(c => c.addEventListener("click", ()=> pick(c.dataset.fl)));
+  pick("all");
+
+  // 銀銅雙本位
+  const M = [
+    { v:[85,40,8], t:"明初", d:"貨幣以<b>紙幣</b>為主，<b>銅錢</b>為輔助。" },
+    { v:[45,40,15], t:"紙幣濫發", d:"紙幣印太多，<b>嚴重貶值</b>，同一張紙幣能買的東西越來越少。" },
+    { v:[6,42,45], t:"民間拒絕使用", d:"民間<b>拒絕使用</b>紙幣。同時中國對外貿易持續<b>出超</b>，白銀流通量增加。" },
+    { v:[0,45,88], t:"白銀與銅錢並用", d:"<b>白銀</b>逐漸成為主要貨幣。白銀與銅錢並用的制度持續至<b>清末</b>。" }
+  ];
+  const nm = ["紙幣","銅錢","白銀"], col = ["#f59e0b","#b45309","#64748b"];
+  $("money").innerHTML = nm.map((n, i) => `<div class="bar"><span class="nm">${n}</span><span class="tr"><i id="mb${i}" style="background:${col[i]}"></i></span><span class="pc" id="mp${i}"></span></div>`).join("");
+  story("mon", [], M, i => M[i].v.forEach((v, j) => { $("mb" + j).style.width = v + "%"; $("mp" + j).textContent = v >= 80 ? "主要" : v >= 35 ? "並用／輔助" : v > 0 ? "很少" : "不用了"; }));
+})();
+
+// ===================== ⑩ 文化交流 =====================
+(function(){
+  sorter("sortDir", ["西方 → 中國","中國 → 歐洲","西方 → 日本"], [
+    ["天文曆法", 0, "西方傳教士把天文曆法傳入中國。"],
+    ["火炮", 0, "火炮是傳教士傳入中國的西學。"],
+    ["數學（《幾何原本》）", 0, "利瑪竇與徐光啟合譯，介紹西方數學知識。"],
+    ["地理學（《坤輿萬國全圖》）", 0, "利瑪竇進獻繪有經緯度的地圖。"],
+    ["儒家經典", 1, "中國的儒家經典經由傳教士傳到歐洲。"],
+    ["園林建築", 1, "園林建築傳到歐洲，形成「中國熱」。"],
+    ["瓷器", 1, "瓷器傳到歐洲，是「中國熱」的一部分。"],
+    ["蘭學", 2, "荷蘭商人帶到日本的西方學術，日人稱為蘭學。"]
+  ]);
+  const B = [
+    { c:"ok", m:"⇄ 交流熱絡", t:"明末：利瑪竇的變通作法", d:"為使傳教活動能順利進行，利瑪竇容許中國教徒可以<b>祭祖、祭孔</b>。這個作法獲得士大夫的認同。西學傳入中國，中國文化也傳到歐洲。" },
+    { c:"warn", m:"⚠ 出現爭執", t:"清初（康熙年間）：禮儀之爭", d:"教宗<b>不再允許</b>中國教徒祭祖、祭孔，引發<b>禮儀之爭</b>。" },
+    { c:"cut", m:"✕ 中斷", t:"雍正即位：全面禁教", d:"<b>雍正</b>即位後，又因傳教士涉及<b>宮廷政爭</b>，下令<b>全面禁教</b>，中西文化交流因此中斷。" },
+    { c:"cut", m:"✕ 中斷了一百年", t:"影響", d:"此後百年，西方政治、思想、科技都有重大的發展，中國則<b>失去吸收西方新觀念的機會</b>。" }
+  ];
+  $("bridge").innerHTML = `<span class="side">中國</span><span class="mid" id="brMid"></span><span class="side">西方</span>`;
+  story("br", [], B, i => { const m = $("brMid"); m.className = "mid " + B[i].c; m.textContent = B[i].m; });
+})();
+
+// ===================== 先猜再看 =====================
+document.querySelectorAll(".predict").forEach(box => {
+  const bs = [...box.querySelectorAll(".pb button")], watch = box.querySelector(".watch"), res = box.querySelector(".res");
+  let pick = -1;
+  bs.forEach((b, i) => b.addEventListener("click", ()=>{ if(!res.hidden) return; pick = i; bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); watch.hidden = false; }));
+  box.querySelector(".rev").addEventListener("click", ()=>{
+    const ok = pick === +box.dataset.ans;
+    res.hidden = false; res.innerHTML = (ok ? "<b>你猜對了。</b>" : "<b>跟你猜的不一樣。</b>猜錯沒關係，先猜過再看，會記得比較久。") + box.dataset.exp;
+    bs[+box.dataset.ans].classList.add("ok"); logEv({ type:"predict", q:box.dataset.id, ok });
+  });
+});
+
+// ===================== ⑪ 考考你 =====================
+(function(){
+  const SEC = { s1:"① 誰滅了誰", s2:"② 遼與北宋", s3:"③ 金與南宋", s4:"④ 蒙古與元", s5:"⑤ 宋元的生意", s6:"⑥ 理學與科技", s7:"⑦ 伊斯蘭文化", s8:"⑧ 朝貢與海禁", s9:"⑨ 白銀與全球貿易", s10:"⑩ 東西文化交流" };
+  // 選擇題：o 的第一個是正確答案（出題時會打亂）；其他每個選項後面是「你可能是這樣想的」
+  // 排序題：seq 是正確順序
+  const Q = [
+    // ---- ① 誰滅了誰
+    {id:"a1", s:"s1", q:"把這些事照發生的先後排好。", seq:["遼取得燕雲十六州","宋遼簽訂澶淵之盟","金與北宋聯盟滅遼","靖康之禍，北宋滅亡","蒙古與南宋合作滅金","元滅南宋"],
+      why:"遼稱霸 → 澶淵之盟 → 金滅遼 → 金滅北宋 → 蒙古滅金 → 元滅南宋。"},
+    {id:"a2", s:"s1", q:"哪一組「民族和它建立的國家」配對是對的？",
+      o:[["契丹族：遼。女真族：金。党項人：西夏",""],["契丹族：金。女真族：遼。党項人：西夏","遼和金說反了。先稱霸的遼是契丹族，後來崛起的金是女真族。"],["契丹族：遼。女真族：西夏。蒙古人：金","金是女真族建的。蒙古人建的是蒙古國，後來改國號為元。"],["契丹族：元。女真族：金。蒙古人：遼","元是蒙古人建立的，遼是契丹族建立的。"]],
+      why:"契丹＝遼，女真＝金，党項＝西夏，蒙古＝元。"},
+    {id:"a3", s:"s1", q:"蒙古先後滅了三個國家。順序是？",
+      o:[["西夏 → 金 → 南宋",""],["金 → 西夏 → 南宋","西征期間先滅西夏，之後才與南宋合作滅金。"],["遼 → 金 → 南宋","遼是被金（和北宋）滅掉的，不是蒙古。"],["南宋 → 金 → 西夏","南宋是最後才被滅的。蒙古還先和南宋合作滅金。"]],
+      why:"講義手寫筆記：蒙古滅 ① 西夏 ② 金 ③ 南宋。"},
+    {id:"a4", s:"s1", q:"一位老人回憶：「我年輕時住在汴京。那一年北方的軍隊攻進城，兩位皇帝都被擄走了。」他說的是哪件事？",
+      o:[["靖康之禍",""],["澶淵之盟","澶淵之盟是宋遼議和，沒有皇帝被擄走。"],["陳橋兵變","陳橋兵變是趙匡胤取得帝位，是北宋的開始，不是結束。"],["元滅南宋","南宋的首都是臨安，不是汴京。"]],
+      why:"1127 年金攻陷汴京，擄走兩位皇帝，北宋滅亡，叫靖康之禍。"},
+    {id:"a5", s:"s1", q:"北宋和南宋各有外患。哪一組是對的？",
+      o:[["北宋：遼、西夏、金。南宋：金、西夏、蒙古",""],["北宋：金、西夏、蒙古。南宋：遼、西夏、金","兩個說反了。北宋的時候蒙古還沒崛起，南宋的時候遼已經滅亡。"],["北宋：遼。南宋：蒙古","不只一個。北宋末年還有金，南宋主要的對手是金。"],["北宋和南宋都是：遼、金、蒙古","遼在南宋建立前就滅亡了。"]],
+      why:"講義手寫筆記：北宋外患遼、西夏、金；南宋外患金、西夏、蒙古。"},
+    {id:"a6", s:"s1", q:"「和新興的強國聯手打敗老對手，結果自己被那個新強國滅掉。」宋朝遇到幾次這種事？",
+      o:[["兩次：北宋聯金滅遼，後來被金滅；南宋聯蒙古滅金，後來被元滅",""],["一次：只有北宋聯金滅遼","南宋也做了一樣的事：和蒙古合作滅金。"],["一次：只有南宋聯蒙古滅金","北宋也做過：和金聯盟滅遼。"],["沒有，宋朝都是自己打","講義寫金「與北宋聯盟」滅遼，蒙古「與南宋合作」滅金。"]],
+      why:"北宋＋金 → 滅遼 → 金滅北宋。南宋＋蒙古 → 滅金 → 元滅南宋。"},
+    // ---- ② 遼與北宋
+    {id:"b1", s:"s2", q:"燕雲十六州是怎麼落到遼手上的？",
+      o:[["五代後晉的石敬瑭割讓給遼",""],["澶淵之盟時，北宋割讓給遼","澶淵之盟的內容是兄弟相稱和歲幣，沒有割地。燕雲十六州在北宋建立前就在遼手上了。"],["遼從金手上搶來的","遼稱霸時金還沒建國。"],["宋太祖送給遼的","是五代後晉的石敬瑭，不是宋朝皇帝。"]],
+      why:"講義：五代後晉的石敬瑭割讓此地給遼。"},
+    {id:"b2", s:"s2", q:"北宋的經濟很繁榮，為什麼軍事實力卻貧弱？",
+      o:[["偏重文人政治，縮減武將權力，由文人指揮軍隊",""],["人口太少，找不到人當兵","宋代人口是增加的，不是原因。"],["政府沒有錢養軍隊","講義沒有這樣寫。原因是重文輕武的制度。"],["首都離邊境太遠","講義沒有提這個原因。"]],
+      why:"重文輕武：縮減武將權力，由文人指揮軍隊，造成軍事實力貧弱。"},
+    {id:"b3", s:"s2", q:"澶淵之盟簽訂後，宋和遼是什麼關係？",
+      o:[["兄弟相稱的對等關係，宋每年給遼銀、絹",""],["宋向遼稱臣","是「兄弟相稱」，對等的，不是君臣。向遼稱臣的是女真和西夏。"],["遼每年給宋銀、絹","方向反了。是宋給遼，稱為歲幣。"],["遼把燕雲十六州還給宋","盟約沒有還地。"]],
+      why:"雙方兄弟相稱，宋每年給遼銀、絹（歲幣），中國首度與周邊國家建立對等關係。"},
+    {id:"b4", s:"s2", q:"史料寫：「皇帝親自到前線。最後兩國約為兄弟，我方每年送去銀和絹。」這位皇帝是誰？",
+      o:[["宋真宗",""],["宋太祖","宋太祖趙匡胤是建國者。澶淵之盟是 11 世紀初，率軍親征的是宋真宗。"],["元世祖","元世祖是忽必烈，時代晚很多。"],["成吉思汗","成吉思汗是蒙古人，13 世紀初才崛起。"]],
+      why:"11 世紀初遼軍南侵，宋真宗率軍親征，簽訂澶淵之盟。"},
+    {id:"b5", s:"s2", q:"澶淵之盟對後來最大的影響是什麼？",
+      o:[["宋遼之間維持了一百多年的和平",""],["北宋隔年就滅亡了","北宋是 1127 年被金滅的，和澶淵之盟隔了一百多年。"],["遼國從此滅亡","遼是後來被金和北宋聯手滅掉的。"],["北宋收回燕雲十六州","沒有收回。"]],
+      why:"講義：此後，宋遼之間維持了一百多年的和平。"},
+    {id:"b6", s:"s2", q:"關於北宋的建立，哪一項是對的？",
+      o:[["趙匡胤藉由陳橋兵變獲得帝位，首都汴京",""],["趙匡胤藉由陳橋兵變獲得帝位，首都臨安","臨安是南宋的首都。北宋是汴京（今河南開封）。"],["宋真宗藉由澶淵之盟建國，首都汴京","建國者是趙匡胤（宋太祖）。澶淵之盟是後來的事。"],["趙匡胤在靖康之禍後建國","靖康之禍是北宋滅亡，不是建立。"]],
+      why:"建國者趙匡胤（宋太祖），陳橋兵變，首都汴京（今河南開封）。"},
+    {id:"b7", s:"s2", q:"「歲幣」是什麼？",
+      o:[["宋每年給遼的銀、絹",""],["宋代發行的紙幣","宋代的紙幣叫交子。歲幣是每年給遼的銀、絹。"],["遼每年給宋的貢品","方向反了。"],["打仗輸了一次付清的賠款","「歲」是每年，不是一次付清。"]],
+      why:"宋每年給遼銀、絹，稱為歲幣。"},
+    // ---- ③ 金與南宋
+    {id:"c1", s:"s3", q:"金國是哪一族、在哪裡建立的？",
+      o:[["東北的女真族",""],["西北的党項人","西北的党項人建立的是西夏。"],["北方的契丹族","契丹族建立的是遼。"],["草原上的蒙古人","蒙古人建立的是蒙古國和元。"]],
+      why:"北宋末年，位於東北的女真族建國，國號金。"},
+    {id:"c2", s:"s3", q:"金國是怎麼滅掉遼國的？",
+      o:[["與北宋聯盟，共同攻打遼國",""],["與南宋聯盟","那時候還沒有南宋。南宋是後來和蒙古合作滅金。"],["與蒙古聯盟","蒙古那時還沒崛起。"],["與西夏聯盟","講義寫的是與北宋聯盟。"]],
+      why:"滅遼：金與北宋聯盟，共同攻打遼國。"},
+    {id:"c3", s:"s3", q:"1127 年發生了什麼事？",
+      o:[["金攻陷汴京，擄走兩位皇帝，北宋滅亡",""],["宋遼簽訂澶淵之盟","澶淵之盟是 11 世紀初。1127 年是 12 世紀。"],["忽必烈滅南宋","那是 13 世紀的事。"],["鐵木真統一蒙古","那是 13 世紀初。"]],
+      why:"北宋靖康 2 年（1127 年），靖康之禍，北宋滅亡。"},
+    {id:"c4", s:"s3", q:"北宋滅亡後，宋室南遷，定都在哪裡？",
+      o:[["臨安（今浙江杭州）",""],["汴京（今河南開封）","汴京是北宋的首都，已經被金攻陷了。"],["大都（今北京）","大都是元朝的首都。"],["泉州","泉州是設市舶司的港口，不是首都。"]],
+      why:"南宋定都臨安（今浙江杭州）。"},
+    {id:"c5", s:"s3", q:"南宋和金之間的關係，哪個說法最準確？",
+      o:[["時戰時和，長期對峙",""],["兄弟相稱，和平了一百多年","那是北宋和遼（澶淵之盟）。"],["南宋很快就把金滅了","南宋是很久以後和蒙古合作才滅金。"],["金很快就把南宋滅了","南宋靠岳飛等名將打敗金兵，免於亡國。"]],
+      why:"宋、金兩國之間時戰時和，形成長期對峙的局面。"},
+    {id:"c6", s:"s3", q:"岳飛是哪個朝代的名將？他打的是哪一國的軍隊？",
+      o:[["南宋；金",""],["北宋；遼","岳飛是南宋的將領，那時遼已經滅亡。"],["南宋；蒙古","講義寫岳飛等名將打敗的是金兵。"],["北宋；金","岳飛是南宋的。北宋滅亡後宋室南遷才有南宋。"]],
+      why:"南宋依靠岳飛等名將打敗金兵，才免於亡國。"},
+    {id:"c7", s:"s3", q:"有一張地圖：北邊是「金」，南邊是「南宋」，首都標在臨安。這張圖畫的不可能是哪個時候？",
+      o:[["澶淵之盟剛簽訂的時候",""],["靖康之禍之後","靖康之禍後宋室南遷，正是金在北、南宋在南。"],["岳飛打金兵的時候","岳飛是南宋名將，這張圖符合。"],["宋金時戰時和的時候","這就是南宋和金對峙的時候。"]],
+      why:"澶淵之盟是北宋和遼的事。那時北邊是遼，沒有金，也沒有南宋。"},
+    // ---- ④ 蒙古與元
+    {id:"d1", s:"s4", q:"鐵木真統一蒙古各部落後，被推戴為什麼？",
+      o:[["成吉思汗（指偉大的君主）",""],["元世祖","元世祖是忽必烈。鐵木真是後來被追封為元太祖。"],["宋太祖","宋太祖是趙匡胤。"],["天朝","天朝是明清帝國自居的稱呼。"]],
+      why:"鐵木真＝成吉思汗，元朝建立後被追封為元太祖。"},
+    {id:"d2", s:"s4", q:"改國號為「元」、定都大都、滅南宋的是誰？",
+      o:[["忽必烈（元世祖）",""],["鐵木真（成吉思汗）","成吉思汗建的是蒙古國。改國號為元的是忽必烈。"],["趙匡胤","趙匡胤是北宋的建國者。"],["明成祖","明成祖是派鄭和下西洋的明朝皇帝。"]],
+      why:"忽必烈即位後改國號為元，是為元世祖，首都大都，南下滅南宋。"},
+    {id:"d3", s:"s4", q:"三個首都對今天的地名。哪一組全對？",
+      o:[["汴京：開封。臨安：杭州。大都：北京",""],["汴京：杭州。臨安：開封。大都：北京","汴京和臨安說反了。"],["汴京：開封。臨安：北京。大都：杭州","臨安和大都說反了。"],["汴京：北京。臨安：杭州。大都：開封","汴京和大都說反了。"]],
+      why:"北宋汴京（開封）、南宋臨安（杭州）、元大都（北京）。"},
+    {id:"d4", s:"s4", q:"元朝的四個等級，從高到低是？",
+      o:[["蒙古人、色目人、漢人、南人",""],["蒙古人、漢人、色目人、南人","色目人排第二，和蒙古人一樣屬於統治者。"],["蒙古人、色目人、南人、漢人","南人地位最低。"],["色目人、蒙古人、漢人、南人","蒙古人是統治階層的中心，地位最高。"]],
+      why:"蒙古人、色目人屬於統治者；漢人、南人遭到不平等待遇。"},
+    {id:"d5", s:"s4", q:"元朝時，一個原本住在金國統治區的契丹人，屬於哪一等？",
+      o:[["漢人",""],["色目人","色目人指的是西域以西的民族。"],["南人","南人是原本受南宋統治的漢人和南方其他各族。"],["蒙古人","契丹人不是蒙古人。"]],
+      why:"「漢人」包括原本受金國統治的漢人、契丹人、女真人。"},
+    {id:"d6", s:"s4", q:"元朝為什麼要把人民分成四個等級？",
+      o:[["為了維持蒙古本族的地位",""],["為了讓各族更平等","相反。這是差別待遇。"],["為了方便舉辦科舉","漢人、南人在科舉上反而遭到不平等待遇。"],["為了打通陸路貿易","那是廣設驛站，不是分等級。"]],
+      why:"目的：蒙古人統治期間，為了維持本族的地位而實施。"},
+    {id:"d7", s:"s4", q:"元朝時，漢人和南人在哪些方面遭到不平等待遇？",
+      o:[["政治、法律和科舉",""],["只有稅金","講義寫的是政治、法律和科舉。"],["宗教、醫藥和天文","那是伊斯蘭文化影響的三方面，你混在一起了。"],["沒有不平等，只是名稱不同","講義明寫「遭到不平等待遇」。"]],
+      why:"漢人、南人在政治、法律和科舉上都遭到不平等待遇。"},
+    {id:"d8", s:"s4", q:"元朝這個龐大的帝國為什麼瓦解？",
+      o:[["元世祖之後帝位繼承紛爭不斷，財政混亂，民變紛起",""],["被金國滅掉","金早就被蒙古和南宋滅了。"],["三次西征都失敗","西征建立了四大汗國，沒有失敗。"],["被南宋反攻","南宋已經被元滅了。"]],
+      why:"帝位繼承紛爭不斷、財政混亂、民變紛起。"},
+    {id:"d9", s:"s4", q:"蒙古西征幾次？建立了什麼？",
+      o:[["三次；四大汗國",""],["四次；三大汗國","數字反了。三次西征，四大汗國。"],["七次；四大汗國","七次是鄭和下西洋的次數。"],["三次；元朝","元朝是忽必烈改國號建立的，不是西征建立的。"]],
+      why:"成吉思汗和繼位者發動三次西征，建立四大汗國。"},
+    {id:"d10", s:"s4", q:"元朝的官府裡，一位來自西域以西、擅長理財的人，最可能擔任什麼職務？他屬於哪一等？",
+      o:[["財政職務；色目人",""],["財政職務；漢人","西域以西的民族是色目人。"],["中央的重要官職；蒙古人","擔任中央到地方重要官職的是蒙古人。他來自西域以西，是色目人。"],["不能當官；南人","色目人屬於統治者，享受較多特權。"]],
+      why:"色目人：西域以西的民族，擅長理財，多擔任財政職務。"},
+    // ---- ⑤ 宋元的生意
+    {id:"e1", s:"s5", q:"北宋的稻米產量大增，是因為從哪裡引進了什麼？",
+      o:[["從占城（今越南）引進早熟稻",""],["從美洲引進玉米","玉米、番薯、馬鈴薯是明清時期才從美洲傳入的。"],["從西域引進小麥","講義寫的是占城的早熟稻。"],["從日本引進早熟稻","是占城（今越南），不是日本。"]],
+      why:"北宋自占城（今越南）引進早熟稻。"},
+    {id:"e2", s:"s5", q:"早熟稻引進後，一連串的變化順序是？", seq:["稻米產量大增","糧食增加","人口增長","經濟活動更加活躍"],
+      why:"產量大增 → 糧食增加 → 人口增長 → 經濟活動更加活躍。"},
+    {id:"e3", s:"s5", q:"「坊」和「市」分別是什麼？",
+      o:[["坊是住宅區，市是商業區",""],["坊是商業區，市是住宅區","說反了。市場的「市」是商業區。"],["坊是城牆，市是城門","坊、市之間有牆，但坊和市本身是住宅區和商業區。"],["坊是酒樓，市是表演場所","酒樓叫正店，表演場所叫瓦子。"]],
+      why:"坊（住宅區）、市（商業區）。"},
+    {id:"e4", s:"s5", q:"有一部小說寫：「唐代初年，主角半夜溜出家門，到市裡買宵夜。」哪裡不合理？",
+      o:[["唐代中期以前，坊、市之間築牆區隔，而且有固定的開放與關閉時間",""],["唐代沒有「市」","有市，只是有牆和時間限制。"],["唐代的人不吃宵夜","講義沒有這樣說。重點是制度的限制。"],["唐代已經有夜市，沒有不合理","夜市是宋代不受坊市限制之後才興旺的。"]],
+      why:"坊市制度：唐代中期以前，坊、市築牆區隔，都有固定開放與關閉時間。"},
+    {id:"e5", s:"s5", q:"宋代的夜市為什麼會興旺？",
+      o:[["商人可以到處做買賣、隨時交易，不再受坊、市分離的限制",""],["政府規定只能晚上做生意","沒有這個規定。是「隨時」都可以。"],["因為有了紙幣","紙幣是因應商業發達而出現的，不是夜市興旺的原因。"],["因為設了驛站","驛站是元代陸路上的休息場所。"]],
+      why:"不再受坊、市分離的限制，夜市也因此興旺。"},
+    {id:"e6", s:"s5", q:"《清明上河圖》是誰畫的？畫的是哪個城市？",
+      o:[["北宋張擇端；汴京",""],["南宋張擇端；臨安","張擇端是北宋畫家，畫的是首都汴京。"],["北宋沈括；汴京","沈括寫的是《夢溪筆談》。"],["元代畫家；大都","是北宋的畫，不是元代。"]],
+      why:"北宋畫家張擇端的清明上河圖，可以感受首都汴京城的榮景。"},
+    {id:"e7", s:"s5", q:"宋代一位阿拉伯商人坐船到泉州。他的船和貨物被官員檢查，還被抽了稅。這是哪個機構？",
+      o:[["市舶司",""],["驛站","驛站是元代陸路上的休息場所，不收船稅。"],["正店","正店是酒樓。"],["瓦子","瓦子是表演場所。"]],
+      why:"市舶司類似今日的海關，負責管理船舶、檢查入港的貨物，並且徵稅。"},
+    {id:"e8", s:"s5", q:"關於市舶司和驛站，哪一項是對的？",
+      o:[["市舶司首創於唐代；驛站首創於元代",""],["市舶司首創於宋代；驛站首創於元代","市舶司興盛於宋元，但首創於唐代。"],["市舶司首創於元代；驛站首創於唐代","兩個說反了。"],["兩個都是宋代首創","市舶司是唐代，驛站是元代。"]],
+      why:"市舶司：首創於唐代，興盛於宋元。驛站：首創於元代。"},
+    {id:"e9", s:"s5", q:"宋代和元代的國際貿易，差別在哪裡？",
+      o:[["宋代以海路為主；元代海上依舊興盛，又廣設驛站，打通東西陸路貿易",""],["宋代以陸路為主；元代以海路為主","宋代是以海路為主。"],["宋代沒有國際貿易","宋代在泉州、廣州設市舶司管理海路貿易。"],["元代只做陸路，海上貿易停止","元代海上貿易依舊興盛。"]],
+      why:"宋：海路為主。元：海上依舊興盛，加上陸路驛站。"},
+    {id:"e10", s:"s5", q:"宋元時期出現的紙幣，叫什麼？",
+      o:[["北宋稱為交子；元代稱為寶鈔",""],["北宋稱為寶鈔；元代稱為交子","兩個說反了。"],["北宋稱為歲幣","歲幣是宋每年給遼的銀、絹，不是紙幣。"],["都稱為白銀","白銀是金屬。明代後來才成為主要貨幣。"]],
+      why:"紙幣：北宋稱交子，元代稱寶鈔。"},
+    {id:"e11", s:"s5", q:"元代一位商人從西邊走陸路來中國，沿路都有地方可以休息。這和哪件事最有關？",
+      o:[["隨著蒙古帝國的擴張，各地廣設驛站，打通東西陸路貿易",""],["宋代設立市舶司","市舶司管的是海路和港口。"],["坊市制度被打破","那是城市裡做生意的時間地點，和長途陸路無關。"],["鄭和下西洋","鄭和是明代，而且走海路。"]],
+      why:"元代陸路：各地廣設驛站，供官員、官方信使與民間商人旅行使用。"},
+    // ---- ⑥ 理學與科技
+    {id:"f1", s:"s6", q:"宋代的理學又稱新儒學。它的內容是什麼？",
+      o:[["儒家學者融合佛學等思想",""],["完全照抄佛學","主體是儒家，融合了佛學等思想。"],["西方傳教士帶來的學問","那是明末的西學。"],["伊斯蘭教徒帶來的知識","那影響的是天文曆法、醫藥、宗教。"]],
+      why:"儒家學者融合佛學等思想，所以又稱新儒學。"},
+    {id:"f2", s:"s6", q:"集理學之大成的學者是誰？",
+      o:[["南宋朱熹",""],["北宋沈括","沈括寫《夢溪筆談》，記錄科技成就。"],["北宋畢昇","畢昇發明活字印刷術。"],["明代徐光啟","徐光啟是和利瑪竇合譯《幾何原本》的明代大臣。"]],
+      why:"南宋朱熹，在江西白鹿洞書院講學。"},
+    {id:"f3", s:"s6", q:"「四書」是哪四本？",
+      o:[["論語、孟子、大學、中庸",""],["論語、孟子、夢溪筆談、四書集注","《夢溪筆談》是沈括寫的科技紀錄。《四書集注》是朱熹為四書寫的著作。"],["論語、孟子、幾何原本、中庸","《幾何原本》是明代翻譯的西方數學書。"],["大學、中庸、回回藥方、論語","《回回藥方》是伊斯蘭藥方總匯。"]],
+      why:"朱熹將論語、孟子、大學、中庸合稱為四書。"},
+    {id:"f4", s:"s6", q:"朱熹的《四書集注》對後來的讀書人有什麼影響？",
+      o:[["在元代以後成為科舉考試的定本",""],["在宋代就成為科舉考試的定本","講義寫的是「元代以後」。"],["被傳教士帶到歐洲，形成中國熱","那是明清時期的儒家經典、園林建築、瓷器。"],["被元朝禁止","相反，成為科舉定本。"]],
+      why:"《四書集注》在元代以後成為科舉考試的定本。"},
+    {id:"f5", s:"s6", q:"宋代理學後來傳到哪些地方，頗受重視？",
+      o:[["朝鮮和日本",""],["歐洲","傳到歐洲形成中國熱的，是明清時期由傳教士帶去的儒家經典等。"],["阿拉伯","講義沒有這樣寫。"],["美洲","講義沒有這樣寫。"]],
+      why:"宋代理學日後也傳入朝鮮和日本。"},
+    {id:"f6", s:"s6", q:"想知道宋代有哪些科技成就，最該去翻哪一本書？",
+      o:[["北宋沈括的《夢溪筆談》",""],["朱熹的《四書集注》","那是解釋四書的書。"],["張擇端的《清明上河圖》","那是一幅畫，畫的是汴京的榮景。"],["利瑪竇的《坤輿萬國全圖》","那是明末的世界地圖。"]],
+      why:"北宋沈括的《夢溪筆談》記錄許多當時的科技成就。"},
+    {id:"f7", s:"s6", q:"印書的師傅發現排好的版上有一個錯字。用畢昇的方法，他要怎麼辦？",
+      o:[["把那一個膠泥字換掉就好",""],["整塊版重新刻","那是以往的印刷。活字可以自由組字。"],["沒辦法改，只能照印","活字的好處就是可以改。"],["改用手抄","不需要。"]],
+      why:"活字印刷：先製作每個字的膠泥，使用時自由組字，改善以往不能重新排版的缺點。"},
+    {id:"f8", s:"s6", q:"火藥和指南針，分別是誰傳入歐洲的？",
+      o:[["火藥：蒙古人改良後傳入。指南針：阿拉伯人傳入",""],["火藥：阿拉伯人。指南針：蒙古人","兩個說反了。"],["兩個都是蒙古人","指南針是阿拉伯人傳入歐洲的。"],["兩個都是阿拉伯人","火藥是蒙古人改良後傳入歐洲的。"]],
+      why:"火藥—蒙古人；指南針—阿拉伯人。"},
+    {id:"f9", s:"s6", q:"指南針對世界的影響，哪一項是講義寫的？",
+      o:[["宋代用於航海，有助於對外貿易；傳入歐洲後有助於日後新航路的發現",""],["讓印刷效率提高","那是活字印刷術。"],["宋代運用於戰爭","那是火藥。"],["讓稻米產量大增","那是早熟稻。"]],
+      why:"指南針：宋代開始用於航海；阿拉伯人傳入歐洲，有助於日後新航路的發現。"},
+    {id:"f10", s:"s6", q:"宋代的人怎麼做出有指南效果的工具？",
+      o:[["以磁石磨擦鐵針，再用燈芯草包覆，放在盛水的碗中",""],["把膠泥做成一個一個的字","那是活字印刷術。"],["把磁石磨成粉點火","點火引爆的是火藥。"],["看星星的位置","那不是指南針的做法。"]],
+      why:"以磁石磨擦鐵針，用燈芯草包覆放在盛水的碗中。"},
+    // ---- ⑦ 伊斯蘭文化
+    {id:"g1", s:"s7", q:"宋元時期，伊斯蘭教為什麼會在中國廣泛傳播？",
+      o:[["海陸交通暢通，對外貿易發達，伊斯蘭教商人東來貿易者眾多",""],["蒙古人強迫大家信伊斯蘭教","講義沒有這樣寫。是隨著商人來貿易而傳播。"],["利瑪竇來傳教","利瑪竇是明末的天主教傳教士。"],["鄭和下西洋帶回來的","鄭和是明代。這裡說的是宋元時期。"]],
+      why:"因暢通的海陸交通，對外貿易發達，伊斯蘭教商人東來，伊斯蘭教隨之廣泛傳播。"},
+    {id:"g2", s:"s7", q:"伊斯蘭教徒帶來的知識與文化，影響中國哪三方面的發展？",
+      o:[["天文曆法、醫藥、宗教",""],["政治、法律、科舉","那是元朝漢人、南人遭到不平等待遇的三方面。"],["天文曆法、火炮、數學","火炮、數學是明末西方傳教士傳入的西學。"],["火藥、印刷、指南針","那是宋元的科技成就。"]],
+      why:"影響天文曆法、醫藥、宗教的發展。"},
+    {id:"g3", s:"s7", q:"《回回藥方》的「回回」是什麼意思？",
+      o:[["元代，中國的穆斯林統稱回回",""],["寫書的人名字叫回回","不是人名。"],["指藥要吃兩回","不是這個意思。"],["指荷蘭人","荷蘭人帶來的學術在日本叫蘭學。"]],
+      why:"《回回藥方》是伊斯蘭藥方總匯。元代，中國的穆斯林統稱回回。"},
+    {id:"g4", s:"s7", q:"小華到泉州旅行，看到一座很古老、有阿拉伯建築風格的清真寺。它最可能是？",
+      o:[["建於北宋的清淨寺",""],["利瑪竇蓋的天主教教堂","清真寺是伊斯蘭教的。利瑪竇是天主教傳教士。"],["朱熹講學的白鹿洞書院","白鹿洞書院在江西，是書院。"],["元代的驛站","驛站是休息場所，不是清真寺。"]],
+      why:"建於北宋的泉州清淨寺，是具有阿拉伯建築風格的清真寺。"},
+    {id:"g5", s:"s7", q:"泉州為什麼會有阿拉伯建築風格的清真寺？最合理的解釋是？",
+      o:[["泉州是海路貿易的主要港口，伊斯蘭教商人來這裡做生意",""],["泉州是宋朝的首都","首都是汴京和臨安。泉州是港口。"],["蒙古西征打到泉州","西征是往西打。"],["泉州是驛站最多的地方","驛站是陸路。泉州的重點是海路。"]],
+      why:"宋代在泉州、廣州等港口設市舶司管海路貿易，伊斯蘭教商人東來貿易者眾多。"},
+    {id:"g6", s:"s7", q:"元代的中國天文學家重新制定曆法，依據的是什麼？",
+      o:[["伊斯蘭曆法",""],["西方傳教士帶來的天文曆法","那是明末以後的事。"],["《夢溪筆談》","講義寫的是依據伊斯蘭曆法。"],["蘭學","蘭學是日本的。"]],
+      why:"元代的中國天文學家依據伊斯蘭曆法，重新制定中國曆法。"},
+    // ---- ⑧ 朝貢與海禁
+    {id:"h1", s:"s8", q:"明清時期，江西景德鎮整個鎮都在做瓷器。這種現象叫什麼？原因是？",
+      o:[["專業市鎮興起；手工業分工日益細密",""],["坊市制度；住宅區和商業區分開","坊市制度是唐代中期以前城市裡的規定。"],["朝貢貿易；藩屬國來進貢","朝貢是對外的國際交往。"],["海禁政策；禁止出海","和海禁無關。"]],
+      why:"明清時期，手工業分工日益細密，專業市鎮紛紛興起，景德鎮以瓷器聞名。"},
+    {id:"h2", s:"s8", q:"「天朝體制」是什麼？",
+      o:[["以中國為宗主國，周邊藩屬國前往朝見、進貢，換取經濟利益或政治保護",""],["各國平等往來、互派大使","不是平等的。中國是宗主國，其他是藩屬國。"],["中國每年送銀、絹給周邊國家","那是北宋給遼的歲幣。"],["元朝把人民分成四個等級","那是元帝國差別待遇的種族政策。"]],
+      why:"以中國為宗主國，藩屬國朝見、進貢，以換取經濟利益或政治保護。"},
+    {id:"h3", s:"s8", q:"明朝時，一個外國想和中國通商。它必須怎麼做？",
+      o:[["接受冊封，藉進貢名義通商",""],["到泉州找市舶司繳稅就好","那是宋元的做法。明清是朝貢貿易。"],["派傳教士來","傳教和通商是兩回事。"],["直接派商船來，不用任何手續","外國須接受冊封才能通商。"]],
+      why:"外國須接受冊封，才能藉進貢名義通商。"},
+    {id:"h4", s:"s8", q:"關於鄭和下西洋，哪一項是對的？",
+      o:[["15 世紀前期，明成祖派遣，共七次，最遠達非洲東岸",""],["15 世紀前期，明成祖派遣，共三次，建立四大汗國","三次、四大汗國是蒙古西征。"],["元世祖派遣，共七次","派遣的是明成祖。"],["最遠到達美洲","最遠達非洲東岸。"]],
+      why:"明成祖派遣鄭和出使西洋（今東南亞和印度洋一帶）七次，最遠達非洲東岸。"},
+    {id:"h5", s:"s8", q:"鄭和下西洋之後，出現了什麼結果？",
+      o:[["各國受商利吸引，紛紛以進貢名義前來中國貿易",""],["歐洲新航路開通","新航路是歐洲人開通的，不是鄭和的結果。"],["中國開始全面禁教","禁教是清代雍正的事。"],["美洲白銀流入中國","那是新航路開通以後的事。"]],
+      why:"結果：各國以進貢名義前來貿易。影響：沿海居民大量移民至東南亞。"},
+    {id:"h6", s:"s8", q:"明代和清代都實施過海禁。各是為了防備誰？",
+      o:[["明代：倭寇。清代：鄭氏政權",""],["明代：鄭氏政權。清代：倭寇","兩個說反了。"],["明代和清代都是防倭寇","清代防的是鄭氏政權。"],["明代和清代都是防歐洲人","講義寫的是倭寇和鄭氏政權。"]],
+      why:"明代為防備倭寇，清代為防備鄭氏政權，都曾禁止民間私自出海。"},
+    {id:"h7", s:"s8", q:"明代中期，福建一個漁村有很多人偷偷出海做生意，船上還帶著武器。最合理的原因是？",
+      o:[["海禁禁止民間私自出海，居民仍要謀生，武裝海商便進行走私貿易",""],["他們是鄭和船隊的成員","鄭和是官方派遣的，不用偷偷出海。"],["政府鼓勵民間出海","海禁是禁止民間私自出海。"],["他們要去參加朝貢","朝貢是外國來中國，而且是官方主導。"]],
+      why:"東南沿海居民仍私自出海謀生，具有武裝力量的海商也進行走私貿易。"},
+    {id:"h8", s:"s8", q:"海禁期間，合法的對外貿易還剩下哪一種？",
+      o:[["官方主導的朝貢貿易",""],["民間商人自由出海","民間私自出海是被禁止的。"],["外國商人自由入境","外國商人禁止入境。"],["完全沒有任何貿易","還有官方主導的朝貢貿易。"]],
+      why:"外國商人禁止入境，只剩官方主導的朝貢貿易。"},
+    {id:"h9", s:"s8", q:"明代後期，海禁政策有什麼變化？",
+      o:[["海禁趨緩，沿海貿易再度興起，海商活動遍及日本與東南亞",""],["海禁更嚴，完全沒有人出海","相反，是趨緩。"],["改成全面禁教","禁教是清代對天主教的政策。"],["改派鄭和再下西洋","鄭和是 15 世紀前期。"]],
+      why:"明代後期，海禁政策趨緩，海商的活動遍及日本與東南亞。"},
+    // ---- ⑨ 白銀與全球貿易
+    {id:"i1", s:"s9", q:"歐洲人為什麼會紛紛來到東亞？",
+      o:[["15 世紀歐洲新航路開通後，來尋找貿易據點",""],["被鄭和邀請來的","講義寫的是新航路開通。"],["蒙古西征把他們帶來","蒙古西征是 13 世紀的事。"],["來躲避海禁","海禁是中國的政策。"]],
+      why:"15 世紀歐洲新航路開通後，歐洲人紛紛來到東亞尋找貿易據點。"},
+    {id:"i2", s:"s9", q:"明清時期人口增加，糧食不夠。哪些從美洲傳入的作物緩和了這個問題？",
+      o:[["玉米、番薯、馬鈴薯",""],["早熟稻","早熟稻是北宋從占城（今越南）引進的。"],["絲綢、瓷器","那是中國賣出去的商品。"],["茶、糖","講義沒有寫這兩樣。"]],
+      why:"玉米、番薯與馬鈴薯等傳入，緩和了因人口增加所造成的糧食不足問題。"},
+    {id:"i3", s:"s9", q:"歐洲人拿什麼來買中國的絲綢和瓷器？",
+      o:[["美洲白銀",""],["歐洲的紙幣","講義寫的是美洲白銀。"],["玉米和番薯","那是傳入中國的作物，不是用來付錢的。"],["歲幣","歲幣是北宋給遼的。"]],
+      why:"歐洲人以美洲白銀購買中國的絲綢、瓷器等商品，再轉賣到世界各地。"},
+    {id:"i4", s:"s9", q:"明初的貨幣制度是什麼樣子？",
+      o:[["紙幣為主，銅錢為輔助",""],["白銀為主，銅錢為輔助","那是後來的情況。明初是紙幣為主。"],["只用銅錢","還有紙幣，而且紙幣為主。"],["只用白銀","白銀是後來才逐漸成為主要貨幣。"]],
+      why:"明初貨幣以紙幣為主，銅錢為輔助。"},
+    {id:"i5", s:"s9", q:"明代的貨幣怎麼從紙幣變成白銀？排出順序。", seq:["明初紙幣為主，銅錢為輔助","紙幣濫發，嚴重貶值","民間拒絕使用紙幣","白銀流通量增加，成為主要貨幣"],
+      why:"紙幣為主 → 濫發貶值 → 民間拒用 → 白銀成為主要貨幣。"},
+    {id:"i6", s:"s9", q:"明代後期，一位農民賣米，收到的是一小塊銀子，不是紙鈔。兩個最主要的原因是？",
+      o:[["紙幣濫發貶值，民間拒用；對外貿易出超，白銀流通量增加",""],["政府規定不准用紙幣；中國挖到大銀礦","講義寫的是民間拒絕使用，白銀來自對外貿易。"],["銅錢被禁止；歐洲人送白銀來進貢","銅錢沒有被禁，白銀和銅錢並用。白銀是歐洲人用來買商品的。"],["紙幣還沒發明；白銀是歲幣","紙幣宋元就有了。"]],
+      why:"紙幣濫發嚴重貶值，民間拒絕使用；中國對外貿易持續出超，白銀流通量增加。"},
+    {id:"i7", s:"s9", q:"「中國對外貿易持續出超」讓白銀流通量增加。這裡的意思是？",
+      o:[["中國賣出去的商品多，外國用白銀付錢，白銀就流進中國",""],["中國買進來的商品多，白銀流出去","如果白銀流出去，流通量不會增加。"],["中國不做對外貿易","有貿易才有白銀流入。"],["中國用紙幣向外國買白銀","紙幣已經貶值，民間都拒絕使用了。"]],
+      why:"歐洲人以美洲白銀購買中國的絲綢、瓷器，白銀流入中國。"},
+    {id:"i8", s:"s9", q:"白銀與銅錢並用的制度，持續到什麼時候？",
+      o:[["清末",""],["明末","講義寫的是持續至清末。"],["元代","那時用的是銅錢和紙幣（寶鈔）。"],["明初","明初是紙幣為主。"]],
+      why:"白銀與銅錢並用的制度持續至清末。"},
+    {id:"i9", s:"s9", q:"哪一項「不是」新航路開通後，全球經濟網絡帶給中國的改變？",
+      o:[["從占城引進早熟稻",""],["玉米、番薯、馬鈴薯傳入","這是美洲作物傳入，是新航路之後的事。"],["美洲白銀輸往中國","這是新航路之後的事。"],["白銀與銅錢並用的制度形成","這和美洲白銀流入有關。"]],
+      why:"早熟稻是北宋的事，比新航路早很多。"},
+    // ---- ⑩ 東西文化交流
+    {id:"j1", s:"s10", q:"明末傳入中國的天主教，哪一位傳教士對中國的影響最大？",
+      o:[["耶穌會的利瑪竇",""],["徐光啟","徐光啟是明代大臣，和利瑪竇合譯《幾何原本》。"],["鄭和","鄭和是明成祖派去下西洋的人。"],["沈括","沈括是北宋人，寫《夢溪筆談》。"]],
+      why:"明末天主教傳入中國，以耶穌會的利瑪竇影響最大。"},
+    {id:"j2", s:"s10", q:"利瑪竇用了什麼變通作法，讓傳教順利進行？",
+      o:[["容許中國教徒祭祖、祭孔",""],["禁止中國教徒祭祖、祭孔","那是後來教宗的決定，引發禮儀之爭。"],["只在長崎傳教","長崎是日本的港口。"],["參與宮廷政爭","那是雍正禁教的原因之一。"]],
+      why:"為使傳教活動能順利進行，容許中國教徒可以祭祖、祭孔。"},
+    {id:"j3", s:"s10", q:"西方傳教士把哪些「西學」傳入中國？",
+      o:[["天文曆法、火炮、數學、地理學",""],["儒家經典、園林建築、瓷器","方向反了。那是中國傳到歐洲的。"],["火藥、指南針、活字印刷","那是宋元中國的科技，是往外傳的。"],["天文曆法、醫藥、宗教","那是宋元時期伊斯蘭文化影響的三方面。"]],
+      why:"西學：天文曆法、火炮、數學和地理學。"},
+    {id:"j4", s:"s10", q:"歐洲一度出現「中國熱」。這是因為什麼傳到了歐洲？",
+      o:[["中國的儒家經典、園林建築、瓷器等",""],["天文曆法、火炮","那是西方傳入中國的。"],["蘭學","蘭學是荷蘭商人帶到日本的西方學術。"],["回回藥方","那是伊斯蘭藥方，在中國。"]],
+      why:"中國的儒家經典和園林建築和瓷器等，經由傳教士傳到歐洲，形成「中國熱」。"},
+    {id:"j5", s:"s10", q:"明末一位士大夫的書房裡掛著一張有經緯度的世界地圖。這張圖最可能是？",
+      o:[["利瑪竇的《坤輿萬國全圖》",""],["張擇端的《清明上河圖》","那是北宋畫汴京的畫，不是世界地圖。"],["《幾何原本》","那是數學書，不是地圖。"],["《夢溪筆談》","那是北宋沈括的書。"]],
+      why:"《坤輿萬國全圖》（地理學）：進獻繪有經緯度的地圖。"},
+    {id:"j6", s:"s10", q:"《幾何原本》是誰和誰合譯的？內容是什麼？",
+      o:[["利瑪竇與徐光啟；西方數學知識",""],["利瑪竇與朱熹；西方地理學","朱熹是南宋人。地理學是《坤輿萬國全圖》。"],["徐光啟與沈括；科技成就","沈括是北宋人。"],["利瑪竇與鄭和；航海知識","鄭和是明初的人，和利瑪竇不同時代。"]],
+      why:"《幾何原本》（數學）：利瑪竇與徐光啟（明代大臣）合譯。"},
+    {id:"j7", s:"s10", q:"「禮儀之爭」是怎麼引起的？",
+      o:[["清初康熙年間，教宗不再允許中國教徒祭祖、祭孔",""],["雍正下令全面禁教","全面禁教是結果，在禮儀之爭之後。"],["利瑪竇不准教徒祭祖","利瑪竇是容許的。"],["日本實施鎖國","那是日本的事。"]],
+      why:"清初（康熙年間），教宗不再允許中國教徒祭祖、祭孔，引發禮儀之爭。"},
+    {id:"j8", s:"s10", q:"下令全面禁教的是哪位皇帝？除了禮儀之爭，還有什麼原因？",
+      o:[["雍正；傳教士涉及宮廷政爭",""],["康熙；傳教士涉及宮廷政爭","康熙年間是禮儀之爭發生的時候。全面禁教是雍正即位後。"],["明成祖；為了防備倭寇","防倭寇是海禁，不是禁教。"],["雍正；為了防備鄭氏政權","防鄭氏是清代海禁的原因。"]],
+      why:"雍正即位後，又因傳教士涉及宮廷政爭，下令全面禁教。"},
+    {id:"j9", s:"s10", q:"中西文化交流中斷，對中國造成什麼影響？",
+      o:[["此後百年，西方政治、思想、科技有重大發展，中國失去吸收西方新觀念的機會",""],["中國的科技從此超越西方","相反。"],["沒有影響","講義寫中國失去吸收西方新觀念的機會。"],["中國改向日本學蘭學","蘭學是日本人向荷蘭商人學的。"]],
+      why:"中國失去吸收西方新觀念的機會。"},
+    {id:"j10", s:"s10", q:"日本鎖國後，還允許哪些國家的商船來？到哪個港口？",
+      o:[["中國、荷蘭；長崎",""],["中國、荷蘭；泉州","泉州是中國的港口。"],["葡萄牙、西班牙；長崎","講義寫的是中國、荷蘭。"],["完全不准任何船來","還留了長崎給中國、荷蘭商船。"]],
+      why:"只允許中國、荷蘭商船到長崎貿易。"},
+    {id:"j11", s:"s10", q:"「蘭學」是什麼？對日本有什麼影響？",
+      o:[["荷蘭商人帶來的西方學術；為近代日本的科學發展奠定基礎",""],["研究蘭花的學問","「蘭」指的是荷蘭。"],["利瑪竇傳入中國的西學","那是在中國，不叫蘭學。"],["朱熹的理學傳到日本","理學是宋代傳入朝鮮和日本的，不叫蘭學。"]],
+      why:"荷蘭商人帶來的西方學術，日人稱為「蘭學」。"},
+    {id:"j12", s:"s10", q:"中國和日本都限制了西方人的活動。兩國後來的差別是什麼？",
+      o:[["中國全面禁教後交流中斷；日本還留長崎讓荷蘭商船來，靠蘭學繼續接觸西方學術",""],["日本完全斷絕；中國繼續交流","相反。"],["兩國都完全沒有再接觸西方","日本還有長崎和蘭學。"],["兩國都繼續歡迎傳教士","兩國都限制了傳教士。"]],
+      why:"中國：交流中斷。日本：鎖國但有長崎與蘭學。"}
+  ];
+  const KEY = "hist8_songyuan_mingqing_quiz_v1"; let ST = {};
+  try{ ST = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
+  const rec = id => ST[id] || (ST[id] = { n:0, ok:0, last:"" });
+  const isWrong = q => { const r = ST[q.id]; return r && (r.last === "no" || r.last === "guess"); };
+  const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  const box = $("quiz"), ana = $("ana"), back = $("backBtn");
+  let round = [], idx = 0, okN = 0, misses = [];
+
+  // 跳回去看那一段，再跳回題目
+  function goSec(s){
+    const el = $(s); el.scrollIntoView({ behavior:"smooth", block:"start" });
+    el.classList.add("flash"); setTimeout(()=> el.classList.remove("flash"), 2600); back.hidden = false;
+  }
+  back.addEventListener("click", ()=>{ $("sQ").scrollIntoView({ behavior:"smooth", block:"start" }); back.hidden = true; });
+  const jumpBtn = s => `<button class="chip jump" data-go="${s}">回去看 ${SEC[s]}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) goSec(b.dataset.go); });
+
+  function build(onlyWrong){
+    const pri = q => isWrong(q) ? 0 : !ST[q.id] || !ST[q.id].n ? 1 : 2;
+    const pool = shuf(Q.filter(q => !onlyWrong || isWrong(q))).sort((a,b) => pri(a)-pri(b));
+    const out = [], cnt = {};
+    // 每一段先各出一題，再補到 10 題，確保每一段都考到
+    for(const cap of (onlyWrong ? [99] : [1,2,99]))
+      for(const q of pool){ if(out.length >= 10) break; if(out.includes(q) || (cnt[q.s]||0) >= cap) continue; cnt[q.s] = (cnt[q.s]||0)+1; out.push(q); }
+    return shuf(out);
+  }
+  function start(onlyWrong){
+    round = build(onlyWrong); idx = 0; okN = 0; misses = [];
+    if(!round.length){ box.innerHTML = `<p class="lead">錯題本是空的。先練一回吧。</p><div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`; $("go").addEventListener("click", ()=> start(false)); return; }
+    show();
+  }
+  function finish(q, right, diag){
+    const guess = box.querySelector(".guess input").checked, r = rec(q.id);
+    r.n++; if(right) r.ok++; r.last = !right ? "no" : guess ? "guess" : "ok"; save();
+    pracCount++; if(right){ pracOk++; okN++; } if(r.last !== "ok") misses.push(q);
+    logEv({ type:"quiz", q:q.id, sec:q.s, ok:right, guess });
+    const fb = box.querySelector(".fb"); fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
+    let h = right ? (guess ? "<b>答對了。</b>不過你說是用猜的，我先把它放進錯題本，之後再考你一次。" : "<b>答對了。</b>") : "<b>這題沒答對。</b>";
+    if(!right && diag) h += `<p><span class="dx">你可能是這樣想的</span>${esc(diag)}</p>`;
+    h += `<p><span class="dx k">關鍵</span>${esc(q.why)}</p>`;
+    h += `<div class="ctrl">${right && !guess ? "" : jumpBtn(q.s)}<button class="chip on" id="nextQ">${idx+1 < round.length ? "下一題" : "看這一回的結果"}</button></div>`;
+    fb.innerHTML = h; box.querySelector(".guess").style.display = "none";
+    $("nextQ").addEventListener("click", ()=>{ idx++; idx < round.length ? show() : summary(); });
+    renderAna();
+  }
+  function show(){
+    const q = round[idx];
+    let h = `<div class="q"><div class="qhead"><span>第 ${idx+1} / ${round.length} 題</span><span class="tag">${SEC[q.s]}</span></div><p class="t">${esc(q.q)}</p>`;
+    h += `<label class="guess"><input type="checkbox"> 這題我不太確定，是用猜的</label>`;
+    h += q.seq ? `<div class="ans"></div><div class="pool"></div><button class="chip" id="resetO">重排</button>` : `<div class="opts"></div>`;
+    h += `<div class="fb" hidden></div></div>`;
+    box.innerHTML = h;
+    if(q.seq){
+      const ans = box.querySelector(".ans"), pool = box.querySelector(".pool"); let pick = [], done = false;
+      const paint = () => {
+        ans.innerHTML = pick.length ? pick.map((t,i) => `<span class="oc">${i+1}. ${t}</span>`).join("<i>→</i>") : `<span class="ph">照順序點下面的事件</span>`;
+        [...pool.children].forEach(b => b.disabled = pick.includes(b.textContent));
+      };
+      shuf(q.seq).forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t;
+        b.addEventListener("click", ()=>{ if(done) return; pick.push(t); paint();
+          if(pick.length === q.seq.length){ done = true; $("resetO").style.display = "none";
+            const k = pick.findIndex((x,i) => x !== q.seq[i]), right = k < 0;
+            if(!right) ans.children[k*2].classList.add("no");
+            finish(q, right, right ? "" : (k === 0 ? `最早的應該是「${q.seq[0]}」。` : `「${q.seq[k-1]}」的下一件應該是「${q.seq[k]}」，不是「${pick[k]}」。`)); } });
+        pool.appendChild(b); });
+      $("resetO").addEventListener("click", ()=>{ if(!done){ pick = []; paint(); } }); paint();
+    } else {
+      const opts = box.querySelector(".opts"), order = shuf(q.o.map((_,i) => i)); let done = false;
+      order.forEach(i => { const b = document.createElement("button"); b.textContent = q.o[i][0]; b.dataset.i = i;
+        b.addEventListener("click", ()=>{ if(done) return; done = true; const right = i === 0;
+          b.classList.add(right ? "ok" : "no"); opts.querySelector('[data-i="0"]').classList.add("ok"); finish(q, right, q.o[i][1]); });
+        opts.appendChild(b); });
+    }
+  }
+  function summary(){
+    const bySec = {}; misses.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
+    let h = `<div class="q"><p class="t">這一回：${round.length} 題答對 ${okN} 題</p>`;
+    if(!misses.length) h += `<p>全部答對，而且都不是用猜的。很紮實。</p>`;
+    else {
+      h += `<p>下面這幾段再看一次，然後按「只練錯題」。</p>`;
+      for(const s in bySec) h += `<div class="miss"><b>${SEC[s]}</b>（${bySec[s].length} 題）${jumpBtn(s)}<ul>${bySec[s].map(q => `<li>${esc(q.q)}</li>`).join("")}</ul></div>`;
+    }
+    h += `<div class="ctrl"><button class="chip on" id="again">再練一回（錯的和沒做過的先出）</button>${misses.length ? `<button class="chip" id="onlyW">只練錯題</button>` : ""}</div></div>`;
+    box.innerHTML = h;
+    $("again").addEventListener("click", ()=> start(false));
+    if($("onlyW")) $("onlyW").addEventListener("click", ()=> start(true));
+    cloudSend({ type:"小測驗", detail:`歷史 宋元到明清 一回 ${round.length} 題；要再看：${Object.keys(bySec).map(s => SEC[s]).join("、") || "無"}`, score:`${okN}/${round.length}` });
+  }
+  function renderAna(){
+    const wrong = Q.filter(isWrong), seen = Q.filter(q => ST[q.id] && ST[q.id].n).length;
+    let h = `<p class="lead">題庫共 ${Q.length} 題，你做過 ${seen} 題。紀錄只存在這台裝置的瀏覽器。</p><div class="bars">`;
+    let weak = null, weakRate = 2;
+    for(const s in SEC){
+      let n = 0, ok = 0; Q.filter(q => q.s === s).forEach(q => { const r = ST[q.id]; if(r){ n += r.n; ok += r.ok; } });
+      const rate = n ? ok/n : 0; if(n >= 2 && rate < weakRate){ weakRate = rate; weak = s; }
+      h += `<div class="bar"><span class="nm">${SEC[s]}</span><span class="tr"><i style="width:${Math.round(rate*100)}%;background:${!n ? "#e5e7eb" : rate >= .8 ? "#16a34a" : rate >= .5 ? "#d97706" : "#dc2626"}"></i></span><span class="pc">${n ? `答對 ${ok}／${n}` : "還沒做"}</span></div>`;
+    }
+    h += `</div>`;
+    if(weak && weakRate < .8) h += `<div class="key">目前最需要再看的是 <b>${SEC[weak]}</b>。${jumpBtn(weak)}</div>`;
+    h += `<h3>錯題本（${wrong.length} 題）</h3>`;
+    if(!wrong.length) h += `<p style="color:var(--sub)">目前沒有錯題。答錯或用猜的題目會出現在這裡，之後答對就會移除。</p>`;
+    else h += `<ul class="wb">${wrong.map(q => `<li>${esc(q.q)} <span class="tag">${ST[q.id].last === "guess" ? "用猜的" : "答錯"}</span> ${jumpBtn(q.s)}</li>`).join("")}</ul><div class="ctrl"><button class="chip on" id="anaW">只練錯題（${Math.min(10, wrong.length)} 題）</button></div>`;
+    h += `<div class="ctrl"><button class="chip" id="clr">清除我的作答紀錄</button></div>`;
+    ana.innerHTML = h;
+    if($("anaW")) $("anaW").addEventListener("click", ()=>{ start(true); $("sQ").scrollIntoView({ behavior:"smooth" }); });
+    $("clr").addEventListener("click", ()=>{ if(confirm("確定要清除這一課的作答紀錄和錯題本嗎？清掉就救不回來。")){ ST = {}; save(); renderAna(); } });
+  }
+  box.innerHTML = `<div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`;
+  $("go").addEventListener("click", ()=> start(false));
+  renderAna();
+})();
+</script>
+</body>
+</html>
