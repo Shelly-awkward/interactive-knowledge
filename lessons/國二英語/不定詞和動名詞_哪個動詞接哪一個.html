@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國二英語｜不定詞和動名詞：哪個動詞接 to V，哪個接 V-ing</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --bg:#f7f5f2; --card:#ffffff;
+    --red:#dc2626; --red-soft:#fee2e2;
+    --green:#15803d; --green-soft:#dcfce7; --amber:#b45309; --amber-soft:#fef3c7;
+    --blue:#1d4ed8; --blue-soft:#dbeafe; --org:#c2410c; --org-soft:#ffedd5;
+    --pur:#6d28d9; --pur-soft:#ede9fe; --border:#e5e7eb; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.85;}
+  .wrap{max-width:860px; margin:0 auto; padding:20px 16px 80px;}
+  a{color:var(--blue);}
+  .en{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;}
+
+  header.hero{background:linear-gradient(135deg,#1d4ed8,#4338ca 50%,#c2410c); color:#fff; border-radius:var(--radius); padding:26px 24px; margin-bottom:16px;}
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.22); border-radius:99px; padding:2px 12px; font-size:.8rem; margin-bottom:8px;}
+  header.hero h1{font-size:1.5rem; margin-bottom:6px;}
+  header.hero p{opacity:.95; font-size:.95rem;}
+
+  nav.toc{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  nav.toc a{background:#fff; border:1px solid var(--border); border-radius:99px; padding:3px 12px; font-size:.86rem; text-decoration:none; color:var(--ink);}
+  nav.toc a:hover{border-color:var(--blue); color:var(--blue);}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px;}
+  .card h2{font-size:1.18rem; color:#3730a3; margin-bottom:8px;}
+  .card h3{font-size:1rem; margin:16px 0 6px;}
+  .card ul,.card ol{margin-left:1.3em;}
+  .pg{display:inline-block; background:#f1f5f9; color:#475569; border-radius:99px; padding:0 10px; font-size:.78rem; font-weight:normal; margin-left:6px; vertical-align:2px;}
+  .lead{font-size:.98rem; margin-bottom:10px;}
+  .key{background:#eef2ff; border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.95rem; color:#312e81;}
+  .note{background:var(--amber-soft); border-left:4px solid var(--amber); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.9rem;}
+  .extra{border:2px dotted #a78bfa; background:#faf5ff; border-radius:10px; padding:8px 14px; margin:12px 0; font-size:.9rem;}
+  .extra b.h{color:var(--pur);}
+  .ask{border:2px solid #fca5a5; background:#fff7f7; border-radius:10px; padding:8px 14px; margin:12px 0; font-size:.9rem;}
+  .ask b.h{color:var(--red);}
+
+  .tv{color:var(--blue); font-weight:bold; background:var(--blue-soft); border-radius:5px; padding:0 4px;}
+  .vg{color:var(--org); font-weight:bold; background:var(--org-soft); border-radius:5px; padding:0 4px;}
+  .mv{font-weight:bold; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px;}
+  .ob{border:1.5px solid #6b7280; border-radius:4px; padding:0 4px;}
+  .nt{color:var(--red); font-weight:bold;}
+  .legend{display:flex; gap:12px; flex-wrap:wrap; font-size:.86rem; color:var(--sub); margin:6px 0 10px;}
+
+  .ctrl{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0;}
+  .ctrl .lab{font-size:.86rem; color:var(--sub); margin-right:2px;}
+  .chip{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 13px; cursor:pointer; font-family:inherit; font-size:.9rem; color:var(--ink);}
+  .chip:hover{border-color:var(--blue); color:var(--blue);}
+  .chip.on{background:#3730a3; border-color:#3730a3; color:#fff;}
+  .chip.on:hover{color:#fff;}
+  .chip.big{padding:8px 16px; font-size:.95rem; font-weight:bold;}
+  .chip.hw{border-style:dashed;}
+
+  .stage{background:#fbfaff; border:1px solid #e0e7ff; border-radius:12px; padding:14px; margin:8px 0;}
+  .sent{font-size:1.25rem; line-height:2.1; word-break:break-word;}
+  .zh{color:var(--sub); font-size:.92rem;}
+  .slots{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;}
+  .slot{border-radius:10px; padding:4px 10px; text-align:center; background:#fff; border:1px solid var(--border); min-width:64px;}
+  .slot small{display:block; font-size:.72rem; color:var(--sub); line-height:1.3;}
+  .slot b{font-size:1.05rem;}
+  .slot.t{background:var(--blue-soft); border-color:#93c5fd;} .slot.t b{color:var(--blue);}
+  .slot.g{background:var(--org-soft); border-color:#fdba74;} .slot.g b{color:var(--org);}
+  .slot.pop{animation:pop .45s;}
+  @keyframes pop{0%{transform:scale(.6); opacity:0;}70%{transform:scale(1.12);}100%{transform:scale(1); opacity:1;}}
+
+  table{border-collapse:collapse; width:100%; font-size:.92rem; margin-top:10px;}
+  th,td{border:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top;}
+  th{background:#f8fafc; text-align:center;}
+  .tw{overflow-x:auto;}
+
+  /* 先後圖 */
+  .tl{display:flex; align-items:stretch; gap:6px; flex-wrap:wrap; margin:10px 0;}
+  .tl .bx{flex:1 1 150px; border-radius:12px; padding:8px 12px; border:2px solid var(--border); background:#fff; opacity:0; animation:fadeup .5s forwards;}
+  .tl .bx small{display:block; font-size:.76rem; color:var(--sub);}
+  .tl .bx b{font-size:1.02rem;}
+  .tl .bx.t{border-color:#93c5fd; background:var(--blue-soft);} .tl .bx.g{border-color:#fdba74; background:var(--org-soft);}
+  .tl .ar{align-self:center; font-size:1.5rem; color:var(--sub); opacity:0; animation:fadeup .5s .5s forwards;}
+  .tl .bx:nth-child(3){animation-delay:1s;}
+  @keyframes fadeup{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:none;}}
+
+  /* 虛主詞搬家 */
+  .mvw{display:inline-block; border-radius:6px; padding:0 5px; transition:background .4s;}
+  .mvw.s{background:var(--org-soft); color:var(--org); font-weight:bold;}
+  .mvw.it{background:#e0e7ff; color:#3730a3; font-weight:bold; animation:pop .45s;}
+  .mvw.mv1{background:var(--org-soft); color:var(--org); font-weight:bold; animation:slidein .7s;}
+  .mvw.mv2{background:var(--blue-soft); color:var(--blue); font-weight:bold; animation:pop .5s;}
+  @keyframes slidein{from{transform:translateX(-120px); opacity:0;}to{transform:none; opacity:1;}}
+  .stepn{font-size:.9rem; margin-top:6px;}
+
+  /* 分類機 */
+  .sorter .word{font-size:1.9rem; font-weight:bold; text-align:center; padding:10px 0 2px;}
+  .sorter .hint{text-align:center; font-size:.84rem; color:var(--sub); min-height:1.6em;}
+  .sorter .btns{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0;}
+  .sorter .btns button{border:2px solid var(--border); border-radius:12px; background:#fff; padding:10px 4px; font-family:inherit; font-size:1rem; font-weight:bold; cursor:pointer; color:var(--ink);}
+  .sorter .btns button.t{border-color:#93c5fd; color:var(--blue);} .sorter .btns button.g{border-color:#fdba74; color:var(--org);} .sorter .btns button.b{border-color:#c4b5fd; color:var(--pur);}
+  .sorter .btns button.ok{background:var(--green-soft); border-color:var(--green);} .sorter .btns button.no{background:var(--red-soft); border-color:var(--red);}
+  .sorter .btns button:disabled{cursor:default;}
+  .sorter .res{border-radius:10px; padding:8px 12px; font-size:.94rem; background:#f8fafc; min-height:3em;}
+  .score{display:flex; gap:10px; flex-wrap:wrap; font-size:.88rem; color:var(--sub); margin-top:8px;}
+  .score b{color:var(--ink);}
+  .bins{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px;}
+  .bins div{border-radius:10px; padding:6px 8px; font-size:.84rem; min-height:60px; border:1px dashed var(--border);}
+  .bins div b{display:block; font-size:.8rem;}
+  .bins .t{background:#f0f7ff;} .bins .g{background:#fff7ed;} .bins .b{background:#faf5ff;}
+  .bins span{display:inline-block; background:#fff; border:1px solid var(--border); border-radius:99px; padding:0 8px; margin:2px 2px 0 0;}
+  @media (max-width:480px){ .sorter .btns button{font-size:.88rem;} .sorter .word{font-size:1.6rem;} }
+
+  /* is / are 小練習 */
+  .pick{border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin:8px 0;}
+  .pick .sent{font-size:1.1rem;}
+  .pick .blank{display:inline-block; min-width:54px; border-bottom:2px solid var(--ink); text-align:center; font-weight:bold;}
+  .pick .why{font-size:.9rem; margin-top:4px;}
+
+  .q{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .q p.t{font-weight:bold; margin-bottom:6px;}
+  .q .opts{display:grid; gap:6px;}
+  .q button{border:1px solid var(--border); background:#fff; border-radius:8px; padding:7px 12px; font-family:inherit; font-size:.94rem; cursor:pointer; text-align:left; color:var(--ink);}
+  .q button:hover{border-color:var(--blue);}
+  .q button.ok{background:var(--green-soft); border-color:var(--green);}
+  .q button.no{background:var(--red-soft); border-color:var(--red);}
+  .q .qhead{display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--sub); margin-bottom:4px;}
+  .tag{display:inline-block; background:#f1f5f9; border-radius:99px; padding:0 9px; font-size:.78rem; color:#475569; white-space:nowrap;}
+  .guess{display:block; font-size:.88rem; color:var(--sub); margin:2px 0 8px; cursor:pointer;}
+  .fb{margin-top:10px; border-radius:10px; padding:10px 12px; font-size:.94rem;}
+  .fb.good{background:var(--green-soft);} .fb.bad{background:var(--red-soft);}
+  .fb p{margin-top:6px;}
+  .dx{display:inline-block; background:#fff; border:1px solid #fca5a5; color:#b91c1c; border-radius:6px; padding:0 7px; font-size:.8rem; font-weight:bold; margin-right:6px;}
+  .dx.k{border-color:#86efac; color:#15803d;}
+  .chip.jump{border-color:var(--blue); color:var(--blue);}
+  .ans{min-height:44px; border:2px dashed var(--border); border-radius:10px; padding:6px 8px; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;}
+  .miss{border-top:1px dashed var(--border); padding-top:8px; margin-top:8px;} .miss ul{font-size:.9rem; color:var(--sub);} .miss .chip{margin-left:6px;}
+  .bars{display:grid; gap:6px;}
+  .bar{display:grid; grid-template-columns:9.5em 1fr 6.5em; gap:8px; align-items:center; font-size:.88rem;}
+  .bar .tr{height:12px; background:#f1f5f9; border-radius:99px; overflow:hidden;} .bar .tr i{display:block; height:100%; border-radius:99px;}
+  .bar .pc{color:var(--sub); text-align:right;}
+  .wb{font-size:.92rem;} .wb li{margin-bottom:6px;} .wb .chip{padding:2px 10px; font-size:.8rem;}
+  .card.flash{animation:flash 2.6s;} @keyframes flash{0%,60%{box-shadow:0 0 0 4px #facc15;}100%{box-shadow:0 0 0 0 transparent;}}
+  #backBtn{position:fixed; right:14px; bottom:16px; z-index:20; background:var(--blue); color:#fff; border:none; border-radius:99px; padding:11px 18px; font-family:inherit; font-size:1rem; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer;}
+  .predict{border:2px dashed #93c5fd; background:#f0f7ff; border-radius:12px; padding:10px 14px; margin:10px 0; font-size:.95rem;}
+  .predict .pb{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;}
+  .predict .pb button{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 14px; font-family:inherit; font-size:.9rem; cursor:pointer; color:var(--ink);}
+  .predict .pb button.on{border-color:var(--blue); background:var(--blue-soft);} .predict .pb button.ok{border-color:var(--green); background:var(--green-soft);}
+  [hidden]{display:none !important;}
+  footer{color:var(--sub); font-size:.82rem; margin-top:24px; overflow-wrap:anywhere;}
+  footer h3{font-size:.9rem; color:var(--ink); margin:10px 0 4px;}
+  footer ul{margin-left:1.3em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">國中英語 · 八年級 · 學校講義「文法解析」p.47～53</span>
+  <h1>不定詞和動名詞：哪個動詞接 to V，哪個接 V-ing</h1>
+  <p>一個句子通常只有一個主要動詞。第二個動詞要「變身」成 <b>to V</b> 或 <b>V-ing</b>。變成哪一個，由<b>前面那個動詞</b>決定。這一頁讓你自己按、自己分類，把它練熟。</p>
+</header>
+
+<nav class="toc">
+  <a href="#s1">① 兩種變身</a><a href="#s2">② 接 to V</a><a href="#s3">③ 接 V-ing</a><a href="#s4">④ 都行，意思一樣</a><a href="#s5">⑤ 都行，意思不同</a><a href="#s6">⑥ 分類機</a><a href="#s7">⑦ V-ing 當主詞</a><a href="#s8">⑧ 虛主詞 It</a><a href="#sq">⑨ 考考你</a><a href="#sw">⑩ 錯題本</a>
+</nav>
+
+<div class="card">
+  <p class="legend"><span><span class="tv">藍色</span>＝不定詞 to V</span><span><span class="vg">橘色</span>＝動名詞 V-ing</span><span><span class="mv">底線</span>＝主要動詞</span></p>
+  <p style="font-size:.92rem">你說最看不懂的是「哪些詞搭配動名詞、哪些搭配 to＋原形 V」。這個在 ②～⑤，再用 <a href="#s6">⑥ 分類機</a> 混在一起練。</p>
+</div>
+
+<!-- ============ ① ============ -->
+<div class="card" id="s1">
+  <h2>① 第二個動詞有兩種變身 <span class="pg">講義 p.47 壹</span></h2>
+  <p class="lead">完整的英文句子中，一般只會有一個主要動詞。當有第二個動詞出現時，常會以「不定詞」或「動名詞」呈現。</p>
+  <ul>
+    <li><b>不定詞</b>：<span class="tv en">to + 原形 V</span>　例：<span class="en">I <span class="mv">want</span> <span class="tv">to be</span> a Youtuber.</span>（不定詞片語當 want 的受詞）</li>
+    <li><b>動名詞</b>：<span class="vg en">V-ing</span>　例：<span class="en"><span class="vg">Playing</span> basketball <span class="mv">is</span> fun.</span>（動名詞片語當主詞）</li>
+  </ul>
+
+  <div class="predict" data-id="p1" data-ans="1" data-exp="enjoy 後面接 V-ing，所以是 enjoy playing。換一個主要動詞，後面的變身就可能不一樣。">
+    <p><b>先猜再看：</b><span class="en">I want <span class="tv">to play</span> basketball.</span> 如果把 want 換成 enjoy，後面的 play 會變成什麼？</p>
+    <div class="pb"><button class="en">to play</button><button class="en">playing</button><button class="en">play（不用變）</button></div>
+    <p class="watch" hidden>先不告訴你。在下面的「變身機」按 enjoy 看看。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <h3>變身機：換主要動詞，看後面怎麼變</h3>
+  <div class="ctrl" id="m1chips"><span class="lab">主要動詞：</span></div>
+  <div class="stage">
+    <div class="slots en" id="m1slots"></div>
+    <p class="zh" id="m1zh"></p>
+  </div>
+  <div class="key">後面的動詞變成哪一種，看<b>前面的主要動詞</b>。所以要記的是「動詞」，一組一組記。</div>
+</div>
+
+<!-- ============ ② ============ -->
+<div class="card" id="s2">
+  <h2>② 這些動詞後面接 to V <span class="pg">講義 p.47 動詞關係 1</span></h2>
+  <div class="tw"><table>
+    <tr><th style="width:6.5em">用法</th><th>動詞</th><th style="width:11em">後面接</th></tr>
+    <tr><td>作受詞</td><td class="en">want / need / plan / learn / hope / decide / agree</td><td class="en">＋ <span class="tv">to 原形 V</span></td></tr>
+    <tr><td>作受詞補語</td><td class="en">ask 要求 / tell 吩咐 / teach / invite 邀請</td><td class="en">＋ <span class="ob">受詞</span> ＋ <span class="tv">to 原形 V</span></td></tr>
+  </table></div>
+
+  <h3>按一個動詞，看例句</h3>
+  <div class="ctrl" id="m2chips"></div>
+  <div class="stage">
+    <div class="slots en" id="m2slots"></div>
+    <p class="zh" id="m2zh"></p>
+  </div>
+
+  <h3>否定：not 放在 to 的前面 <span class="pg">文法說明</span></h3>
+  <p class="lead">不定詞的否定，在不定詞前加 not：<span class="en"><span class="nt">not</span> + <span class="tv">to V</span></span>。主要動詞的否定和不定詞的否定，意思不同。</p>
+  <div class="predict" data-id="p2" data-ans="1" data-exp="not 放在 to 前面，否定的是「站起來」：老師要學生不要站起來。didn't ask 否定的是「要求」：老師沒有要求。">
+    <p><b>先猜再看：</b>「這位老師要求她的學生<b>不要</b>站起來。」是哪一句？</p>
+    <div class="pb"><button class="en">The teacher didn't ask her students to stand up.</button><button class="en">The teacher asked her students not to stand up.</button></div>
+    <p class="watch" hidden>在下面按兩個按鈕，看 not 的位置和中文怎麼變。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="ctrl" id="m2not"><span class="lab">否定哪裡：</span></div>
+  <div class="stage">
+    <p class="sent en" id="m2nsent"></p>
+    <p class="zh" id="m2nzh"></p>
+  </div>
+  <div class="ask"><b class="h">請向老師確認：</b>講義例句 <span class="en">I planned not to buy the hat.</span> 的中文寫「我<b>決定</b>不買這頂帽子了」。plan 在上面的表是「計畫」，這裡的中文和英文字面不太一樣，考試要怎麼翻可以問老師。</div>
+</div>
+
+<!-- ============ ③ ============ -->
+<div class="card" id="s3">
+  <h2>③ 這些動詞後面接 V-ing <span class="pg">講義 p.48～49 動詞關係 2</span></h2>
+  <div class="tw"><table>
+    <tr><th>動詞</th><th style="width:9em">後面接</th></tr>
+    <tr><td class="en">enjoy / keep / practice / finish</td><td rowspan="2" class="en">＋ <span class="vg">動名詞 V-ing</span></td></tr>
+    <tr><td class="en">be busy / mind 介意 / quit 戒；停止 / avoid 避免 / have fun 玩得開心</td></tr>
+  </table></div>
+
+  <h3>按一個動詞，看例句</h3>
+  <div class="ctrl" id="m3chips"></div>
+  <div class="stage">
+    <div class="slots en" id="m3slots"></div>
+    <p class="zh" id="m3zh"></p>
+  </div>
+
+  <h3>介系詞後面也接 V-ing <span class="pg">p.48～49 文法說明</span></h3>
+  <p class="lead">動名詞片語也可以當「介系詞」的受詞。介系詞後可接 V-ing，亦可接名詞。</p>
+  <div class="predict" data-id="p3" data-ans="2" data-exp="for 是介系詞，後面的動詞用 V-ing：Thanks for coming to my concert.">
+    <p><b>先猜再看：</b><span class="en">Thanks for ___ to my concert.</span>（謝謝你來我的演唱會。）空格填什麼？</p>
+    <div class="pb"><button class="en">come</button><button class="en">to come</button><button class="en">coming</button></div>
+    <p class="watch" hidden>在下面的表按「for」那一列，看介系詞後面接什麼。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+  <div class="ctrl" id="m3prep"><span class="lab">介系詞：</span></div>
+  <div class="stage">
+    <p class="en" id="m3pn"></p>
+    <p class="en" id="m3pv" style="margin-top:6px"></p>
+  </div>
+
+  <h3>need 的主詞是「物」時，後接 V-ing <span class="pg">p.49</span></h3>
+  <p class="en"><span class="ob">Your clothes</span> <span class="mv">need</span> <span class="vg">washing</span>. <span class="zh">（你的衣服需要洗了。）</span><br><span class="ob">The window</span> <span class="mv">needs</span> <span class="vg">cleaning</span>. <span class="zh">（窗戶需要清潔了。）</span></p>
+  <div class="note">need 在 ② 的表裡是接 to V（主詞是人：<span class="en">I need to buy a pen.</span>）。主詞換成「東西」時才接 V-ing。</div>
+</div>
+
+<!-- ============ ④ ============ -->
+<div class="card" id="s4">
+  <h2>④ 兩種都可以接，意思一樣 <span class="pg">講義 p.50 動詞關係 3</span></h2>
+  <p class="lead"><span class="en"><b>like / love / hate</b></span>、<span class="en"><b>start / begin</b></span> 後面接 <span class="vg">V-ing</span> 或 <span class="tv">to 原形 V</span> 都可以，語意相同。</p>
+  <div class="ctrl" id="m4chips"><span class="lab">動詞：</span></div>
+  <div class="ctrl" id="m4form"><span class="lab">後面接：</span></div>
+  <div class="stage">
+    <p class="sent en" id="m4sent"></p>
+    <p class="zh" id="m4zh"></p>
+  </div>
+  <div class="key">切換 to V 和 V-ing，下面的中文不會變。這五個動詞兩種都對。</div>
+</div>
+
+<!-- ============ ⑤ ============ -->
+<div class="card" id="s5">
+  <h2>⑤ 兩種都可以接，但意思不同 <span class="pg">講義 p.51 動詞關係 4</span></h2>
+  <p class="lead"><span class="en"><b>remember / forget / stop / try</b></span> 這四個，接 to V 和接 V-ing 是兩個不同的意思。</p>
+  <div class="tw"><table>
+    <tr><th style="width:6.5em">動詞</th><th><span class="tv en">＋ to 原形 V</span></th><th><span class="vg en">＋ V-ing</span></th></tr>
+    <tr><td class="en">remember 記得</td><td>記得去做…</td><td>記得做過…</td></tr>
+    <tr><td class="en">forget 忘記</td><td>忘記去做…</td><td>忘記做過…</td></tr>
+    <tr><td class="en">stop 停止</td><td>停下來去做…</td><td>停下正在做的事情</td></tr>
+    <tr><td class="en">try 嘗試</td><td>試著做…（努力去嘗試）</td><td>試著做…（試試看以找出方法）</td></tr>
+  </table></div>
+
+  <div class="predict" data-id="p5" data-ans="0" data-exp="forgot to take 是「忘記去做」，所以藥沒吃。forgot taking 才是「吃過了，但忘記吃過」。">
+    <p><b>先猜再看：</b><span class="en">Kevin forgot <span class="tv">to take</span> medicine.</span> Kevin 的藥吃了嗎？</p>
+    <div class="pb"><button>沒吃</button><button>吃了，但他忘記自己吃過</button></div>
+    <p class="watch" hidden>在下面按 forget，再切換 to V 和 V-ing，看哪一件事先發生。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <h3>先後圖：哪一件事先發生？</h3>
+  <div class="ctrl" id="m5verb"><span class="lab">動詞：</span></div>
+  <div class="ctrl" id="m5form"><span class="lab">後面接：</span></div>
+  <div class="stage">
+    <p class="sent en" id="m5sent"></p>
+    <p class="zh" id="m5zh"></p>
+    <div class="tl" id="m5tl"></div>
+    <p class="stepn" id="m5note"></p>
+  </div>
+  <div class="extra"><b class="h">補充（講義沒寫）：</b>一個幫助記憶的方向：<span class="tv">to V</span> 常指「還沒做、接下來才要做」的事；<span class="vg">V-ing</span> 常指「做過了、正在做」的事。remember、forget、stop 很合用。這只是記憶的方向，不是每個動詞都適用，考試以講義的表為準。（來源見頁尾 1、3）</div>
+</div>
+
+<!-- ============ ⑥ ============ -->
+<div class="card" id="s6">
+  <h2>⑥ 分類機：這個動詞後面接哪一個？</h2>
+  <p class="lead">把 ②～⑤ 的動詞混在一起。看到動詞，按它後面接什麼。答錯的會再出現，全部答對才算清空。</p>
+  <div class="stage sorter">
+    <div class="word en" id="soWord"></div>
+    <div class="hint" id="soHint"></div>
+    <div class="btns">
+      <button class="t en" data-k="t">to V</button>
+      <button class="g en" data-k="g">V-ing</button>
+      <button class="b" data-k="b">兩種都可以</button>
+    </div>
+    <div class="res" id="soRes">按上面三個按鈕其中一個。</div>
+    <div class="ctrl"><button class="chip on" id="soNext" hidden>下一個</button><button class="chip" id="soReset">重新開始</button>
+      <label style="font-size:.86rem; color:var(--sub)"><input type="checkbox" id="soHw" checked> 包含我手寫補上的動詞</label></div>
+    <div class="score">剩下 <b id="soLeft"></b> 個　答對 <b id="soOk">0</b>　答錯 <b id="soNo">0</b></div>
+    <div class="bins"><div class="t"><b class="en">to V</b><p id="binT"></p></div><div class="g"><b class="en">V-ing</b><p id="binG"></p></div><div class="b"><b>兩種都可以</b><p id="binB"></p></div></div>
+  </div>
+  <div class="note"><b>你在講義上手寫補的動詞（虛線框）：</b>接 to V 的 <span class="en">would like、mean、prepare、choose</span>；接 V-ing 的 <span class="en">feel like、give up、go on、have trouble / have problems</span>。這些是我照照片上的手寫字抄的，請對一下講義，有抄錯的以你的講義為準。</div>
+</div>
+
+<!-- ============ ⑦ ============ -->
+<div class="card" id="s7">
+  <h2>⑦ 動名詞（V-ing）作主詞 <span class="pg">講義 p.52 參</span></h2>
+  <p class="lead">動詞或動詞片語可以用「動名詞」的方式當句子的主詞。動名詞當主詞用時，若指<b>一件事</b>，視為<b>單數</b>；若是<b>兩件事情以上</b>，視為<b>複數</b>。</p>
+  <div class="note">當句首出現 V-ing 時，並不一定都是動名詞，有可能是現在分詞（形容詞的一種），用來形容後面的名詞。例：<span class="en">Driving lessons</span>（駕訓課程）、<span class="en">Eating habits</span>（吃東西的習慣）。這時主詞是後面那個名詞。</div>
+
+  <div class="predict" data-id="p7" data-ans="0" data-exp="主詞是「吃很多蔬菜和水果」這一件事，視為單數，用 is。fruits and vegetables 只是「吃」的東西。">
+    <p><b>先猜再看：</b><span class="en">Eating a lot of fruits and vegetables ___ good for your health.</span> 填 is 還是 are？</p>
+    <div class="pb"><button class="en">is</button><button class="en">are</button></div>
+    <p class="watch" hidden>在下面的練習找到這一句，自己按按看。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <h3>數一數：主詞是幾件事？</h3>
+  <div id="m7list"></div>
+</div>
+
+<!-- ============ ⑧ ============ -->
+<div class="card" id="s8">
+  <h2>⑧ 「虛主詞 It」的用法 <span class="pg">講義 p.53 肆</span></h2>
+  <p class="lead">為了避免主詞字數過多，或讓語意更清楚，句子的主詞常會用虛主詞 it 的形式表示。真正的主詞移到句尾，通常用「不定詞（片語）」。</p>
+
+  <div class="predict" data-id="p8" data-ans="1" data-exp="真正的主詞搬到句尾，用不定詞：It is fun to make cakes with friends.">
+    <p><b>先猜再看：</b><span class="en">Making cakes with friends is fun.</span> 改成 It 開頭，句尾的 making 會變成什麼？</p>
+    <div class="pb"><button class="en">makes</button><button class="en">to make</button><button class="en">made</button></div>
+    <p class="watch" hidden>在下面選第 2 句，按「下一步」看主詞搬家。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <h3>主詞搬家：三步變成 It 開頭</h3>
+  <div class="ctrl" id="m8ex"><span class="lab">例句：</span></div>
+  <div class="stage">
+    <p class="sent en" id="m8sent"></p>
+    <p class="stepn" id="m8note"></p>
+    <div class="ctrl"><button class="chip on" id="m8next">下一步</button><button class="chip" id="m8back">從頭</button></div>
+  </div>
+
+  <h3>中間加「人」：for 還是 of？ <span class="pg">虛主詞 It 的其他句型</span></h3>
+  <ul>
+    <li>表「對某人而言，做某事是…的」：<span class="en">It is + 形容詞 + <b>for 人</b> + <span class="tv">to 原形 V</span></span>。形容詞描述的是<b>那件事</b>。</li>
+    <li>描述「某人做某事所表現出的性格或個性」（例：<span class="en">nice, kind, sweet, smart</span>）：<span class="en">It is + 形容詞 + <b>of 人</b> + <span class="tv">to 原形 V</span></span>。形容詞描述的是<b>那個人</b>。</li>
+  </ul>
+  <div class="ctrl" id="m8adj"><span class="lab">形容詞：</span></div>
+  <div class="stage">
+    <p class="sent en" id="m8fsent"></p>
+    <div class="ctrl" id="m8fo"><button class="chip en" data-k="for">for</button><button class="chip en" data-k="of">of</button></div>
+    <p class="stepn" id="m8fnote">先選 for 或 of。</p>
+  </div>
+  <div class="ask"><b class="h">照片看不清楚的地方：</b>這一頁的照片比較模糊，右邊有幾行字被切掉（例如性格形容詞那一行只看得到 <span class="en">kind, sweet, smart</span>，前面一個字看起來是 nice）。請對一下講義原文。</div>
+</div>
+
+<!-- ============ ⑨ ============ -->
+<div class="card" id="sq">
+  <h2>⑨ 考考你：是真的懂，還是只是背起來？</h2>
+  <p class="lead">題目多半是<b>情境題</b>：先看發生什麼事，再選句子。一回 10 題，一次一題。</p>
+  <ul style="font-size:.92rem">
+    <li>答錯時，會告訴你<b>可能是哪裡想錯</b>，還有按鈕直接跳回那一段。</li>
+    <li>不確定就勾「用猜的」。猜對的題目也會進錯題本，之後再考一次。</li>
+    <li>下一回會先出<b>上次錯的</b>和<b>還沒做過的</b>。</li>
+  </ul>
+  <div id="quiz"></div>
+</div>
+
+<div class="card" id="sw">
+  <h2>⑩ 我的弱點和錯題本</h2>
+  <div id="ana"></div>
+</div>
+<button id="backBtn" hidden>↩ 回到題目</button>
+
+<footer>
+  <p>國中英語自學教材 · 不定詞和動名詞。範圍和用詞依學校講義「文法解析」p.47～53（壹～肆）的七張照片編寫；p.51～53 的頁碼照片沒拍到，是照順序推的。標「講義」的例句出自講義，其餘例句和所有測驗題是另外寫的。</p>
+  <h3>用詞對照</h3>
+  <ul>
+    <li>不定詞 <span class="en">to V / to Vr</span>：to + 原形動詞</li>
+    <li>動名詞 <span class="en">V-ing / Ving</span>：動詞加 ing，當名詞用</li>
+    <li>受詞補語：補充說明受詞的部分（<span class="en">told <u>him</u> <u>to take out the trash</u></span>）</li>
+    <li>虛主詞 <span class="en">It</span>：先占住主詞位置的 it，真正的主詞在句尾</li>
+  </ul>
+  <h3>教法參考與資料來源</h3>
+  <ol>
+    <li>British Council LearnEnglish, "Verbs followed by '-ing' or infinitive to change meaning"（remember / forget / stop / try 用「記憶裡做過的事」和「要去做的事」對比來教）：learnenglish.britishcouncil.org/grammar/b1-b2-grammar/verbs-followed-ing-or-infinitive-change-meaning</li>
+    <li>Purdue University Online Writing Lab, "Comparing Gerunds, Participles, and Infinitives"（把動詞分成只接不定詞、只接動名詞、兩者都可以三組來教）：owl.purdue.edu/owl/general_writing/mechanics/gerunds_participles_and_infinitives/</li>
+    <li>A. M. Baratta-Zborowski (1998), <i>The Bolinger Principle and Teaching the Gerunds and Infinitives</i>, Portland State University 碩士論文（用「不定詞偏向還沒實現、動名詞偏向已實現」的方向教，比只背清單的對照組進步明顯）：pdxscholar.library.pdx.edu/open_access_etds/5794</li>
+  </ol>
+  <p style="margin-top:6px">這一頁的做法：照 2 分成幾組、用顏色固定區分兩種形式；⑤ 的先後圖和補充框參考 1、3；⑥ 把各組混在一起練（交錯練習）。</p>
+</footer>
+</div>
+
+<script>
+// ===== 學習紀錄（存在此瀏覽器的 localStorage，供「學習紀錄」頁面讀取）=====
+const LOG_KEY = "study_log_v1", CH = "英語 不定詞和動名詞";
+function logEv(ev){
+  try{
+    const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    a.push(Object.assign({ t: Date.now(), ch: CH }, ev));
+    localStorage.setItem(LOG_KEY, JSON.stringify(a));
+  }catch(e){}
+}
+// 上傳網址不寫在教材裡；家長在「學習紀錄」頁設定一次，存於此瀏覽器。
+let CLOUD_URL = "";
+try{ CLOUD_URL = localStorage.getItem("cloud_url_v1") || ""; }catch(e){}
+function cloudSend(row){
+  if(!CLOUD_URL) return;
+  const body = JSON.stringify(Object.assign({ ch: CH }, row));
+  try{ navigator.sendBeacon(CLOUD_URL, new Blob([body], { type: "text/plain" })); }
+  catch(e){ try{ fetch(CLOUD_URL, { method: "POST", mode: "no-cors", body }); }catch(_){} }
+}
+let studySec = 0, pracCount = 0, pracOk = 0;
+(function(){
+  const vid = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  logEv({ type: "visit", vid, min: 0 });
+  setInterval(()=>{
+    if(document.visibilityState !== "visible") return;
+    studySec += 30;
+    try{
+      const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      const v = a.find(e => e.vid === vid);
+      if(v){ v.min = Math.round(studySec / 6) / 10; localStorage.setItem(LOG_KEY, JSON.stringify(a)); }
+    }catch(e){}
+  }, 30000);
+})();
+window.addEventListener("pagehide", ()=>{
+  const min = Math.round(studySec / 6) / 10;
+  if(min < 0.5 && pracCount === 0) return;
+  cloudSend({ type: "念書時段", detail: `停留 ${min} 分鐘、練習 ${pracCount} 題、答對 ${pracOk} 題`, score: "" });
+  studySec = 0; pracCount = 0; pracOk = 0;
+});
+
+
+// ===== 共用工具 =====
+const $ = id => document.getElementById(id);
+function chipRow(boxId, items, fn, start){
+  const box = $(boxId), bs = [];
+  items.forEach((it, i) => {
+    const b = document.createElement("button"); b.className = "chip en" + (it.hw ? " hw" : ""); b.textContent = it.label || it;
+    b.addEventListener("click", ()=>{ bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); fn(it, i); });
+    box.appendChild(b); bs.push(b);
+  });
+  if(start !== false){ bs[start || 0].classList.add("on"); fn(items[start || 0], start || 0); }
+  return bs;
+}
+// 句子格子：[小標, 文字, 類別]
+function slots(boxId, parts){
+  $(boxId).innerHTML = parts.map(p => `<div class="slot ${p[2] || ""}${p[2] ? " pop" : ""}"><small>${p[0]}</small><b>${p[1]}</b></div>`).join("");
+}
+
+// ===================== 先猜再看 =====================
+document.querySelectorAll(".predict").forEach(box => {
+  const bs = [...box.querySelectorAll(".pb button")], watch = box.querySelector(".watch"), res = box.querySelector(".res");
+  let pick = -1;
+  bs.forEach((b, i) => b.addEventListener("click", ()=>{ if(!res.hidden) return; pick = i; bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); watch.hidden = false; }));
+  box.querySelector(".rev").addEventListener("click", ()=>{
+    const ok = pick === +box.dataset.ans;
+    res.hidden = false; res.innerHTML = (ok ? "<b>你猜對了。</b>" : "<b>跟你猜的不一樣。</b>猜錯沒關係，先猜過再看，會記得比較久。") + box.dataset.exp;
+    bs[+box.dataset.ans].classList.add("ok"); logEv({ type:"predict", q:box.dataset.id, ok });
+  });
+});
+
+// ===================== ① 變身機 =====================
+chipRow("m1chips", [
+  { label:"want", zh:"我想要打籃球。", f:[["to play","t","不定詞"]] },
+  { label:"enjoy", zh:"我很享受打籃球。", f:[["playing","g","動名詞"]] },
+  { label:"plan", zh:"我計畫打籃球。", f:[["to play","t","不定詞"]] },
+  { label:"practice", zh:"我練習打籃球。", f:[["playing","g","動名詞"]] },
+  { label:"like", zh:"我喜歡打籃球。（兩種都可以）", f:[["to play","t","不定詞"],["playing","g","動名詞"]] }
+], it => {
+  const p = [["主詞","I"],["主要動詞",it.label]];
+  it.f.forEach((f, i) => { if(i) p.push(["","或"]); p.push([f[2], f[0], f[1]]); });
+  p.push(["","basketball."]);
+  slots("m1slots", p); $("m1zh").textContent = it.zh;
+});
+
+// ===================== ② 接 to V =====================
+chipRow("m2chips", [
+  { label:"want", s:"Matt", v:"wants", t:"to see", r:"a movie with you.", zh:"Matt 想要和你去看電影。（講義）" },
+  { label:"need", s:"I", v:"need", t:"to buy", r:"a new pen.", zh:"我需要買一枝新的筆。" },
+  { label:"plan", s:"My cousin", v:"plans", t:"to be", r:"a lawyer.", zh:"我的堂弟計畫當一位律師。（講義）" },
+  { label:"learn", s:"She", v:"is learning", t:"to swim", r:".", zh:"她正在學游泳。" },
+  { label:"hope", s:"We", v:"hope", t:"to see", r:"you soon.", zh:"我們希望很快見到你。" },
+  { label:"decide", s:"He", v:"decided", t:"to join", r:"the basketball team.", zh:"他決定加入籃球隊。" },
+  { label:"agree", s:"Dad", v:"agreed", t:"to buy", r:"me a bike.", zh:"爸爸同意買一台腳踏車給我。" },
+  { label:"ask", s:"The teacher", v:"asked", o:"her students", t:"to stand up", r:".", zh:"這位老師要求她的學生站起來。（講義）" },
+  { label:"tell", s:"Sam's mom", v:"told", o:"him", t:"to take out", r:"the trash.", zh:"Sam 的媽媽告訴他要去倒垃圾。（講義）" },
+  { label:"teach", s:"My uncle", v:"taught", o:"me", t:"to ride", r:"a bike.", zh:"我叔叔教我騎腳踏車。" },
+  { label:"invite", s:"Lisa", v:"invited", o:"us", t:"to have", r:"dinner at her house.", zh:"Lisa 邀請我們去她家吃晚餐。" }
+], it => {
+  const p = [["主詞", it.s], ["主要動詞", it.v]];
+  if(it.o) p.push(["受詞", it.o]);
+  p.push([it.o ? "受詞補語（to V）" : "受詞（to V）", it.t, "t"]);
+  if(it.r !== ".") p.push(["", it.r]);
+  slots("m2slots", p);
+  $("m2zh").textContent = it.zh + (it.o ? "　← 這一組要先放「受詞（人）」，再接 to V。" : "");
+});
+chipRow("m2not", [
+  { label:"都不否定", h:`The teacher <span class="mv">asked</span> <span class="ob">her students</span> <span class="tv">to stand up</span>.`, zh:"這位老師要求她的學生站起來。" },
+  { label:"否定主要動詞（didn't ask）", h:`The teacher <span class="nt">didn't</span> <span class="mv">ask</span> <span class="ob">her students</span> <span class="tv">to stand up</span>.`, zh:"這位老師「沒有要求」她的學生站起來。（講義）" },
+  { label:"否定不定詞（not to V）", h:`The teacher <span class="mv">asked</span> <span class="ob">her students</span> <span class="nt">not</span> <span class="tv">to stand up</span>.`, zh:"這位老師要求她的學生「不要」站起來。（講義）" }
+], it => { $("m2nsent").innerHTML = it.h; $("m2nzh").textContent = it.zh; });
+
+// ===================== ③ 接 V-ing =====================
+chipRow("m3chips", [
+  { label:"enjoy", s:"Those girls", v:"enjoy", g:"reading", r:"novels.", zh:"那些女孩們很享受看小說。（講義）" },
+  { label:"keep", s:"He", v:"kept", g:"talking", r:"in class.", zh:"他上課一直講話。" },
+  { label:"practice", s:"We", v:"practice", g:"playing", r:"basketball every day.", zh:"我們每天練習打籃球。（講義）" },
+  { label:"finish", s:"Dad", v:"finished", g:"washing", r:"the dishes.", zh:"爸爸洗完碗了。" },
+  { label:"be busy", s:"Mom", v:"is busy", g:"cooking", r:"dinner.", zh:"媽媽正忙著煮晚餐。" },
+  { label:"mind", s:"Do you", v:"mind", g:"opening", r:"the window?", zh:"你介意開窗嗎？" },
+  { label:"quit", s:"My uncle", v:"quit", g:"smoking", r:"last year.", zh:"我叔叔去年戒菸了。" },
+  { label:"avoid", s:"She", v:"avoids", g:"eating", r:"too much sugar.", zh:"她避免吃太多糖。" },
+  { label:"have fun", s:"We", v:"had fun", g:"playing", r:"games at the party.", zh:"我們在派對上玩遊戲玩得很開心。" }
+], it => {
+  slots("m3slots", [["主詞", it.s], ["主要動詞", it.v], ["受詞（V-ing）", it.g, "g"], ["", it.r]]);
+  $("m3zh").textContent = it.zh;
+});
+chipRow("m3prep", [
+  { label:"for 為了", n:`I bought this bottle <b>for</b> <u>you</u>.`, nz:"我買這個瓶子給你。", v:`I bought this bottle <b>for</b> <span class="vg">drinking</span> water.`, vz:"我買這個瓶子是為了喝水。" },
+  { label:"without 沒有", n:`He can't live <b>without</b> <u>you</u>.`, nz:"他無法過著沒有你的生活。", v:`He can't sleep <b>without</b> <span class="vg">turning</span> off the light.`, vz:"他不關燈會睡不著。" },
+  { label:"by 藉由", n:`The businessman is reading some short stories <b>by</b> <u>Chekhov</u>.`, nz:"這個生意人正在讀 Chekhov 寫的短篇故事。", v:`The businessman became rich <b>by</b> <span class="vg">working</span> hard day and night.`, vz:"這個生意人藉由日以繼夜的工作而變得有錢。" },
+  { label:"in 在…方面", n:`They paint <b>in</b> <u>watercolor</u>.`, nz:"他們用水彩作畫。", v:`Students face a lot of difficulties <b>in</b> <span class="vg">learning</span> English.`, vz:"學生們在學習英文時面臨了很多困難。" },
+  { label:"about 關於", n:`We were talking <b>about</b> <u>a tall girl</u>.`, nz:"我們正在談論一個高個兒女孩。", v:`They are talking <b>about</b> <span class="vg">holding</span> a Christmas party.`, vz:"他們在討論舉辦一個聖誕派對。" },
+  { label:"be good at / be poor at", n:`Dora is poor <b>at</b> <u>sports</u>.`, nz:"Dora 對運動很不擅長。", v:`Sara is good <b>at</b> <span class="vg">playing</span> tennis.`, vz:"Sara 很擅長打網球。" }
+], it => {
+  $("m3pn").innerHTML = `<span class="tag">＋名詞</span> ${it.n} <span class="zh">（${it.nz}）</span>`;
+  $("m3pv").innerHTML = `<span class="tag">＋V-ing</span> ${it.v} <span class="zh">（${it.vz}）</span>`;
+});
+
+// ===================== ④ 意思一樣 =====================
+(function(){
+  const D = [
+    { label:"like", a:"My father <span class='mv'>likes</span>", t:"to make", g:"making", r:"cakes.", zh:"我的爸爸喜歡做蛋糕。（講義）" },
+    { label:"love", a:"Dora <span class='mv'>loves</span>", t:"to read", g:"reading", r:"comic books.", zh:"Dora 喜愛看漫畫。" },
+    { label:"hate", a:"We <span class='mv'>hate</span>", t:"to hang", g:"hanging", r:"the clothes.", zh:"我們討厭晾衣服。（講義）" },
+    { label:"start", a:"It <span class='mv'>started</span>", t:"to rain", g:"raining", r:".", zh:"開始下雨了。" },
+    { label:"begin", a:"The workers <span class='mv'>began</span>", t:"to build", g:"building", r:"the house in January.", zh:"那些工人一月時開始蓋這間房子。（講義）" }
+  ];
+  let cur = D[0], form = "t";
+  const paint = () => {
+    $("m4sent").innerHTML = `${cur.a} <span class="${form === "t" ? "tv" : "vg"}">${form === "t" ? cur.t : cur.g}</span>${cur.r === "." ? "." : " " + cur.r}`;
+    $("m4zh").textContent = cur.zh + "　← 意思沒有變";
+  };
+  chipRow("m4chips", D, it => { cur = it; paint(); });
+  chipRow("m4form", [{ label:"to V", k:"t" }, { label:"V-ing", k:"g" }], it => { form = it.k; paint(); });
+})();
+
+// ===================== ⑤ 意思不同：先後圖 =====================
+(function(){
+  const D = {
+    remember: {
+      t:{ en:`I <span class="mv">remember</span> <span class="tv">to turn</span> off the light.`, zh:"我記得要去關電燈。（講義）", b:[["先","記得",""],["後","去關燈（還沒關）","t"]], n:"記得去做：先記得，燈是接下來才要去關的。" },
+      g:{ en:`I <span class="mv">remember</span> <span class="vg">turning</span> off the light.`, zh:"我記得我把電燈關了。（講義）", b:[["先","關燈（已經關了）","g"],["後","記得這件事",""]], n:"記得做過：燈早就關了，現在只是想起來。" } },
+    forget: {
+      t:{ en:`Kevin <span class="mv">forgot</span> <span class="tv">to take</span> medicine.`, zh:"Kevin 忘記要去吃藥了。（講義）", b:[["先","忘了",""],["後","吃藥（結果沒吃）","t"]], n:"忘記去做：該吃的藥沒有吃。" },
+      g:{ en:`Kevin <span class="mv">forgot</span> <span class="vg">taking</span> medicine.`, zh:"Kevin 忘記他吃過藥了。（講義）", b:[["先","吃藥（吃過了）","g"],["後","忘了這件事",""]], n:"忘記做過：藥吃了，只是他不記得。" } },
+    stop: {
+      t:{ en:`The dog <span class="mv">stops</span> <span class="tv">to drink</span> water.`, zh:"這隻狗停下來去喝水。（講義）", b:[["先","停下原本在做的事",""],["後","去喝水","t"]], n:"停下來去做：停的是別的事，接下來要喝水。" },
+      g:{ en:`The dog <span class="mv">stops</span> <span class="vg">drinking</span> water.`, zh:"這隻狗停止喝水（的動作）。（講義）", b:[["先","正在喝水","g"],["後","停，不喝了",""]], n:"停下正在做的事情：停的就是喝水。" } },
+    try: {
+      t:{ en:`I <span class="mv">tried</span> <span class="tv">to fix</span> the computer, but it didn't work.`, zh:"我試著修理電腦，但行不通。（講義）", b:[["目標","把電腦修好","t"],["結果","很努力，但不一定成功",""]], n:"努力去嘗試：修好電腦是想達成的目標。" },
+      g:{ en:`I <span class="mv">tried</span> <span class="vg">fixing</span> the computer by restarting it.`, zh:"我試著用重新啟動的方式修理電腦。（講義）", b:[["方法","做做看這個方法","g"],["結果","看看有沒有用",""]], n:"試試看以找出方法：把它當成一個方法，試試看。" } }
+  };
+  let v = "remember", f = "t";
+  const paint = () => {
+    const d = D[v][f];
+    $("m5sent").innerHTML = d.en; $("m5zh").textContent = d.zh; $("m5note").innerHTML = `<b>${d.n}</b>`;
+    $("m5tl").innerHTML = `<div class="bx ${d.b[0][2]}"><small>${d.b[0][0]}</small><b>${d.b[0][1]}</b></div><div class="ar">➜</div><div class="bx ${d.b[1][2]}"><small>${d.b[1][0]}</small><b>${d.b[1][1]}</b></div>`;
+  };
+  chipRow("m5verb", ["remember","forget","stop","try"], it => { v = it; paint(); });
+  chipRow("m5form", [{ label:"to V", k:"t" }, { label:"V-ing", k:"g" }], it => { f = it.k; paint(); });
+})();
+
+// ===================== ⑥ 分類機 =====================
+(function(){
+  const NAME = { t:"to V", g:"V-ing", b:"兩種都可以" };
+  const W = [
+    { w:"want", k:"t", ex:"Matt wants to see a movie with you." },
+    { w:"need", k:"t", ex:"I need to buy a new pen.", more:"主詞是「物」時接 V-ing：Your clothes need washing.（見 ③）", hint:"主詞是人的時候" },
+    { w:"plan", k:"t", ex:"My cousin plans to be a lawyer." },
+    { w:"learn", k:"t", ex:"She is learning to swim." },
+    { w:"hope", k:"t", ex:"We hope to see you soon." },
+    { w:"decide", k:"t", ex:"He decided to join the basketball team." },
+    { w:"agree", k:"t", ex:"Dad agreed to buy me a bike." },
+    { w:"ask（要求某人）", k:"t", ex:"The teacher asked her students to stand up.", more:"先放受詞，再接 to V。" },
+    { w:"tell（吩咐某人）", k:"t", ex:"Sam's mom told him to take out the trash.", more:"先放受詞，再接 to V。" },
+    { w:"teach（教某人）", k:"t", ex:"My uncle taught me to ride a bike.", more:"先放受詞，再接 to V。" },
+    { w:"invite（邀請某人）", k:"t", ex:"Lisa invited us to have dinner at her house.", more:"先放受詞，再接 to V。" },
+    { w:"enjoy", k:"g", ex:"Those girls enjoy reading novels." },
+    { w:"keep", k:"g", ex:"He kept talking in class." },
+    { w:"practice", k:"g", ex:"We practice playing basketball every day." },
+    { w:"finish", k:"g", ex:"Dad finished washing the dishes." },
+    { w:"be busy", k:"g", ex:"Mom is busy cooking dinner." },
+    { w:"mind（介意）", k:"g", ex:"Do you mind opening the window?" },
+    { w:"quit（戒；停止）", k:"g", ex:"My uncle quit smoking last year." },
+    { w:"avoid（避免）", k:"g", ex:"She avoids eating too much sugar." },
+    { w:"have fun", k:"g", ex:"We had fun playing games at the party." },
+    { w:"like", k:"b", ex:"My father likes to make cakes. = My father likes making cakes.", more:"意思一樣。" },
+    { w:"love", k:"b", ex:"Dora loves to read comic books. = Dora loves reading comic books.", more:"意思一樣。" },
+    { w:"hate", k:"b", ex:"We hate to hang the clothes. = We hate hanging the clothes.", more:"意思一樣。" },
+    { w:"start", k:"b", ex:"It started to rain. = It started raining.", more:"意思一樣。" },
+    { w:"begin", k:"b", ex:"The workers began to build the house. = The workers began building the house.", more:"意思一樣。" },
+    { w:"remember", k:"b", ex:"remember to turn off（記得去關）／remember turning off（記得關過）", more:"意思不同，見 ⑤。" },
+    { w:"forget", k:"b", ex:"forgot to take（忘記去吃）／forgot taking（忘記吃過）", more:"意思不同，見 ⑤。" },
+    { w:"stop", k:"b", ex:"stops to drink（停下來去喝）／stops drinking（停止喝）", more:"意思不同，見 ⑤。" },
+    { w:"try", k:"b", ex:"tried to fix（努力去嘗試）／tried fixing（試試看這個方法）", more:"意思不同，見 ⑤。" },
+    { w:"would like", k:"t", hw:1, ex:"I would like to drink some water." },
+    { w:"mean（打算）", k:"t", hw:1, ex:"I didn't mean to hurt you." },
+    { w:"prepare", k:"t", hw:1, ex:"They are preparing to leave." },
+    { w:"choose", k:"t", hw:1, ex:"She chose to stay at home." },
+    { w:"feel like", k:"g", hw:1, ex:"I feel like eating ice cream." },
+    { w:"give up", k:"g", hw:1, ex:"He gave up playing video games." },
+    { w:"go on", k:"g", hw:1, ex:"She went on talking." },
+    { w:"have trouble / have problems", k:"g", hw:1, ex:"I have trouble sleeping at night." }
+  ];
+  const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const btns = [...document.querySelectorAll(".sorter .btns button")];
+  let queue = [], cur = null, ok = 0, no = 0, bins = { t:[], g:[], b:[] }, locked = false;
+  function reset(){
+    queue = shuf(W.filter(x => $("soHw").checked || !x.hw)); ok = 0; no = 0; bins = { t:[], g:[], b:[] };
+    $("soRes").textContent = "按上面三個按鈕其中一個。"; next();
+  }
+  function paintScore(){
+    $("soLeft").textContent = queue.length + (cur ? 1 : 0); $("soOk").textContent = ok; $("soNo").textContent = no;
+    $("binT").innerHTML = bins.t.map(w => `<span class="en">${w}</span>`).join(""); $("binG").innerHTML = bins.g.map(w => `<span class="en">${w}</span>`).join(""); $("binB").innerHTML = bins.b.map(w => `<span class="en">${w}</span>`).join("");
+  }
+  function next(){
+    $("soNext").hidden = true; locked = false; btns.forEach(b => { b.disabled = false; b.classList.remove("ok","no"); });
+    cur = queue.shift() || null;
+    if(!cur){ $("soWord").textContent = "全部分完了！"; $("soHint").textContent = ""; btns.forEach(b => b.disabled = true);
+      $("soRes").innerHTML = `<b>清空了。</b>這一輪答對 ${ok} 次、答錯 ${no} 次。${no ? "答錯過的動詞再多看兩眼，或按「重新開始」再來一輪。" : "一次都沒錯，很穩。"}`; paintScore(); return; }
+    $("soWord").textContent = cur.w + " ＋ ?"; $("soHint").textContent = (cur.hw ? "✍ 手寫補充　" : "") + (cur.hint || ""); paintScore();
+  }
+  btns.forEach(b => b.addEventListener("click", ()=>{
+    if(locked || !cur) return; locked = true;
+    const right = b.dataset.k === cur.k;
+    b.classList.add(right ? "ok" : "no"); btns.find(x => x.dataset.k === cur.k).classList.add("ok"); btns.forEach(x => x.disabled = true);
+    $("soRes").innerHTML = (right ? "<b>對。</b>" : `<b>不對，是「${NAME[cur.k]}」。</b>這個等一下會再出現。`) + ` <span class="en">${cur.ex}</span>` + (cur.more ? `<br>${cur.more}` : "");
+    if(right){ ok++; if(!bins[cur.k].includes(cur.w)) bins[cur.k].push(cur.w); } else { no++; queue.splice(Math.min(queue.length, 3), 0, cur); }
+    logEv({ type:"sort", q:cur.w, ok:right });
+    cur = null; $("soNext").hidden = false; paintScore(); $("soLeft").textContent = queue.length;
+  }));
+  $("soNext").addEventListener("click", next); $("soReset").addEventListener("click", reset); $("soHw").addEventListener("change", reset);
+  reset();
+})();
+
+// ===================== ⑦ is / are =====================
+(function(){
+  const D = [
+    { s:`<span class="vg">Living alone</span>`, r:"hard.", a:"is", why:"主詞：Living alone 這一件事 → 單數。（一個人住是很不容易的。）" },
+    { s:`<span class="vg">Reading</span> and <span class="vg">watching movies</span>`, r:"my hobbies.", a:"are", why:"主詞：Reading 和 watching movies 這兩件事情 → 複數。（閱讀和看電影是我的嗜好。）" },
+    { s:`<span class="vg">Driving too fast</span>`, r:"dangerous.", a:"is", why:"主詞：「車開太快」這件事 → 單數。" },
+    { s:`Driving <u>lessons</u> in Taiwan`, r:"expensive.", a:"are", why:"Driving 在這裡是形容詞，修飾後方的 lessons（駕訓課程）。因 lessons 為複數，故用 are。" },
+    { s:`<span class="vg">Eating a lot of fruits and vegetables</span>`, r:"good for your health.", a:"is", why:"主詞：「吃很多蔬菜和水果」這件事 → 單數。fruits and vegetables 是被吃的東西，不是主詞。" },
+    { s:`Eating <u>habits</u>`, r:"not easy to change.", a:"are", why:"Eating 作為形容詞修飾後方的 habits（吃東西的習慣）。主詞是 habits，複數。" },
+    { s:`<span class="vg">Studying science</span> and <span class="vg">studying math</span>`, r:"fun.", a:"are", why:"主詞：Studying science 和 studying math 這兩件事情 → 複數。" }
+  ];
+  $("m7list").innerHTML = D.map((d, i) => `<div class="pick" data-i="${i}"><p class="sent en">${d.s} <span class="blank">&nbsp;</span> ${d.r}</p><div class="ctrl"><button class="chip en" data-a="is">is</button><button class="chip en" data-a="are">are</button></div><p class="why" hidden></p></div>`).join("");
+  $("m7list").addEventListener("click", e => {
+    const b = e.target.closest("button[data-a]"); if(!b) return;
+    const box = b.closest(".pick"), d = D[+box.dataset.i], right = b.dataset.a === d.a, why = box.querySelector(".why");
+    box.querySelector(".blank").textContent = d.a; box.querySelector(".blank").style.color = "var(--green)";
+    why.hidden = false; why.innerHTML = (right ? "<b>對。</b>" : `<b>不是 ${b.dataset.a}，是 ${d.a}。</b>`) + d.why;
+    logEv({ type:"pick", q:"isare" + box.dataset.i, ok:right });
+  });
+})();
+
+// ===================== ⑧ 虛主詞 It =====================
+(function(){
+  const D = [
+    { label:"1", g:"Growing plants in the garden", t:"to grow plants in the garden", m:"is interesting", zh:"在花園裡種植物很有趣。" },
+    { label:"2", g:"Making cakes with friends", t:"to make cakes with friends", m:"is fun", zh:"和朋友一起做蛋糕很好玩。" },
+    { label:"3", g:"Doing exercise every day", t:"to do exercise every day", m:"is healthy", zh:"每天運動很健康。" }
+  ];
+  let cur = D[0], st = 0;
+  const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const paint = () => {
+    const S = $("m8sent"), N = $("m8note");
+    if(st === 0){ S.innerHTML = `<span class="mvw s">${cur.g}</span> ${cur.m}.`; N.innerHTML = `<b>原句（講義）：</b>橘色是真正的主詞，有點長。（${cur.zh}）`; }
+    if(st === 1){ S.innerHTML = `<span class="mvw it">It</span> ${cur.m} <span class="mvw mv1">${lower(cur.g)}</span> …`; N.innerHTML = `<b>第 1、2 步：</b>句首放虛主詞 It，真正的主詞搬到句尾。<span style="color:var(--sub)">（還沒改完，這不是完成的句子）</span>`; }
+    if(st === 2){ S.innerHTML = `<span class="mvw it">It</span> ${cur.m} <span class="mvw mv2">${cur.t}</span>.`; N.innerHTML = `<b>第 3 步：</b>搬到句尾的真主詞，改用不定詞 to V。完成。`; }
+    $("m8next").disabled = st === 2; $("m8next").style.opacity = st === 2 ? .4 : 1;
+  };
+  chipRow("m8ex", D.map(d => ({ label:"第 " + d.label + " 句", d })), it => { cur = it.d; st = 0; paint(); });
+  $("m8next").addEventListener("click", ()=>{ if(st < 2){ st++; paint(); } });
+  $("m8back").addEventListener("click", ()=>{ st = 0; paint(); });
+
+  const A = [
+    { label:"interesting", k:"for", p:"them", r:"to work at the supermarket", zh:"對他們來說在超市工作很有趣。（講義）", why:"interesting 描述的是 to work at the supermarket 這件事。" },
+    { label:"easy", k:"for", p:"my dad", r:"to cook meals for the family", zh:"對我爸爸來說，為家人煮飯很容易。", why:"easy 描述的是「煮飯」這件事，不是在說爸爸這個人很容易。" },
+    { label:"difficult", k:"for", p:"my brother", r:"to play the piano", zh:"對我弟弟來說，彈鋼琴很難。", why:"difficult 描述的是「彈鋼琴」這件事。" },
+    { label:"nice", k:"of", p:"you", r:"to help people", zh:"你人真好，會幫助他人。（講義）", why:"nice 描述的是 you 這個人。" },
+    { label:"kind", k:"of", p:"her", r:"to share her lunch", zh:"她人真好，把午餐分給別人。", why:"kind 描述的是她這個人的性格。" },
+    { label:"smart", k:"of", p:"him", r:"to bring an umbrella", zh:"他真聰明，有帶傘。", why:"smart 描述的是他這個人。" },
+    { label:"sweet", k:"of", p:"you", r:"to remember my birthday", zh:"你真貼心，記得我的生日。", why:"sweet 描述的是你這個人。" }
+  ];
+  let a = A[0];
+  const fo = [...document.querySelectorAll("#m8fo button")];
+  const paintF = pick => {
+    $("m8fsent").innerHTML = `It is ${a.label} <span class="blank" style="display:inline-block;min-width:44px;border-bottom:2px solid;text-align:center;font-weight:bold;color:var(--green)">${pick ? a.k : "&nbsp;"}</span> <span class="ob">${a.p}</span> <span class="tv">${a.r}</span>.`;
+    fo.forEach(b => b.classList.remove("on"));
+    if(!pick){ $("m8fnote").textContent = "先選 for 或 of。"; return; }
+    $("m8fnote").innerHTML = (pick === a.k ? "<b>對。</b>" : `<b>不是 ${pick}，是 ${a.k}。</b>`) + a.why + `（${a.zh}）`;
+    logEv({ type:"pick", q:"forof-" + a.label, ok:pick === a.k });
+  };
+  chipRow("m8adj", A, it => { a = it; paintF(""); });
+  fo.forEach(b => b.addEventListener("click", ()=> paintF(b.dataset.k)));
+})();
+
+// ===================== ⑨ 考考你 =====================
+(function(){
+  const SEC = { s1:"① 兩種變身", s2:"② 接 to V", s3:"③ 接 V-ing", s4:"④ 都行，意思一樣", s5:"⑤ 都行，意思不同", s7:"⑦ V-ing 當主詞", s8:"⑧ 虛主詞 It" };
+  // 選擇題：o 的第一個是正確答案（出題時會打亂）；其他每個選項後面是「你可能是這樣想的」
+  const Q = [
+    // ---- ① 兩種變身
+    {id:"a1", s:"s1", q:"你想說「我想當 YouTuber」。哪一句對？",
+      o:[["I want to be a YouTuber.",""],["I want be a YouTuber.","你把兩個動詞直接放在一起了。一個句子通常只有一個主要動詞，第二個要變身。"],["I want being a YouTuber.","有變身，但變錯種。want 後面接的是 to V。"],["I want to am a YouTuber.","to 後面要用原形動詞。be 動詞的原形是 be，不是 am。"]],
+      why:"want 是主要動詞，第二個動詞變成不定詞：to + 原形 V → to be。"},
+    {id:"a2", s:"s1", q:"Playing basketball is fun. 這一句的主詞是什麼？",
+      o:[["Playing basketball",""],["basketball","你只挑了名詞。好玩的是「打籃球」這件事，不是籃球這顆球。"],["Playing","只抓到一半。Playing basketball 整個動名詞片語一起當主詞。"],["fun","fun 在動詞 is 的後面，是在說明主詞怎麼樣，不是主詞。"]],
+      why:"動名詞片語 Playing basketball 當主詞，is 是動詞。"},
+    {id:"a3", s:"s1", q:"I want to be a YouTuber. 這句裡的 to be a YouTuber 在句子裡是什麼角色？",
+      o:[["主要動詞 want 的受詞",""],["句子的主詞","主詞在動詞前面，是 I。"],["句子的主要動詞","主要動詞只有一個，是 want。to be 是變身過的第二個動詞。"],["用來形容 I 的形容詞","它回答的是「想要什麼」，所以是 want 的受詞。"]],
+      why:"講義：不定詞片語當主要動詞 want 的「受詞」。"},
+    {id:"a4", s:"s1", q:"同學寫了：My sister wants to sings. 要改哪裡？",
+      o:[["sings 改成 sing",""],["wants 改成 want","主詞 My sister 是第三人稱單數，主要動詞 wants 要加 s，這裡沒錯。"],["把 to 拿掉","拿掉 to 會變成 wants sings，兩個動詞直接撞在一起。"],["不用改","你可能覺得主詞是 My sister，所以每個動詞都要加 s。只有主要動詞要跟著主詞變。"]],
+      why:"不定詞是 to + 原形 V。to 後面的動詞不加 s、不加 ed。"},
+    {id:"a5", s:"s1", q:"一個句子已經有主要動詞了，後面還要再放一個動詞。通常怎麼處理？",
+      o:[["把第二個動詞變成 to V 或 V-ing",""],["兩個動詞直接放在一起","英文句子一般只有一個主要動詞，不能直接排兩個。"],["第二個動詞一律加 s","加 s 是主要動詞跟著第三人稱單數主詞的變化，和第二個動詞無關。"],["把第一個動詞刪掉","主要動詞不能刪，句子會沒有動詞。"]],
+      why:"講義：當有第二個動詞出現時，常會以「不定詞」或「動名詞」呈現。"},
+
+    // ---- ② 接 to V
+    {id:"b1", s:"s2", q:"這個週末你打算去看電影。 I plan ___ a movie this weekend.",
+      o:[["to see",""],["seeing","你用了 V-ing。plan 在「接 to V」那一組。"],["see","兩個動詞直接放一起了。plan 後面要接 to V。"],["saw","你可能想表達時間。但時間由主要動詞 plan 負責，後面固定用 to + 原形。"]],
+      why:"plan + to 原形 V。同一組：want / need / plan / learn / hope / decide / agree。"},
+    {id:"b2", s:"s2", q:"媽媽叫 Sam 去倒垃圾。哪一句對？",
+      o:[["Sam's mom told him to take out the trash.",""],["Sam's mom told to him take out the trash.","受詞 him 要緊跟在 told 後面，再接 to V。"],["Sam's mom told him taking out the trash.","tell 這一組是「受詞 + to V」，不是 V-ing。"],["Sam's mom told he to take out the trash.","told 後面是受詞，要用受格 him，不是 he。"]],
+      why:"ask / tell / teach / invite + 受詞 + to 原形 V。"},
+    {id:"b3", s:"s2", q:"林老師要求學生「不要」遲到。哪一句對？",
+      o:[["Mr. Lin asked the students not to be late.",""],["Mr. Lin didn't ask the students to be late.","didn't ask 否定的是「要求」，意思變成「沒有要求學生遲到」。"],["Mr. Lin asked the students don't be late.","不定詞的否定是在 to 前面加 not，不用 don't。"],["Mr. Lin asked not the students to be late.","not 的位置錯了。not 要放在 to V 的前面、受詞的後面。"]],
+      why:"不定詞的否定：not + to V。老師有要求，要求的內容是「不要遲到」。"},
+    {id:"b4", s:"s2", q:"The teacher didn't ask her students to stand up. 這句是什麼意思？",
+      o:[["老師沒有要求學生站起來",""],["老師要求學生不要站起來","那是 asked her students not to stand up。這句的否定在 ask 上。"],["學生沒有站起來","句子沒有說學生最後有沒有站。它只說老師沒有提出要求。"]],
+      why:"didn't 否定的是主要動詞 ask：「沒有要求」。和 not to stand up（要求不要站）不同。"},
+    {id:"b5", s:"s2", q:"Lisa 邀請我們去她家吃晚餐。 Lisa invited ___ dinner at her house.",
+      o:[["us to have",""],["we to have","invited 後面是受詞，要用受格 us。"],["us having","invite 這一組是「受詞 + to V」。"],["to us have","順序反了。先放受詞 us，再接 to have。"]],
+      why:"invite + 受詞 + to 原形 V。"},
+    {id:"b6", s:"s2", q:"下面哪一個動詞，後面要「先放一個人（受詞）」再接 to V？",
+      o:[["tell",""],["hope","hope 後面直接接 to V：We hope to see you。"],["decide","decide 後面直接接 to V：He decided to join the team。"],["agree","agree 後面直接接 to V：Dad agreed to buy me a bike。"]],
+      why:"講義的表：ask / tell / teach / invite + 受詞 + to 原形 V（作受詞補語）。"},
+    {id:"b7", s:"s2", q:"弟弟決定以後不要再熬夜。哪一句對？",
+      o:[["My brother decided not to stay up late.",""],["My brother didn't decide to stay up late.","這句是「他沒有決定要熬夜」，否定的是「決定」。題目是他有做決定。"],["My brother decided to not staying up late.","to 後面要用原形，而且 not 要放在 to 前面。"],["My brother decided no stay up late.","否定不定詞用 not，放在 to V 前面。"]],
+      why:"他有做決定（decided），決定的內容是否定的：not + to V。"},
+
+    // ---- ③ 接 V-ing
+    {id:"c1", s:"s3", q:"爸爸剛把碗洗完。 Dad finished ___ the dishes.",
+      o:[["washing",""],["to wash","finish 在「接 V-ing」那一組，不接 to V。"],["washed","你可能想表達過去。時間由 finished 負責，後面固定用 V-ing。"],["wash","兩個動詞直接放一起了。"]],
+      why:"enjoy / keep / practice / finish + V-ing。"},
+    {id:"c2", s:"s3", q:"謝謝你來我的生日派對。 Thanks for ___ to my birthday party.",
+      o:[["coming",""],["to come","for 是介系詞。介系詞後面的動詞用 V-ing，不用 to V。"],["come","介系詞後面不能直接放原形動詞。"],["came","你想表達「已經來了」。但介系詞後面固定用 V-ing。"]],
+      why:"介系詞（for、without、by、in、about、at…）後面接名詞或 V-ing。"},
+    {id:"c3", s:"s3", q:"Sara 很擅長打網球。哪一句對？",
+      o:[["Sara is good at playing tennis.",""],["Sara is good at play tennis.","at 是介系詞，後面的動詞要變成 V-ing。"],["Sara is good at to play tennis.","介系詞後面接 V-ing，不接 to V。"],["Sara is good playing tennis.","少了介系詞。片語是 be good at。"]],
+      why:"be good at / be poor at + 名詞或 V-ing。"},
+    {id:"c4", s:"s3", q:"你的鞋子很髒，該洗了。 Your shoes need ___.",
+      o:[["washing",""],["to wash","主詞是人的時候 need 才接 to V（I need to wash my shoes）。這句主詞是鞋子，鞋子不會自己去洗東西。"],["wash","need 後面不能直接放原形動詞。"],["washed","講義的句型是 need + V-ing。"]],
+      why:"講義：need 的主詞若為「物」，後接 V-ing。"},
+    {id:"c5", s:"s3", q:"他不關燈就睡不著。 He can't sleep without ___ off the light.",
+      o:[["turning",""],["to turn","without 是介系詞，後面接 V-ing。"],["turn","介系詞後面的動詞要變成 V-ing。"],["turns","你讓它跟著主詞 He 加了 s。但它在介系詞後面，要用 V-ing。"]],
+      why:"without + V-ing。"},
+    {id:"c6", s:"s3", q:"媽媽正忙著煮晚餐。 Mom is busy ___ dinner.",
+      o:[["cooking",""],["to cook","be busy 在「接 V-ing」那一組。"],["cook","兩個動詞撞在一起了。"],["cooks","主要動詞是 is。後面的動詞不跟著主詞加 s。"]],
+      why:"be busy + V-ing。"},
+    {id:"c7", s:"s3", q:"下面哪一組動詞，後面「都」接 V-ing？",
+      o:[["enjoy、keep、finish",""],["want、hope、plan","這三個都是接 to V 的。"],["enjoy、want、finish","want 混進來了，它接 to V。"],["decide、keep、agree","decide 和 agree 接 to V，只有 keep 接 V-ing。"]],
+      why:"接 V-ing：enjoy / keep / practice / finish / be busy / mind / quit / avoid / have fun。"},
+    {id:"c8", s:"s3", q:"上課時他一直講話。哪一句對？",
+      o:[["He kept talking in class.",""],["He kept to talk in class.","keep 接 V-ing，不接 to V。"],["He kept talk in class.","兩個動詞直接放一起了。"],["He was keep talking in class.","多了一個 was。主要動詞 kept 本身就是過去式。"]],
+      why:"keep + V-ing：一直做某事。"},
+    {id:"c9", s:"s3", q:"醫生要叔叔避免吃太鹹。 My uncle should avoid ___ salty food.",
+      o:[["eating",""],["to eat","avoid（避免）在「接 V-ing」那一組。"],["eat","should 後面接原形的是 avoid。avoid 後面的動詞還要再變成 V-ing。"],["eats","後面的動詞不跟著主詞加 s。"]],
+      why:"avoid + V-ing。"},
+
+    // ---- ④ 意思一樣
+    {id:"d1", s:"s4", q:"My father likes to make cakes. 換一種說法，意思不變：",
+      o:[["My father likes making cakes.",""],["My father likes make cakes.","兩個動詞直接放一起了。要用 to make 或 making。"],["My father likes to making cakes.","to V 和 V-ing 只能選一種，不能疊在一起。"],["My father is like making cakes.","多了 is。主要動詞是 likes。"]],
+      why:"like 後面接 to V 或 V-ing 都可以，語意相同。"},
+    {id:"d2", s:"s4", q:"下面哪一個動詞，後面接 to V 或 V-ing「意思都一樣」？",
+      o:[["start",""],["enjoy","enjoy 只接 V-ing。"],["want","want 只接 to V。"],["stop","stop 兩種都能接，但意思不同（停下來去做／停止做）。"]],
+      why:"like / love / hate / start / begin：兩種都可以，語意相同。"},
+    {id:"d3", s:"s4", q:"The workers began ___ the house in January. 空格可以填什麼？",
+      o:[["to build 和 building 都可以",""],["只能填 to build","begin 兩種都可以接，building 也對。"],["只能填 building","begin 兩種都可以接，to build 也對。"],["build","兩個動詞不能直接放一起。"]],
+      why:"begin + to V = begin + V-ing，語意相同。"},
+    {id:"d4", s:"s4", q:"We hate to hang the clothes. 和 We hate hanging the clothes. 這兩句：",
+      o:[["意思一樣，都是討厭晾衣服",""],["第一句是還沒晾，第二句是晾過了","你把 remember / forget 的規則套到 hate 上了。hate 兩種寫法意思相同。"],["第二句文法錯","hate 後面接 V-ing 也可以。"],["第一句文法錯","hate 後面接 to V 也可以。"]],
+      why:"hate 在「兩種都可以、語意相同」這一組。"},
+    {id:"d5", s:"s4", q:"Dora 很愛在空閒時間看漫畫。下面哪一句是「錯」的？",
+      o:[["Dora loves read comic books in her free time.",""],["Dora loves to read comic books in her free time.","這句是對的。love 可以接 to V。"],["Dora loves reading comic books in her free time.","這句是對的。love 可以接 V-ing。"]],
+      why:"love 兩種都可以接，但一定要變身。loves read 是兩個動詞直接放一起。"},
+
+    // ---- ⑤ 意思不同
+    {id:"e1", s:"s5", q:"出門前，媽媽提醒你等一下要關燈。她會說哪一句？",
+      o:[["Remember to turn off the light.",""],["Remember turning off the light.","接 V-ing 是「記得做過」。燈還沒關，媽媽是要你等一下去關。"],["Remember turn off the light.","兩個動詞直接放一起了。"],["Remember to turning off the light.","to V 和 V-ing 只能選一種。"]],
+      why:"remember + to V：記得去做（事情還沒做）。"},
+    {id:"e2", s:"s5", q:"你已經在公車上了。你很確定出門時把燈關了。你會說哪一句？",
+      o:[["I remember turning off the light.",""],["I remember to turn off the light.","接 to V 是「記得要去關」，燈還沒關。可是你已經關過了。"],["I remember turn off the light.","兩個動詞直接放一起了。"]],
+      why:"remember + V-ing：記得做過（事情已經做了）。"},
+    {id:"e3", s:"s5", q:"Kevin forgot to take medicine. 請問 Kevin 的藥吃了嗎？",
+      o:[["沒吃，他忘了要去吃",""],["吃了，但他忘記自己吃過","那是 forgot taking medicine。"],["吃了，而且記得","forgot 是忘記。句子沒有說他記得。"]],
+      why:"forget + to V：忘記去做，所以沒做。"},
+    {id:"e4", s:"s5", q:"阿公明明吃過藥了，卻說他不記得有吃。哪一句在描述這件事？",
+      o:[["Grandpa forgot taking medicine.",""],["Grandpa forgot to take medicine.","接 to V 是「忘記去吃」，藥沒吃。可是阿公其實吃過了。"],["Grandpa remembered to take medicine.","這句是「記得要去吃」，沒有講到「忘記吃過」。"]],
+      why:"forget + V-ing：忘記做過（事情做了，但不記得）。"},
+    {id:"e5", s:"s5", q:"The dog stops to drink water. 這隻狗接下來在做什麼？",
+      o:[["喝水",""],["不喝水了","那是 stops drinking water。接 to V 是停下來「去做」。"],["什麼都不做，停在原地","牠停下的是原本在做的事，停下來是為了去喝水。"]],
+      why:"stop + to V：停下來去做…。"},
+    {id:"e6", s:"s5", q:"上課鐘響了，老師要全班不要再講話。 Please stop ___.",
+      o:[["talking",""],["to talk","stop to talk 是「停下來去講話」，意思剛好相反。"],["talk","stop 後面的動詞要變身。"],["talked","stop 後面接 V-ing 表示停下正在做的事。"]],
+      why:"stop + V-ing：停下正在做的事情。"},
+    {id:"e7", s:"s5", q:"I tried to fix the computer, but it didn't work. 這句的 tried to fix 是什麼意思？",
+      o:[["努力想把電腦修好（結果沒成功）",""],["把「修理」當成一個方法試試看","那是 try + V-ing。"],["把電腦修好了","後面說 it didn't work，沒有成功。"]],
+      why:"try + to V：試著做…（努力去嘗試）。"},
+    {id:"e8", s:"s5", q:"電視打不開。哥哥說：「拔掉插頭再插回去試試看，看有沒有用。」照講義的分法，他是在說哪一句？",
+      o:[["Try unplugging it.",""],["Try to unplug it.","講義的 try to V 是「努力去做一件事」。拔插頭不難，哥哥是把它當成一個方法，要你試試看有沒有用。"],["Try unplug it.","try 後面的動詞要變身。"]],
+      why:"try + V-ing：試著做…（試試看以找出方法）。"},
+    {id:"e9", s:"s5", q:"Kelly 停止寫作業，然後開始玩電腦遊戲。哪一句對？",
+      o:[["Kelly stopped doing her homework and started to play video games.",""],["Kelly stopped to do her homework and started to play video games.","stopped to do 是「停下來去寫作業」。她是不寫了。"],["Kelly stopped do her homework and started play video games.","兩處都是動詞直接放一起，沒有變身。"]],
+      why:"不寫了＝stop + V-ing。start 接 to V 或 V-ing 都可以。"},
+
+    // ---- ⑦ V-ing 當主詞
+    {id:"f1", s:"s7", q:"Living alone ___ hard.（一個人住是很不容易的。）",
+      o:[["is",""],["are","一個動名詞片語是「一件事」，視為單數。"],["be","句子需要一個有變化的主要動詞，不能用原形 be。"]],
+      why:"動名詞當主詞，指一件事時視為單數。"},
+    {id:"f2", s:"s7", q:"Reading and watching movies ___ my hobbies.",
+      o:[["are",""],["is","這裡有 Reading 和 watching movies 兩件事，視為複數。"],["be","句子需要一個有變化的主要動詞。"]],
+      why:"兩件事情以上，視為複數。"},
+    {id:"f3", s:"s7", q:"Driving lessons in Taiwan ___ expensive.",
+      o:[["are",""],["is","你把 Driving 當成動名詞主詞了。這裡 Driving 是形容 lessons 的，主詞是複數的 lessons。"],["be","句子需要一個有變化的主要動詞。"]],
+      why:"Driving 作為形容詞修飾 lessons（駕訓課程）。lessons 為複數，用 are。"},
+    {id:"f4", s:"s7", q:"Eating a lot of fruits and vegetables ___ good for your health.",
+      o:[["is",""],["are","你看到 fruits and vegetables 是複數。但主詞是「吃…」這一件事，視為單數。"],["be","句子需要一個有變化的主要動詞。"]],
+      why:"主詞是 Eating a lot of fruits and vegetables 這一件事，單數。"},
+    {id:"f5", s:"s7", q:"Eating habits are not easy to change. 這一句的 Eating 是什麼？",
+      o:[["形容 habits 的字（吃東西的習慣）",""],["動名詞當主詞，指「吃」這件事","如果是「吃」這一件事當主詞，動詞會用 is。這裡用 are，主詞是複數的 habits。"],["句子的主要動詞","主要動詞是 are。"]],
+      why:"句首的 V-ing 不一定是動名詞，有可能是現在分詞（形容詞的一種），形容後面的名詞。"},
+    {id:"f6", s:"s7", q:"「每天做家事很累。」哪一句對？",
+      o:[["Doing housework every day is tiring.",""],["Do housework every day is tiring.","原形動詞不能直接當主詞。要變成動名詞 Doing。"],["Doing housework every day are tiring.","每天做家事是一件事，用單數 is。"],["Does housework every day is tiring.","Does 是跟著主詞變化的動詞形式，不能當主詞。"]],
+      why:"動詞片語要當主詞，用動名詞 V-ing；一件事視為單數。"},
+    {id:"f7", s:"s7", q:"下面哪一句的主詞是「兩件事」，所以動詞要用 are？",
+      o:[["Singing and dancing ___ fun.",""],["Singing with my friends ___ fun.","with my friends 只是說明和誰一起唱，還是「唱歌」一件事。"],["Singing English songs ___ fun.","songs 是複數，但主詞是「唱英文歌」這一件事。"]],
+      why:"A and B 兩個動名詞、指兩件事時視為複數。只有一個動名詞片語就是單數。"},
+
+    // ---- ⑧ 虛主詞 It
+    {id:"g1", s:"s8", q:"Making cakes with friends is fun. 改成 It 開頭的句子：",
+      o:[["It is fun to make cakes with friends.",""],["It is fun to makes cakes with friends.","to 後面要用原形動詞，不加 s。"],["It is fun make cakes with friends.","搬到句尾的真主詞要用不定詞，少了 to。"],["It makes cakes with friends is fun.","It 只是占位子，動詞還是 is。真主詞整個搬到句尾。"]],
+      why:"It + is + 形容詞 + to 原形 V…。"},
+    {id:"g2", s:"s8", q:"It is interesting to grow plants in the garden. 這句「真正的主詞」是什麼？",
+      o:[["to grow plants in the garden",""],["It","It 是虛主詞，只是先占住位置。"],["interesting","interesting 是在說明那件事怎麼樣。"],["the garden","有趣的是「在花園種植物」這件事，不是花園。"]],
+      why:"虛主詞 it 取代真正的主詞，真正的主詞移到句尾，用不定詞片語。"},
+    {id:"g3", s:"s8", q:"It is nice ___ you to help people.（你人真好，會幫助他人。）",
+      o:[["of",""],["for","for 用在形容詞描述「那件事」的時候。nice 這裡描述的是 you 這個人。"],["to","空格後面已經是人，不是動詞。這裡要的是 of 或 for。"]],
+      why:"描述某人的性格或個性（nice, kind, sweet, smart）：It is + 形容詞 + of 人 + to V。"},
+    {id:"g4", s:"s8", q:"It is difficult ___ my brother to play the piano.",
+      o:[["for",""],["of","of 用在形容詞描述「人的性格」的時候。difficult 說的是彈鋼琴這件事難，不是在說弟弟這個人。"],["to","空格後面是人，不是動詞。"]],
+      why:"對某人而言，做某事是…的：It is + 形容詞 + for 人 + to V。"},
+    {id:"g5", s:"s8", q:"同學撿到你的錢包還給你。你想說「你人真好」。哪一句對？",
+      o:[["It is kind of you to return my wallet.",""],["It is kind for you to return my wallet.","kind 描述的是 you 這個人的性格，要用 of。"],["It is kind of you returning my wallet.","虛主詞句型的句尾用不定詞 to V。"],["You are kind of to return my wallet.","句型是 It is + 形容詞 + of 人 + to V。"]],
+      why:"kind 是描述性格的形容詞：of + 人。"},
+    {id:"g6", s:"s8", q:"Finding a nice job is not easy. 改成 It 開頭：",
+      o:[["It is not easy to find a nice job.",""],["It is not easy to finds a nice job.","to 後面用原形，不加 s。"],["It is not easy to found a nice job.","to 後面用原形 find，不用過去式。"],["It not easy to find a nice job.","少了動詞 is。"]],
+      why:"真主詞搬到句尾，Finding → to find。"},
+    {id:"g7", s:"s8", q:"數學對 Amy 來說很簡單。 It is easy ___ Amy to do math.",
+      o:[["for",""],["of","easy 說的是「做數學」這件事，不是 Amy 的性格。"],["to","空格後面是人。"]],
+      why:"形容詞描述事情：for + 人。"}
+  ];
+  const KEY = "en_infger_quiz_v1"; let ST = {};
+  try{ ST = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
+  const rec = id => ST[id] || (ST[id] = { n:0, ok:0, last:"" });
+  const isWrong = q => { const r = ST[q.id]; return r && (r.last === "no" || r.last === "guess"); };
+  const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  const box = $("quiz"), ana = $("ana"), back = $("backBtn");
+  let round = [], idx = 0, okN = 0, misses = [];
+
+  // 跳回去看那一段，再跳回題目
+  function goSec(s){
+    const el = $(s); el.scrollIntoView({ behavior:"smooth", block:"start" });
+    el.classList.add("flash"); setTimeout(()=> el.classList.remove("flash"), 2600); back.hidden = false;
+  }
+  back.addEventListener("click", ()=>{ $("sq").scrollIntoView({ behavior:"smooth", block:"start" }); back.hidden = true; });
+  const jumpBtn = s => `<button class="chip jump" data-go="${s}">回去看 ${SEC[s]}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) goSec(b.dataset.go); });
+
+  function build(onlyWrong){
+    const pri = q => isWrong(q) ? 0 : !ST[q.id] || !ST[q.id].n ? 1 : 2;
+    const pool = shuf(Q.filter(q => !onlyWrong || isWrong(q))).sort((a,b) => pri(a)-pri(b));
+    const out = [], cnt = {};
+    // 每一段先各出一題，再補到 10 題
+    for(const cap of (onlyWrong ? [99] : [1,2,99]))
+      for(const q of pool){ if(out.length >= 10) break; if(out.includes(q) || (cnt[q.s]||0) >= cap) continue; cnt[q.s] = (cnt[q.s]||0)+1; out.push(q); }
+    return shuf(out);
+  }
+  function start(onlyWrong){
+    round = build(onlyWrong); idx = 0; okN = 0; misses = [];
+    if(!round.length){ box.innerHTML = `<p class="lead">錯題本是空的。先練一回吧。</p>`; return; }
+    show();
+  }
+  function finish(q, right, diag, picked){
+    const guess = box.querySelector(".guess input").checked, r = rec(q.id);
+    r.n++; if(right) r.ok++; r.last = !right ? "no" : guess ? "guess" : "ok"; save();
+    pracCount++; if(right){ pracOk++; okN++; } if(r.last !== "ok") misses.push(q);
+    logEv({ type:"quiz", q:q.id, sec:q.s, ok:right, guess });
+    const fb = box.querySelector(".fb"); fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
+    let h = right ? (guess ? "<b>答對了。</b>不過你說是用猜的，我先把它放進錯題本，之後再考你一次。" : "<b>答對了。</b>") : "<b>這題沒答對。</b>";
+    if(!right && diag) h += `<p><span class="dx">你可能是這樣想的</span>${esc(diag)}</p>`;
+    h += `<p><span class="dx k">關鍵</span>${esc(q.why)}</p>`;
+    h += `<div class="ctrl">${right && !guess ? "" : jumpBtn(q.s)}<button class="chip on" id="nextQ">${idx+1 < round.length ? "下一題" : "看這一回的結果"}</button></div>`;
+    fb.innerHTML = h; box.querySelector(".guess").style.display = "none";
+    $("nextQ").addEventListener("click", ()=>{ idx++; idx < round.length ? show() : summary(); });
+    renderAna();
+  }
+  function show(){
+    const q = round[idx];
+    let h = `<div class="q"><div class="qhead"><span>第 ${idx+1} / ${round.length} 題</span><span class="tag">${SEC[q.s]}</span></div><p class="t">${esc(q.q)}</p>`;
+    h += `<label class="guess"><input type="checkbox"> 這題我不太確定，是用猜的</label>`;
+    h += q.seq ? `<div class="ans"></div><div class="pool"></div><button class="chip" id="resetO">重排</button>` : `<div class="opts"></div>`;
+    h += `<div class="fb" hidden></div></div>`;
+    box.innerHTML = h;
+    if(q.seq){
+      const ans = box.querySelector(".ans"), pool = box.querySelector(".pool"); let pick = [], done = false;
+      const paint = () => {
+        ans.innerHTML = pick.length ? pick.map((t,i) => `<span class="oc">${i+1}. ${t}</span>`).join("<i>→</i>") : `<span class="ph">照順序點下面的站名</span>`;
+        [...pool.children].forEach(b => b.disabled = pick.includes(b.textContent));
+      };
+      shuf(q.seq).forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t;
+        b.addEventListener("click", ()=>{ if(done) return; pick.push(t); paint();
+          if(pick.length === q.seq.length){ done = true; $("resetO").style.display = "none";
+            const k = pick.findIndex((x,i) => x !== q.seq[i]), right = k < 0;
+            if(!right) ans.children[k*2].classList.add("no");
+            finish(q, right, right ? "" : (k === 0 ? `起點應該是「${q.seq[0]}」。` : `「${q.seq[k-1]}」的下一站應該是「${q.seq[k]}」，不是「${pick[k]}」。`)); } });
+        pool.appendChild(b); });
+      $("resetO").addEventListener("click", ()=>{ if(!done){ pick = []; paint(); } }); paint();
+    } else {
+      const opts = box.querySelector(".opts"), order = shuf(q.o.map((_,i) => i)); let done = false;
+      order.forEach(i => { const b = document.createElement("button"); b.textContent = q.o[i][0]; b.dataset.i = i;
+        b.addEventListener("click", ()=>{ if(done) return; done = true; const right = i === 0;
+          b.classList.add(right ? "ok" : "no"); opts.querySelector('[data-i="0"]').classList.add("ok"); finish(q, right, q.o[i][1]); });
+        opts.appendChild(b); });
+    }
+  }
+  function summary(){
+    const bySec = {}; misses.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
+    let h = `<div class="q"><p class="t">這一回：${round.length} 題答對 ${okN} 題</p>`;
+    if(!misses.length) h += `<p>全部答對，而且都不是用猜的。很紮實。</p>`;
+    else {
+      h += `<p>下面這幾段再看一次，然後按「只練錯題」。</p>`;
+      for(const s in bySec) h += `<div class="miss"><b>${SEC[s]}</b>（${bySec[s].length} 題）${jumpBtn(s)}<ul>${bySec[s].map(q => `<li>${esc(q.q)}</li>`).join("")}</ul></div>`;
+    }
+    h += `<div class="ctrl"><button class="chip on" id="again">再練一回（錯的和沒做過的先出）</button>${misses.length ? `<button class="chip" id="onlyW">只練錯題</button>` : ""}</div></div>`;
+    box.innerHTML = h;
+    $("again").addEventListener("click", ()=> start(false));
+    if($("onlyW")) $("onlyW").addEventListener("click", ()=> start(true));
+    cloudSend({ type:"小測驗", detail:`不定詞和動名詞 一回 ${round.length} 題；要再看：${Object.keys(bySec).map(s => SEC[s]).join("、") || "無"}`, score:`${okN}/${round.length}` });
+  }
+  function renderAna(){
+    const wrong = Q.filter(isWrong), seen = Q.filter(q => ST[q.id] && ST[q.id].n).length;
+    let h = `<p class="lead">題庫共 ${Q.length} 題，你做過 ${seen} 題。紀錄只存在這台裝置的瀏覽器。</p><div class="bars">`;
+    let weak = null, weakRate = 2;
+    for(const s in SEC){
+      let n = 0, ok = 0; Q.filter(q => q.s === s).forEach(q => { const r = ST[q.id]; if(r){ n += r.n; ok += r.ok; } });
+      const rate = n ? ok/n : 0; if(n >= 2 && rate < weakRate){ weakRate = rate; weak = s; }
+      h += `<div class="bar"><span class="nm">${SEC[s]}</span><span class="tr"><i style="width:${Math.round(rate*100)}%;background:${!n ? "#e5e7eb" : rate >= .8 ? "#16a34a" : rate >= .5 ? "#d97706" : "#dc2626"}"></i></span><span class="pc">${n ? `答對 ${ok}／${n}` : "還沒做"}</span></div>`;
+    }
+    h += `</div>`;
+    if(weak && weakRate < .8) h += `<div class="key">目前最需要再看的是 <b>${SEC[weak]}</b>。${jumpBtn(weak)}</div>`;
+    h += `<h3>錯題本（${wrong.length} 題）</h3>`;
+    if(!wrong.length) h += `<p style="color:var(--sub)">目前沒有錯題。答錯或用猜的題目會出現在這裡，之後答對就會移除。</p>`;
+    else h += `<ul class="wb">${wrong.map(q => `<li>${esc(q.q)} <span class="tag">${ST[q.id].last === "guess" ? "用猜的" : "答錯"}</span> ${jumpBtn(q.s)}</li>`).join("")}</ul><div class="ctrl"><button class="chip on" id="anaW">只練錯題（${Math.min(10, wrong.length)} 題）</button></div>`;
+    h += `<div class="ctrl"><button class="chip" id="clr">清除我的作答紀錄</button></div>`;
+    ana.innerHTML = h;
+    if($("anaW")) $("anaW").addEventListener("click", ()=>{ start(true); $("sq").scrollIntoView({ behavior:"smooth" }); });
+    $("clr").addEventListener("click", ()=>{ if(confirm("確定要清除這一課的作答紀錄和錯題本嗎？清掉就救不回來。")){ ST = {}; save(); renderAna(); } });
+  }
+  box.innerHTML = `<div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`;
+  $("go").addEventListener("click", ()=> start(false));
+  renderAna();
+})();
+</script>
+</body>
+</html>
