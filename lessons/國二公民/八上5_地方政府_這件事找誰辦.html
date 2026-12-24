@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國二公民｜第5章 地方政府：這件事找誰辦？</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --bg:#f5f7fa; --card:#ffffff; --border:#e5e7eb; --radius:14px;
+    --pri:#4338ca; --pri-soft:#e0e7ff;
+    --red:#dc2626; --red-soft:#fee2e2; --green:#15803d; --green-soft:#dcfce7;
+    --amber:#b45309; --amber-soft:#fef3c7; --blue:#1d4ed8; --blue-soft:#dbeafe;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.85;}
+  .wrap{max-width:860px; margin:0 auto; padding:20px 16px 80px;}
+  a{color:var(--blue);}
+
+  header.hero{background:linear-gradient(120deg,#312e81 0%,#4338ca 40%,#115e59 80%,#0f766e 100%); color:#fff; border-radius:var(--radius); padding:26px 24px; margin-bottom:16px;}
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.22); border-radius:99px; padding:2px 12px; font-size:.8rem; margin-bottom:8px;}
+  header.hero h1{font-size:1.5rem; margin-bottom:6px; line-height:1.4;}
+  header.hero p{opacity:.95; font-size:.95rem;}
+
+  nav.toc{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  nav.toc a{background:#fff; border:1px solid var(--border); border-radius:99px; padding:3px 12px; font-size:.86rem; text-decoration:none; color:var(--ink);}
+  nav.toc a:hover{border-color:var(--pri); color:var(--pri);}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px;}
+  .card h2{font-size:1.18rem; color:var(--pri); margin-bottom:8px;}
+  .card h3{font-size:1rem; margin:14px 0 6px;}
+  .card ul,.card ol{margin-left:1.3em;}
+  .lead{font-size:.98rem; margin-bottom:10px;}
+  .key{background:var(--pri-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.95rem; color:#312e81;}
+  .note{background:var(--blue-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.9rem; color:#1e3a8a;}
+  .sup{background:var(--amber-soft); border-left:4px solid var(--amber); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.93rem;}
+  .sup > b:first-child{color:var(--amber);}
+
+  .ctrl{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0;}
+  .ctrl .lab{font-size:.86rem; color:var(--sub); margin-right:2px;}
+  .chip{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 13px; cursor:pointer; font-family:inherit; font-size:.88rem; color:var(--ink);}
+  .chip:hover{border-color:var(--pri); color:var(--pri);}
+  .chip.on{background:var(--pri); border-color:var(--pri); color:#fff;}
+  .chip.on:hover{color:#fff;}
+  .chip.big{padding:8px 16px; font-size:.95rem; font-weight:bold;}
+  .chip:disabled{opacity:.35; cursor:default;}
+
+  /* ① 總機 */
+  .ev{border:2px solid #c7d2fe; border-radius:12px; padding:12px 14px; background:#fff;}
+  .ev .evh{display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--sub); margin-bottom:6px; flex-wrap:wrap;}
+  .ev .call{background:#f8fafc; border-radius:12px; padding:10px 14px; font-size:1.02rem; font-weight:bold; margin-bottom:8px;}
+  .ev .call small{display:block; font-weight:normal; color:var(--sub); font-size:.8rem;}
+  .six{display:grid; grid-template-columns:repeat(3,1fr); gap:6px;}
+  .six button{border:1px solid var(--border); background:#fff; border-radius:10px; padding:9px 6px; font-family:inherit; font-size:.98rem; font-weight:bold; cursor:pointer; color:var(--ink);}
+  .six button:hover{border-color:var(--pri);}
+  .six button.ok{background:var(--green-soft); border-color:var(--green);}
+  .six button.no{background:var(--red-soft); border-color:var(--red);}
+  .six button:disabled{cursor:default;}
+  .trip{font-weight:bold; color:var(--red);}
+  .prog{height:8px; background:#e5e7eb; border-radius:99px; overflow:hidden; margin-bottom:10px;}
+  .prog i{display:block; height:100%; background:var(--pri); border-radius:99px; transition:width .3s;}
+
+  table{border-collapse:collapse; width:100%; font-size:.92rem; margin-top:10px;}
+  th,td{border:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top;}
+  th{background:#f8fafc; white-space:nowrap;}
+  td.nw{white-space:nowrap;}
+  .tw{overflow-x:auto;}
+
+  /* ② 卡片 */
+  .inst{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:8px; background:#fff;}
+  .inst h3{margin:0 0 2px; color:var(--pri);}
+  .inst .pw{font-size:.9rem; color:var(--sub); margin-bottom:6px;}
+  .inst dl{display:grid; grid-template-columns:3em 1fr; gap:4px 10px; font-size:.94rem;}
+  .inst dt{font-weight:bold; color:var(--sub);}
+  .inst dd ul{margin-left:1.1em;}
+  .tags{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;}
+  .tags span{background:#f1f5f9; border-radius:99px; padding:0 10px; font-size:.84rem;}
+  .lane{display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; margin-top:8px;}
+  .lane .box{flex:1 1 130px; border:1px solid var(--border); border-radius:10px; padding:6px 10px; background:#fff; font-size:.9rem;}
+  .lane .box b{display:block; color:var(--pri);}
+  .lane .box.hl{border-color:#eab308; background:#fef9c3;}
+  .lane .ar{align-self:center; color:var(--sub); font-size:.82rem;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;}
+  .two > div{border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:.92rem; background:#fafbff;}
+  .two b{color:var(--pri);}
+  @media (max-width:520px){ .two{grid-template-columns:1fr;} }
+
+  /* 流程 */
+  .mini{display:grid; gap:5px; margin:8px 0;}
+  .mini span{border:1px solid var(--border); border-radius:8px; text-align:center; font-size:.86rem; padding:5px 2px; color:#9ca3af; background:#fff;}
+  .mini span.now{background:#fef08a; border-color:#eab308; color:var(--ink); font-weight:bold;}
+  .step{border:1px solid var(--border); border-radius:12px; padding:10px 14px; background:#fff; margin-top:8px;}
+  .step .no{display:inline-block; background:var(--pri); color:#fff; border-radius:99px; min-width:1.9em; text-align:center; margin-right:6px;}
+  .step p{font-size:.94rem; margin-top:4px;}
+  .dots{display:flex; gap:4px; flex-wrap:wrap;}
+  .dots button{border:1px solid var(--border); background:#fff; border-radius:8px; padding:2px 9px; font-family:inherit; font-size:.82rem; cursor:pointer; color:var(--ink);}
+  .dots button.on{background:var(--pri); border-color:var(--pri); color:#fff;}
+
+  /* 分類 */
+  .sort{display:grid; gap:6px; margin-top:8px;}
+  .sc{display:grid; grid-template-columns:1fr; gap:4px; border:1px solid var(--border); border-radius:10px; padding:6px 10px; background:#fff;}
+  .sc .tx{font-size:.95rem; font-weight:bold;}
+  .sc .bt{display:flex; gap:4px; flex-wrap:wrap;}
+  .sc .bt button{border:1px solid var(--border); background:#fff; border-radius:99px; padding:3px 11px; font-family:inherit; font-size:.84rem; cursor:pointer; color:var(--ink);}
+  .sc .bt button.ok{background:var(--green-soft); border-color:var(--green);} .sc .bt button.no{background:var(--red-soft); border-color:var(--red);}
+  .sc .ex{font-size:.86rem; color:var(--sub);}
+  .sc.right{border-color:#86efac;} .sc.wrong{border-color:#fca5a5;}
+  .hide{background:#e5e7eb; color:transparent; border-radius:6px; cursor:pointer; user-select:none; padding:0 6px;}
+  .hide.show{background:var(--amber-soft); color:var(--ink);}
+
+  /* 測驗引擎（照「人體的循環」那一頁） */
+  .q{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .q p.t{font-weight:bold; margin-bottom:6px;}
+  .q .opts{display:grid; gap:6px;}
+  .q button{border:1px solid var(--border); background:#fff; border-radius:8px; padding:7px 12px; font-family:inherit; font-size:.94rem; cursor:pointer; text-align:left; color:var(--ink);}
+  .q button:hover{border-color:var(--pri);}
+  .q button.ok{background:var(--green-soft); border-color:var(--green);}
+  .q button.no{background:var(--red-soft); border-color:var(--red);}
+  .q .qhead{display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--sub); margin-bottom:4px;}
+  .tag{display:inline-block; background:#f1f5f9; border-radius:99px; padding:0 9px; font-size:.78rem; color:#475569; white-space:nowrap;}
+  .guess{display:block; font-size:.88rem; color:var(--sub); margin:2px 0 8px; cursor:pointer;}
+  .fb{margin-top:10px; border-radius:10px; padding:10px 12px; font-size:.94rem;}
+  .fb.good{background:var(--green-soft);} .fb.bad{background:var(--red-soft);}
+  .fb p{margin-top:6px;}
+  .dx{display:inline-block; background:#fff; border:1px solid #fca5a5; color:#b91c1c; border-radius:6px; padding:0 7px; font-size:.8rem; font-weight:bold; margin-right:6px;}
+  .dx.k{border-color:#86efac; color:#15803d;}
+  .chip.jump{border-color:var(--blue); color:var(--blue);}
+  .ans{min-height:44px; border:2px dashed var(--border); border-radius:10px; padding:6px 8px; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;}
+  .ans .oc{background:var(--blue-soft); border-radius:8px; padding:1px 8px; font-size:.9rem;} .ans .oc.no{background:var(--red-soft); outline:2px solid var(--red);}
+  .ans i{color:var(--sub); font-style:normal;} .ans .ph{color:var(--sub); font-size:.88rem;}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;} .pool .chip:disabled{opacity:.3; cursor:default;}
+  .miss{border-top:1px dashed var(--border); padding-top:8px; margin-top:8px;} .miss ul{font-size:.9rem; color:var(--sub);} .miss .chip{margin-left:6px;}
+  .bars{display:grid; gap:6px;}
+  .bar{display:grid; grid-template-columns:9.5em 1fr 6.5em; gap:8px; align-items:center; font-size:.88rem;}
+  .bar .tr{height:12px; background:#f1f5f9; border-radius:99px; overflow:hidden;} .bar .tr i{display:block; height:100%; border-radius:99px;}
+  .bar .pc{color:var(--sub); text-align:right;}
+  .wb{font-size:.92rem;} .wb li{margin-bottom:6px;} .wb .chip{padding:2px 10px; font-size:.8rem;}
+  .card.flash{animation:flash 2.6s;} @keyframes flash{0%,60%{box-shadow:0 0 0 4px #facc15;}100%{box-shadow:0 0 0 0 transparent;}}
+  #backBtn{position:fixed; right:14px; bottom:16px; z-index:20; background:var(--blue); color:#fff; border:none; border-radius:99px; padding:11px 18px; font-family:inherit; font-size:1rem; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer;}
+  .predict{border:2px dashed #93c5fd; background:#f0f7ff; border-radius:12px; padding:10px 14px; margin:10px 0; font-size:.95rem;}
+  .predict .pb{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;}
+  .predict .pb button{border:1px solid var(--border); background:#fff; border-radius:99px; padding:5px 14px; font-family:inherit; font-size:.9rem; cursor:pointer; color:var(--ink);}
+  .predict .pb button.on{border-color:var(--blue); background:var(--blue-soft);} .predict .pb button.ok{border-color:var(--green); background:var(--green-soft);}
+  .links{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px;}
+  .links a{border:1px solid var(--border); border-radius:10px; padding:8px 12px; text-decoration:none; color:var(--ink); font-size:.9rem; background:#fff;}
+  .links a:hover{border-color:var(--pri);}
+  [hidden]{display:none !important;}
+  footer{text-align:center; color:var(--sub); font-size:.8rem; margin-top:24px;}
+  /* 第 5 章新增 */
+  .tree{margin-top:8px; font-size:.92rem;}
+  .tree ul{list-style:none; margin-left:14px; padding-left:12px; border-left:2px solid #cbd5e1;}
+  .tree > ul{margin-left:0; padding-left:0; border-left:none;}
+  .tree li{margin:6px 0;}
+  .tree .row{display:flex; flex-wrap:wrap; gap:4px; align-items:center;}
+  .tree .lk{color:#b45309; letter-spacing:2px; font-size:.8rem;}
+  .tree button{border:2px solid transparent; border-radius:10px; padding:4px 10px; font-family:inherit; font-size:.9rem; font-weight:bold; cursor:pointer; color:var(--ink);}
+  .tree button.a{background:#dfe8cf;} .tree button.l{background:#f3e3c3;} .tree button.d{background:#e3d5f1;}
+  .tree button.c{background:#d6c9b8;} .tree button.v{background:#fff; border:2px dashed #94a3b8; font-weight:normal;}
+  .tree button.on{border-color:var(--pri); border-style:solid;}
+  .lg{display:flex; flex-wrap:wrap; gap:6px 12px; font-size:.84rem; color:var(--sub); margin-top:6px;}
+  .lg i{display:inline-block; width:1.1em; height:1.1em; border-radius:4px; vertical-align:-3px; margin-right:4px;}
+  .five{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:8px 0;}
+  .five span{border:1px solid var(--border); border-radius:10px; text-align:center; padding:8px 2px; font-size:.9rem; color:#9ca3af; background:#f8fafc;}
+  .five span.lit{background:#fef08a; border-color:#eab308; color:var(--ink); font-weight:bold;}
+  .five span small{display:block; font-weight:normal; font-size:.74rem;}
+  #sim .six{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  .src{font-size:.86rem;} .src li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">國中公民 · 第 5 章 地方政府 · 課本 p.186～191</span>
+  <h1>地方政府：這件事找誰辦？</h1>
+  <p>範圍就是課本這六頁：5-1 地方政府的組成、5-2 地方政府的職權。照課本的順序走，每一段都有可以自己按的練習。</p>
+</header>
+
+<nav class="toc">
+  <a href="#s1">① 中央或地方</a><a href="#s2">② 地方政府有哪幾層</a><a href="#s3">③ 地方政府的職權</a><a href="#s4">④ 議會和自治條例</a><a href="#s5">⑤ 中央和地方合作</a><a href="#s6">⑥ 考考你</a><a href="#s7">⑦ 錯題本</a>
+</nav>
+
+<div class="note">內容都照課本 p.186～191。只有<b style="color:#b45309">黃色框</b>是課本沒印的：「老師補充」來自課本上的手寫筆記，「補充」另外附來源。</div>
+
+<!-- ============ ① ============ -->
+<div class="card" id="s1">
+  <h2>① 這件事歸中央，還是歸地方？（課本 p.186）</h2>
+  <div class="predict" data-id="p1" data-ans="1" data-exp="課本的例子：天然災害宣布停班停課事宜，屬於地方權限。每個地方的風雨不一樣，要「因地制宜」。">
+    <b>先猜再看：</b>颱風來了，「明天要不要停班停課」是誰宣布的？
+    <div class="pb"><button>中央政府統一宣布</button><button>各地方政府自己宣布</button><button>各學校自己決定</button></div>
+    <button class="chip rev" hidden>我猜好了，對答案</button>
+    <div class="res" hidden></div>
+  </div>
+  <p class="lead">我國在中央政府之下，設有各級地方政府。中央和地方的<b>分權方式</b>，是<b>依據事務的性質</b>畫分權限：</p>
+  <div class="two">
+    <div><b>有全國一致之性質</b><br>屬於<b>中央</b>權限。<br>例如：外交、國防事務。</div>
+    <div><b>有因地制宜之性質</b><br>屬於<b>地方</b>權限。<br>例如：天然災害宣布停班停課事宜。</div>
+  </div>
+  <h3>換你分：中央，還是地方？</h3>
+  <div class="sort" id="cvBox"></div>
+  <div class="sup"><b>老師補充（課本上的手寫筆記）：</b>這種畫分方式叫「<b>均權制度</b>」。全國一致的例子還有<b>貨幣</b>。如果中央和地方對「這件事歸誰」有爭議，由<b>立法院</b>解決。</div>
+
+  <h3>課本小幫手：垂直分權和水平分權</h3>
+  <div class="tw"><table>
+    <tr><th>垂直分權</th><td>指政府權力分屬<b>中央與地方</b>行使。例如：中央政府主管全國事務，地方政府主管地方事務。</td></tr>
+    <tr><th>水平分權</th><td>指<b>同一層級</b>的政府，權力分配給不同部門，彼此互相制衡。例如：行政權、立法權。</td></tr>
+  </table></div>
+  <div class="key">記法：<b>上下分</b>（中央和地方）是垂直；<b>左右分</b>（同一層的行政和立法）是水平。</div>
+  <h3>換你分：垂直，還是水平？</h3>
+  <div class="sort" id="vhBox"></div>
+</div>
+
+<!-- ============ ② ============ -->
+<div class="card" id="s2">
+  <h2>② 地方政府有哪幾層？（課本 p.186～187）</h2>
+  <p class="lead">「<b>地方自治</b>」是指：地方上的人民依法選出<b>地方行政首長</b>與<b>民意代表</b>，組成地方政府，自行管理地方上的公共事務。</p>
+  <p>依《地方制度法》規定，我國<b>地方自治團體</b>包括下面四種，對轄內部分公共事務享有自治權限：</p>
+  <ol style="font-size:.95rem">
+    <li><b>直轄市</b></li>
+    <li><b>縣</b>（還有與縣同級的基隆市、新竹市、嘉義市）</li>
+    <li>縣所管轄的<b>鄉</b>（還有與鄉同級的鎮、市）</li>
+    <li><b>直轄市山地原住民區</b></li>
+  </ol>
+
+  <h3>我國地方政府組織圖（照課本圖 4-5-1 重畫，點一格看說明）</h3>
+  <div class="tree" id="tree"></div>
+  <div class="lg"><span><i style="background:#dfe8cf"></i>行政機關</span><span><i style="background:#f3e3c3"></i>立法機關</span><span><i style="background:#e3d5f1"></i>地方行政機關之派出單位</span><span><i style="border:2px dashed #94a3b8"></i>虛級化</span><span><b style="color:#b45309">···</b> 關係線</span></div>
+  <div class="step" id="treeInfo"></div>
+  <div class="key">看圖的方法：每一層都是<b>一個行政機關配一個立法機關</b>（政府配議會、公所配代表會）。只有紫色的<b>區公所</b>旁邊沒有代表會。</div>
+
+  <h3>課本小幫手：直轄市山地原住民區</h3>
+  <p>為落實原住民族自治精神，直轄市山地原住民區<b>可辦理區長與區民代表選舉</b>。一共六個：</p>
+  <div class="tw"><table>
+    <tr><th>新北市</th><td>烏來區</td></tr><tr><th>桃園市</th><td>復興區</td></tr><tr><th>臺中市</th><td>和平區</td></tr><tr><th>高雄市</th><td>那瑪夏區、桃源區、茂林區</td></tr>
+  </table></div>
+  <div class="sup"><b>補充（課本沒寫）：</b>直轄市一般的區，區長不是選出來的，是由市長依法任用，所以圖上區公所是「派出單位」。<small>（來源：《地方制度法》第 58 條）</small></div>
+
+  <h3>22 個行政區，和縣市改制（課本 p.187）</h3>
+  <p>為了平衡區域發展，提升地方行政效率與收入，進行縣市改制。我國目前共計有 <b>22 個行政區</b>：</p>
+  <div class="tw"><table>
+    <tr><th>6 個直轄市</th><td>臺北市、新北市、桃園市、臺中市、臺南市、高雄市</td></tr>
+    <tr><th>3 個市<br><small>（與縣同級）</small></th><td>基隆市、新竹市、嘉義市</td></tr>
+    <tr><th>13 個縣</th><td>課本地圖（圖 4-5-3）上標「縣」的，例如宜蘭縣、彰化縣、花蓮縣。</td></tr>
+  </table></div>
+  <p style="margin-top:10px"><b>改制的例子（圖 4-5-2）：</b>臺中縣、臺中市合併改制。按按看，豐原的名字怎麼變。</p>
+  <div class="ctrl" id="mgTabs"></div>
+  <div class="step" id="mgOut"></div>
+
+  <h3>都叫「市」，其實有三種（課本 p.187 實作與練習）</h3>
+  <div class="tw"><table>
+    <tr><th>① 直轄市</th><td>最大的一級，直接在中央政府之下。</td></tr>
+    <tr><th>② 市（與縣同級者）</th><td>和縣平起平坐。只有基隆市、新竹市、嘉義市。</td></tr>
+    <tr><th>③ 市（與鄉、鎮同級者）</th><td>在縣的管轄之下。例如課本地圖上宜蘭縣裡面的宜蘭市。</td></tr>
+  </table></div>
+  <div class="ctrl"><span id="cityScore" style="font-size:.9rem; color:var(--sub)"></span></div>
+  <div class="sort" id="cityBox"></div>
+  <div class="key">判斷方法：先看是不是 6 個直轄市；再看是不是基隆、新竹、嘉義；都不是，又在某個縣裡面，就是和鄉、鎮同級的市。</div>
+
+  <h3>戶籍地址會寫嗎？（課本 p.191 實作與練習）</h3>
+  <p>戶籍地址和地方政府的層級密切相關，格式是「<b>（縣）市 → 鄉鎮市區 → 里 → 鄰 …</b>」，從大寫到小。</p>
+  <div class="predict" data-id="p2" data-ans="3" data-exp="(D) 正確：花蓮市是花蓮縣管轄的市（和鄉、鎮同級）。(A) 高雄已經是直轄市，要寫高雄市小港區。(B) 臺中縣、臺中市已經合併改制為臺中市。(C) 新竹市和縣同級，不在新竹縣底下。">
+    <b>先猜再看：</b>四位國中生填「初領國民身分證申請書」，誰的戶籍地址完全正確？
+    <div class="pb"><button>(A) 高雄縣小港區幸福里…</button><button>(B) 臺中縣臺中市民生里…</button><button>(C) 新竹縣新竹市美滿里…</button><button>(D) 花蓮縣花蓮市民權里…</button></div>
+    <button class="chip rev" hidden>我猜好了，對答案</button>
+    <div class="res" hidden></div>
+  </div>
+</div>
+
+<!-- ============ ③ ============ -->
+<div class="card" id="s3">
+  <h2>③ 地方政府的職權（課本 p.188～189）</h2>
+  <div class="predict" data-id="p3" data-ans="2" data-exp="地方政府實施地方自治，僅包含行政權與立法權。司法權、考試權和監察權仍屬於中央。">
+    <b>先猜再看：</b>中央政府有五種權。地方政府有幾種？
+    <div class="pb"><button>一樣有五種</button><button>三種</button><button>兩種</button></div>
+    <button class="chip rev" hidden>我猜好了。先按下面的「地方政府」看燈，再按這裡對答案</button>
+    <div class="res" hidden></div>
+  </div>
+  <p class="lead">我國權力分立示意圖（照課本圖 4-5-4）。按按看，哪幾盞燈會亮。</p>
+  <div class="ctrl" id="pwTabs"></div>
+  <div class="five" id="pwBox"></div>
+  <div class="key" id="pwKey"></div>
+
+  <h3>地方行政機關</h3>
+  <p>包括<b>直轄市政府、縣（市）政府、鄉（鎮、市）公所</b>，以及<b>直轄市山地原住民區公所</b>等。它們做兩件事：</p>
+  <div class="two">
+    <div><b>推動地方自治工作</b><br>自己地方上的事，自己辦。</div>
+    <div><b>執行上級政府委辦的事項</b><br>上級政府交代下來的事，也要辦。</div>
+  </div>
+
+  <h3>地方政府處理的四類事務</h3>
+  <p>地方政府所處理的事務，與人民的生活密切相關。點一類，看課本的例子。</p>
+  <div class="ctrl" id="afTabs"></div>
+  <div class="inst" id="afBox"></div>
+  <h3>換你分：這是哪一類？</h3>
+  <div class="ctrl"><span id="afScore" style="font-size:.9rem; color:var(--sub)"></span></div>
+  <div class="sort" id="afSort"></div>
+
+  <h3>行政園區服務臺（課本 p.189 實作與練習）</h3>
+  <p>各級地方政府是民眾尋求協助的<b>第一線政府</b>。你今天在行政園區的服務臺，有 5 個人來問路，告訴他們該去哪一棟。</p>
+  <div id="sim" style="margin-top:10px"></div>
+</div>
+
+<!-- ============ ④ ============ -->
+<div class="card" id="s4">
+  <h2>④ 地方立法機關和自治條例（課本 p.190）</h2>
+  <p class="lead"><b>地方立法機關</b>包括<b>直轄市議會、縣（市）議會、鄉（鎮、市）民代表會</b>，以及<b>直轄市山地原住民區民代表會</b>等。</p>
+  <p>地方民意代表負責三件事：</p>
+  <div class="lane">
+    <div class="box"><b>議決</b>地方自治條例</div>
+    <div class="box"><b>議決</b>預算</div>
+    <div class="box"><b>質詢並監督</b>地方行政機關的施政</div>
+  </div>
+  <h3>換你分：行政機關，還是立法機關？</h3>
+  <div class="sort" id="alBox"></div>
+
+  <h3>課本小幫手：自治條例</h3>
+  <div id="ordStep"></div>
+  <div class="key">三個重點：<b>議會通過、政府公布</b>；<b>只在自己的行政區有效</b>；<b>不可牴觸</b>中央政府頒布的法律及命令。</div>
+
+  <h3>試試看：這條自治條例，管得到那裡嗎？</h3>
+  <p style="font-size:.92rem">四條都是課本的例子（圖 4-5-13～16）。先選一條，再選事情發生的地方。</p>
+  <div class="ctrl"><span class="lab">自治條例</span><span id="ordTabs"></span></div>
+  <div class="ctrl"><span class="lab">發生在</span><span id="plcTabs"></span></div>
+  <div class="step" id="ordOut"></div>
+  <div class="note"><b>課本「想一想」：</b>你所處的縣市或鄉鎮，是否有特別的地方自治條例呢？請舉例說明其規定與影響為何？（這題沒有標準答案，可以上網查你住的縣市。）</div>
+</div>
+
+<!-- ============ ⑤ ============ -->
+<div class="card" id="s5">
+  <h2>⑤ 中央和地方要合作（課本 p.191）</h2>
+  <p class="lead">有些事，一個地方政府自己做不來。課本講了兩個原因：</p>
+  <ul style="font-size:.95rem">
+    <li>公共事務龐雜，往往需投入大量的<b>人力、物力和財力</b>，並非單一地方政府所能獨立處理。</li>
+    <li>隨著都會區的發展，許多複雜性的地方事務，需透過中央與地方政府的<b>合作協調</b>才能完成。例如：<b>水土保持、空氣汙染或河川整治</b>等。</li>
+  </ul>
+  <h3>誰需要誰？</h3>
+  <div class="ctrl" id="coTabs"></div>
+  <div class="step" id="coOut"></div>
+  <div class="key">兩者相互合作，才能使政府有效運作，提供民眾所需的公共服務。</div>
+  <p style="font-size:.9rem; color:var(--sub)">難字：<b>挹注</b>（ㄧˋ ㄓㄨˋ），把資源撥過去補不足的地方。</p>
+</div>
+
+<!-- ============ ⑥ ============ -->
+<div class="card" id="s6">
+  <h2>⑥ 考考你：是真的懂，還是只是背起來？</h2>
+  <p class="lead">題目大多是<b>情境題</b>。一回 10 題，一次一題。</p>
+  <ul style="font-size:.92rem">
+    <li>答錯時，會告訴你<b>可能是哪裡想錯</b>，還有一個按鈕直接跳回那一段。</li>
+    <li>不確定就勾「用猜的」。猜對的題目也會進錯題本，之後再考一次。</li>
+    <li>下一回會先出<b>上次錯的</b>和<b>還沒做過的</b>。</li>
+  </ul>
+  <div id="quiz"></div>
+</div>
+
+<div class="card" id="s7">
+  <h2>⑦ 我的弱點和錯題本</h2>
+  <div id="ana"></div>
+</div>
+
+<div class="card">
+  <h2>前一章</h2>
+  <div class="links">
+    <a href="八上4_中央政府_這件事歸誰管.html"><b>第 4 章 中央政府</b><br>總統和五院，這件事歸誰管？</a>
+    <a href="八上3-3_權力分立.html"><b>第 3 章③ 權力分立</b><br>為什麼要把權力拆開？</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>請向老師確認的地方</h2>
+  <ul style="font-size:.92rem">
+    <li>課本 p.186 圖 4-5-1 旁邊有一行手寫筆記（「民 83 年」「省長」幾個字），照片上看不清楚，這一頁沒有放進去。</li>
+    <li>課本 p.190 小幫手「自治條例」那一格，照片有點模糊，這一頁只寫看得清楚的三個重點。</li>
+  </ul>
+  <h2 style="margin-top:14px">資料來源和參考的教法</h2>
+  <ul class="src">
+    <li>內容：國中公民課本第四篇第 5 章 5-1、5-2（p.186～191）。</li>
+    <li>教法參考：公民教育公認有效的做法之一是「模擬民主程序」（讓學生在情境裡自己做決定），所以這一頁做了服務臺、分類、自治條例適用範圍等練習。<br>
+      New Jersey Center for Civic Education, Rutgers University, <i>Suggested Practices</i>（civiced.rutgers.edu/resources/suggested-practices）；<br>
+      CIRCLE, Tufts University (2013), <i>Discussion, Debate, and Simulations Boost Students' Civic Knowledge</i>（circle.tufts.edu）。</li>
+    <li>補充框和核對用：全國法規資料庫《地方制度法》第 3、5、14、25、30、58、83-2 條（law.moj.gov.tw）。</li>
+  </ul>
+</div>
+<button id="backBtn" hidden>↩ 回到題目</button>
+
+<footer>國中公民自學教材 · 第 5 章 地方政府<br>依課本第 5 章 5-1、5-2（p.186～191）的內容與架構編寫，文字與示意圖為原創整理。黃色框的內容課本沒有印。</footer>
+</div>
+
+<script>
+// ===== 學習紀錄（存在此瀏覽器的 localStorage，供「學習紀錄」頁面讀取）=====
+const LOG_KEY = "study_log_v1", CH = "公民 第5章 地方政府";
+function logEv(ev){
+  try{
+    const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    a.push(Object.assign({ t: Date.now(), ch: CH }, ev));
+    localStorage.setItem(LOG_KEY, JSON.stringify(a));
+  }catch(e){}
+}
+// 上傳網址不寫在教材裡；家長在「學習紀錄」頁設定一次，存於此瀏覽器。
+let CLOUD_URL = "";
+try{ CLOUD_URL = localStorage.getItem("cloud_url_v1") || ""; }catch(e){}
+function cloudSend(row){
+  if(!CLOUD_URL) return;
+  const body = JSON.stringify(Object.assign({ ch: CH }, row));
+  try{ navigator.sendBeacon(CLOUD_URL, new Blob([body], { type: "text/plain" })); }
+  catch(e){ try{ fetch(CLOUD_URL, { method: "POST", mode: "no-cors", body }); }catch(_){} }
+}
+let studySec = 0, pracCount = 0, pracOk = 0;
+(function(){
+  const vid = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  logEv({ type: "visit", vid, min: 0 });
+  setInterval(()=>{
+    if(document.visibilityState !== "visible") return;
+    studySec += 30;
+    try{
+      const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      const v = a.find(e => e.vid === vid);
+      if(v){ v.min = Math.round(studySec / 6) / 10; localStorage.setItem(LOG_KEY, JSON.stringify(a)); }
+    }catch(e){}
+  }, 30000);
+})();
+window.addEventListener("pagehide", ()=>{
+  const min = Math.round(studySec / 6) / 10;
+  if(min < 0.5 && pracCount === 0) return;
+  cloudSend({ type: "念書時段", detail: `停留 ${min} 分鐘、練習 ${pracCount} 題、答對 ${pracOk} 題`, score: "" });
+  studySec = 0; pracCount = 0; pracOk = 0;
+});
+
+// ===== 共用工具 =====
+const $ = id => document.getElementById(id);
+const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const esc = s => s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+function tabs(el, items, fn, first){
+  el.innerHTML = items.map(([k, t]) => `<button class="chip" data-k="${k}">${t}</button>`).join(" ");
+  const bs = [...el.querySelectorAll("button")];
+  const pick = k => { bs.forEach(b => b.classList.toggle("on", b.dataset.k === k)); fn(k); };
+  bs.forEach(b => b.addEventListener("click", ()=> pick(b.dataset.k)));
+  if(first) pick(first);
+}
+// 一步一步走的流程圖：orgs 是上面那排機關，steps 是 { w:[亮哪幾個], t:標題, d:說明 }
+function stepper(el, orgs, steps){
+  let i = 0;
+  el.innerHTML = `<div class="mini" style="grid-template-columns:repeat(${orgs.length},1fr)"></div><div class="dots"></div><div class="step"></div>
+    <div class="ctrl"><button class="chip prev">上一步</button><button class="chip on next">下一步</button></div>`;
+  const mini = el.querySelector(".mini"), dots = el.querySelector(".dots"), st = el.querySelector(".step"), pv = el.querySelector(".prev"), nx = el.querySelector(".next");
+  function paint(){
+    const s = steps[i];
+    mini.innerHTML = orgs.map(([k, n]) => `<span class="${s.w.includes(k) ? "now" : ""}">${n}</span>`).join("");
+    dots.innerHTML = steps.map((x, k) => `<button class="${k === i ? "on" : ""}" data-i="${k}">${k+1}. ${x.t}</button>`).join("");
+    st.innerHTML = `<b><span class="no">${i+1}</span>${s.t}</b><p>${s.d}</p>`;
+    pv.disabled = i === 0; nx.disabled = i === steps.length-1;
+  }
+  dots.addEventListener("click", e => { const b = e.target.closest("button"); if(b){ i = +b.dataset.i; paint(); } });
+  pv.addEventListener("click", ()=>{ if(i > 0){ i--; paint(); } });
+  nx.addEventListener("click", ()=>{ if(i < steps.length-1){ i++; paint(); } });
+  paint();
+}
+// 兩顆以上按鈕的分類練習：items 是 [文字, 正確代號, 說明]，btns 是 [代號, 按鈕文字]
+function sorter(box, items, btns, logId, onScore){
+  let done = 0, ok = 0;
+  box.innerHTML = items.map((s, i) => `<div class="sc" data-i="${i}"><span class="tx">${s[0]}</span><span class="bt">${btns.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join("")}</span></div>`).join("");
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    const row = b.closest(".sc"); if(row.dataset.done) return;
+    const s = items[+row.dataset.i], right = b.dataset.v === s[1];
+    row.dataset.done = 1; done++; if(right) ok++;
+    b.classList.add(right ? "ok" : "no"); row.querySelector(`[data-v="${s[1]}"]`).classList.add("ok"); row.classList.add(right ? "right" : "wrong");
+    row.insertAdjacentHTML("beforeend", `<span class="ex">${right ? "" : "不是。"}${s[2]}</span>`);
+    logEv({ type:"sort", q:logId + row.dataset.i, ok:right }); if(onScore) onScore(done, ok);
+  });
+  if(onScore) onScore(0, 0);
+}
+
+// ===================== 先猜再看 =====================
+document.querySelectorAll(".predict").forEach(box => {
+  const bs = [...box.querySelectorAll(".pb button")], rev = box.querySelector(".rev"), res = box.querySelector(".res"); let pick = -1;
+  bs.forEach((b, i) => b.addEventListener("click", ()=>{ if(!res.hidden) return; pick = i; bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); rev.hidden = false; }));
+  rev.addEventListener("click", ()=>{
+    const ok = pick === +box.dataset.ans;
+    res.hidden = false; rev.hidden = true;
+    res.innerHTML = (ok ? "<b>你猜對了。</b>" : "<b>跟你猜的不一樣。</b>猜錯沒關係，先猜過再看，會記得比較久。") + box.dataset.exp;
+    bs[+box.dataset.ans].classList.add("ok"); logEv({ type:"predict", q:box.dataset.id, ok });
+  });
+});
+document.addEventListener("click", e => { const h = e.target.closest(".hide"); if(h) h.classList.add("show"); });
+
+// ===================== ① 中央或地方、垂直或水平 =====================
+sorter($("cvBox"), [
+  ["和其他國家往來的外交事務","c","外交有全國一致之性質，屬於中央權限。"],
+  ["颱風天，宣布本縣明天停班停課","l","每個地方的災情不同，有因地制宜之性質，屬於地方權限。"],
+  ["保衛國家的國防事務","c","國防有全國一致之性質，屬於中央權限。"],
+], [["c","中央權限（全國一致）"],["l","地方權限（因地制宜）"]], "cv");
+sorter($("vhBox"), [
+  ["中央政府主管全國事務，地方政府主管地方事務","v","中央和地方是上下不同層級，這是垂直分權。"],
+  ["中央政府裡，行政權和立法權互相制衡","h","同一層級裡分給不同部門，這是水平分權。"],
+  ["縣政府（行政）和縣議會（立法）互相制衡","h","都在「縣」這一層，分給不同部門，這是水平分權。"],
+  ["外交歸中央管，停班停課歸地方管","v","權力分屬中央與地方，這是垂直分權。"],
+], [["v","垂直分權"],["h","水平分權"]], "vh");
+
+// ===================== ② 組織圖 =====================
+(function(){
+  const YI = "以課本地圖上的宜蘭縣為例：";
+  const T = { n:"中央政府", t:"c", d:"管理全國的事務。在中央政府之下，設有各級地方政府。", c:[
+    { n:"直轄市政府", t:"a", p:"直轄市議會", d:"我國有 6 個直轄市：臺北市、新北市、桃園市、臺中市、臺南市、高雄市。", c:[
+      { n:"區公所", t:"d", d:"直轄市底下一般的區。區公所是地方行政機關的派出單位，圖上它的旁邊沒有代表會。" },
+      { n:"山地原住民區公所", t:"a", p:"山地原住民區民代表會", d:"直轄市山地原住民區是地方自治團體，可辦理區長與區民代表選舉。共六個：烏來區、復興區、和平區、那瑪夏區、桃源區、茂林區。" },
+    ]},
+    { n:"省政府", t:"v", p:"省諮議會", d:"虛線表示「虛級化」。1997 年修憲後，將省虛級化。", c:[
+      { n:"縣政府", t:"a", p:"縣議會", d:"我國有 13 個縣。", c:[
+        { n:"鄉公所", t:"a", p:"鄉民代表會", d:YI + "大同鄉、南澳鄉、礁溪鄉、員山鄉、三星鄉、冬山鄉、壯圍鄉、五結鄉。" },
+        { n:"鎮公所", t:"a", p:"鎮民代表會", d:"鎮和鄉同級。" + YI + "頭城鎮、羅東鎮、蘇澳鎮。" },
+        { n:"（縣轄）市公所", t:"a", p:"（縣轄）市民代表會", d:"縣管轄的市，和鄉、鎮同級。" + YI + "宜蘭市。" },
+      ]},
+      { n:"市政府", t:"a", p:"市議會", d:"與縣同級的市，只有 3 個：基隆市、新竹市、嘉義市。", c:[
+        { n:"區公所", t:"d", d:"市底下的區。區公所是地方行政機關的派出單位，圖上它的旁邊沒有代表會。" },
+      ]},
+    ]},
+  ]};
+  const KIND = { a:"行政機關", l:"立法機關", d:"地方行政機關之派出單位", v:"虛級化", c:"" };
+  const nodes = [];
+  function li(o){
+    const i = nodes.push({ n:o.n, t:o.t, d:o.d, pair:o.p }) - 1;
+    let h = `<li><div class="row"><button class="${o.t}" data-i="${i}">${o.n}</button>`;
+    if(o.p){ const j = nodes.push({ n:o.p, t:o.t === "v" ? "v" : "l", d:o.d, pair:o.n }) - 1; h += `<span class="lk">···</span><button class="${o.t === "v" ? "v" : "l"}" data-i="${j}">${o.p}</button>`; }
+    h += `</div>`;
+    if(o.c) h += `<ul>${o.c.map(li).join("")}</ul>`;
+    return h + `</li>`;
+  }
+  const box = $("tree"), info = $("treeInfo");
+  box.innerHTML = `<ul>${li(T)}</ul>`;
+  function pick(i){
+    const o = nodes[i];
+    box.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    let h = `<b>${o.n}</b>${KIND[o.t] ? `　<span class="tag">${KIND[o.t]}</span>` : ""}`;
+    if(o.t === "a") h += `<p>這一級的<b>行政機關</b>。用關係線連著的「${o.pair}」，是同一級的<b>立法機關</b>。</p>`;
+    if(o.t === "l") h += `<p>這一級的<b>立法機關</b>，由民意代表組成。用關係線連著的「${o.pair}」，是同一級的<b>行政機關</b>。</p>`;
+    h += `<p>${o.d}</p>`;
+    info.innerHTML = h;
+    logEv({ type:"tree", q:o.n });
+  }
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if(b) pick(+b.dataset.i); });
+  pick(0);
+})();
+
+// 縣市改制
+tabs($("mgTabs"), [["b","改制前"],["a","改制後"]], k => {
+  $("mgOut").innerHTML = k === "b"
+    ? `<b>改制前</b><p>有「臺中縣」和「臺中市」兩個。豐原是臺中縣管轄的市。</p><div class="lane"><div class="box"><b>臺中縣</b></div><span class="ar">管轄 →</span><div class="box hl"><b>豐原市</b></div></div>`
+    : `<b>改制後</b><p>臺中縣、臺中市合併改制為「臺中市」（直轄市）。原本由臺中縣管轄的豐原市，改為臺中市豐原區。</p><div class="lane"><div class="box"><b>臺中市</b></div><span class="ar">底下的區 →</span><div class="box hl"><b>豐原區</b></div></div>`;
+}, "b");
+
+// 三種市
+sorter($("cityBox"), [
+  ["桃園市","d","桃園市是 6 個直轄市之一。"],
+  ["彰化市","t","彰化市在彰化縣裡面，是和鄉、鎮同級的市。"],
+  ["新北市","d","新北市是 6 個直轄市之一。"],
+  ["嘉義市","c","嘉義市是 3 個與縣同級的市之一。"],
+  ["基隆市","c","基隆市是 3 個與縣同級的市之一。"],
+  ["宜蘭市","t","宜蘭市在宜蘭縣裡面，是和鄉、鎮同級的市。"],
+  ["臺南市","d","臺南市是 6 個直轄市之一。"],
+  ["新竹市","c","新竹市是 3 個與縣同級的市之一，不在新竹縣底下。"],
+  ["花蓮市","t","花蓮市在花蓮縣裡面，是和鄉、鎮同級的市。"],
+  ["高雄市","d","高雄市是 6 個直轄市之一。"],
+], [["d","① 直轄市"],["c","② 與縣同級的市"],["t","③ 與鄉、鎮同級的市"]], "city",
+  (done, ok) => $("cityScore").textContent = done ? `已經分了 ${done} / 10 個，第一次就分對 ${ok} 個。` : "共 10 個市。前 4 個是課本的題目。");
+
+// ===================== ③ 職權 =====================
+(function(){
+  const P = ["行政權","立法權","司法權","考試權","監察權"];
+  tabs($("pwTabs"), [["c","中央政府"],["l","地方政府"]], k => {
+    const n = k === "c" ? 5 : 2;
+    $("pwBox").innerHTML = P.map((x, i) => `<span class="${i < n ? "lit" : ""}">${x}${i < n ? "" : "<small>屬於中央</small>"}</span>`).join("");
+    $("pwKey").innerHTML = k === "c" ? "中央政府：五種權都有。" : "地方政府實施地方自治，<b>僅包含行政權與立法權</b>。司法權、考試權和監察權仍屬於中央。";
+  }, "c");
+
+  const A = {
+    s:{ n:"安全衛生", ex:[["消防安全","桃園市消防局在市區進行模擬演練，提升民眾及消防人員緊急狀況應變能力，期望能降低火警發生時的傷害。（圖 4-5-5）"],["預防保健","為降低新型冠狀病毒感染風險，臺北市政府在多處設置疫苗接種站，提供接種服務。（圖 4-5-6）"]] },
+    e:{ n:"教育文化", ex:[["在地課程","屏東縣政府投注教育經費，讓每間學校能夠依據當地特色，設計具有在地化的教學課程。（圖 4-5-7）"],["文化活動","彰化縣的文化資源豐富，縣政府為讓民眾認識傳統工藝與在地文化，舉辦相關展覽。（圖 4-5-8）"]] },
+    w:{ n:"社會福利", ex:[["兒少托育","宜蘭縣政府延續中央的托育政策，讓不同年齡層的兒童，都能得到妥善的照顧與保護。（圖 4-5-9）"],["社會救助","基隆市政府開辦社會救助金專戶線上系統，集結政府與民間力量，協力幫助弱勢家庭維繫基本生活。（圖 4-5-10）"]] },
+    d:{ n:"經濟發展", ex:[["交通建設","高雄輕軌通車，除可讓民眾善用公共運輸，更串聯周邊景點，推展地方觀光。（圖 4-5-11）"],["產業發展","南投縣政府舉辦「特等茶」競賽，也讓民眾體驗當茶農，推廣南投縣的茶產業和經濟價值。（圖 4-5-12）"]] },
+  };
+  tabs($("afTabs"), Object.keys(A).map(k => [k, A[k].n]), k => {
+    $("afBox").innerHTML = `<h3>${A[k].n}</h3><dl>${A[k].ex.map(x => `<dt style="white-space:nowrap">${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>`;
+    $("afBox").querySelector("dl").style.gridTemplateColumns = "5em 1fr";
+  }, "s");
+  sorter($("afSort"), [
+    ["消防局在市區進行火災模擬演練","s","消防安全，屬於安全衛生。"],
+    ["縣政府舉辦「特等茶」競賽，推廣茶產業","d","產業發展，屬於經濟發展。"],
+    ["市政府開辦社會救助金專戶，幫助弱勢家庭","w","社會救助，屬於社會福利。"],
+    ["縣政府舉辦傳統工藝展覽","e","文化活動，屬於教育文化。"],
+    ["市政府設置疫苗接種站","s","預防保健，屬於安全衛生。"],
+    ["輕軌通車，串聯周邊景點","d","交通建設，屬於經濟發展。"],
+    ["縣政府延續托育政策，照顧不同年齡層的兒童","w","兒少托育，屬於社會福利。"],
+    ["縣政府投注經費，讓學校設計在地化的課程","e","在地課程，屬於教育文化。"],
+  ], [["s","安全衛生"],["e","教育文化"],["w","社會福利"],["d","經濟發展"]], "af",
+    (done, ok) => $("afScore").textContent = done ? `已經分了 ${done} / 8 個，第一次就分對 ${ok} 個。` : "共 8 件事，都是課本圖片的例子。");
+})();
+
+// ===================== ③ 行政園區服務臺 =====================
+(function(){
+  const ORG = [["A","A 棟 社會課"],["B","B 棟 地政事務所"],["C","C 棟 衛生所"],["D","D 棟 戶政事務所"],["E","E 棟 兵役課"]];
+  const JOB = {
+    A:"社會課辦的是社會福利，像敬老卡。",
+    B:"地政事務所辦的是土地、房屋的登記。",
+    C:"衛生所辦的是預防保健，像打疫苗。",
+    D:"戶政事務所辦的是戶籍和身分證。",
+    E:"兵役課辦的是當兵相關的事，像緩徵。",
+  };
+  const EV = [
+    { who:"阿翰", c:"我已達兵役年齡，但目前仍在就學，需要申請在學緩徵。", a:"E", ok:"緩徵是兵役的事，去 E 棟兵役課。", hint:"關鍵字是「兵役」「緩徵」。" },
+    { who:"小林", c:"我滿 14 歲了，可以來辦身分證。", a:"D", ok:"身分證在 D 棟戶政事務所辦。", hint:"關鍵字是「身分證」。" },
+    { who:"秀娟", c:"冬天快來了，為讓身體獲得足夠的保護力，我要去接種流感疫苗。", a:"C", ok:"接種疫苗去 C 棟衛生所。", hint:"關鍵字是「接種疫苗」。" },
+    { who:"文芳", c:"我滿 65 歲了，要準備去申請敬老卡。", a:"A", ok:"敬老卡是社會福利，去 A 棟社會課。", hint:"敬老卡是照顧長輩的福利。" },
+    { who:"威勝", c:"我最近剛買新房子，要來辦理房屋登記。", a:"B", ok:"房屋登記去 B 棟地政事務所。", hint:"關鍵字是「房屋登記」。" },
+  ];
+  const box = $("sim"); let i = 0, trips = 0, clean = 0;
+  function show(){
+    const e = EV[i]; let miss = 0, done = false;
+    box.innerHTML = `<div class="prog"><i style="width:${Math.round(i/EV.length*100)}%"></i></div>
+      <div class="ev"><div class="evh"><span>第 ${i+1} / ${EV.length} 位</span><span>指錯 <span class="trip">${trips}</span> 次</span></div>
+      <div class="call"><small>${e.who}說：</small>「${e.c}」</div><div class="six">${ORG.map(([k, n]) => `<button data-k="${k}">${n}</button>`).join("")}</div><div class="fb" hidden></div></div>`;
+    const fb = box.querySelector(".fb");
+    box.querySelectorAll(".six button").forEach(b => b.addEventListener("click", ()=>{
+      if(done || b.disabled) return; fb.hidden = false;
+      if(b.dataset.k === e.a){
+        done = true; b.classList.add("ok"); box.querySelectorAll(".six button").forEach(x => x.disabled = true);
+        if(!miss) clean++; logEv({ type:"sim", q:"c"+(i+1), ok: miss === 0 });
+        fb.className = "fb good";
+        fb.innerHTML = `<b>指對了。</b>${e.ok}<div class="ctrl"><button class="chip on" id="simNext">${i+1 < EV.length ? "下一位" : "看結果"}</button></div>`;
+        $("simNext").addEventListener("click", ()=>{ i++; i < EV.length ? show() : end(); });
+      } else {
+        miss++; trips++; b.classList.add("no"); b.disabled = true; box.querySelector(".trip").textContent = trips;
+        fb.className = "fb bad"; fb.innerHTML = `<b>不是這一棟。</b>${JOB[b.dataset.k]}<p><span class="dx k">提示</span>${e.hint}再指一次。</p>`;
+      }
+    }));
+  }
+  function end(){
+    box.innerHTML = `<div class="prog"><i style="width:100%"></i></div><div class="ev">
+      <p style="font-weight:bold">5 個人，你一次就指對 ${clean} 位，總共指錯 ${trips} 次。</p>
+      <p>這五個單位都是地方行政機關底下、直接服務民眾的地方。</p>
+      <div class="ctrl"><button class="chip on" data-go="s4">去 ④ 看議會和自治條例</button><button class="chip" id="simAgain">再玩一次</button></div></div>`;
+    $("simAgain").addEventListener("click", start);
+    cloudSend({ type:"模擬", detail:`行政園區服務臺：指錯 ${trips} 次`, score:`${clean}/${EV.length}` });
+  }
+  function start(){ i = 0; trips = 0; clean = 0; show(); }
+  box.innerHTML = `<div class="ctrl"><button class="chip on big" id="simGo">開始值班（5 個人）</button></div>`;
+  $("simGo").addEventListener("click", start);
+})();
+
+// ===================== ④ 議會和自治條例 =====================
+sorter($("alBox"), [
+  ["直轄市議會","l","議會是地方立法機關。"],
+  ["縣（市）政府","a","政府是地方行政機關。"],
+  ["鄉（鎮、市）民代表會","l","代表會是地方立法機關。"],
+  ["鄉（鎮、市）公所","a","公所是地方行政機關。"],
+  ["直轄市山地原住民區民代表會","l","代表會是地方立法機關。"],
+  ["直轄市政府","a","政府是地方行政機關。"],
+  ["縣（市）議會","l","議會是地方立法機關。"],
+  ["直轄市山地原住民區公所","a","公所是地方行政機關。"],
+], [["a","地方行政機關"],["l","地方立法機關"]], "al");
+stepper($("ordStep"), [["l","地方立法機關"],["a","地方行政機關"],["z","該地方行政區"]], [
+  { w:["l"], t:"通過", d:"自治條例由地方立法機關通過。例如縣議會。" },
+  { w:["a"], t:"公布", d:"再由該地方的行政機關公布。例如縣政府。" },
+  { w:["z"], t:"適用", d:"僅能適用於該地方行政區，無法適用於其他行政區，且不可牴觸中央政府頒布的法律及命令。" },
+]);
+(function(){
+  const O = {
+    ml:{ p:"苗栗縣", n:"苗栗縣石虎保育自治條例", d:"保育特色物種。苗栗縣議會通過，讓苗栗縣成為全國第一個通過保育單一物種自治條例的縣市。" },
+    tn:{ p:"臺南市", n:"臺南市歷史街區振興自治條例", d:"老屋活化。臺南的文化古蹟遍布，為維護具有歷史記憶的老屋而制訂，引導老屋進行改建或再利用。" },
+    ty:{ p:"桃園市", n:"桃園市自助選物販賣事業管理自治條例", d:"保障學生權益。考量學校周邊為學生活動範圍，規定夾娃娃機店家需設置於國中小學 50 公尺以外。" },
+    lj:{ p:"連江縣", n:"連江縣傳統建築風貌補助自治條例", d:"維護地方傳統建築。不僅有助於保存傳統文化，也能發展地方特色、促進觀光。" },
+  };
+  let ok = "ty", pk = "ty";
+  function paint(){
+    const o = O[ok], here = O[pk].p, same = ok === pk;
+    $("ordOut").innerHTML = `<b>${o.n}</b><p>${o.d}</p>` + (same
+      ? `<p style="color:var(--green)"><b>事情發生在${here}：適用。</b>這是${o.p}的地方立法機關通過的，在${o.p}裡面有效。</p>`
+      : `<p style="color:var(--red)"><b>事情發生在${here}：不適用。</b>${o.p}的自治條例僅能適用於${o.p}，無法適用於其他行政區。${here}要不要管這件事，要看${here}自己的地方立法機關有沒有通過自己的自治條例。</p>`);
+  }
+  tabs($("ordTabs"), Object.keys(O).map(k => [k, O[k].n.replace(/自治條例$/, "")]), k => { ok = k; paint(); }, "ty");
+  tabs($("plcTabs"), Object.keys(O).map(k => [k, O[k].p]), k => { pk = k; paint(); }, "ty");
+})();
+
+// ===================== ⑤ 合作 =====================
+tabs($("coTabs"), [["l","地方需要中央的…"],["c","中央需要地方的…"],["ex","課本的例子"]], k => {
+  $("coOut").innerHTML = k === "l" ? `<b>地方政府需要中央政府的統籌規畫與資源挹注</b><p>大工程要很多錢和人力，也常常跨好幾個縣市，要有中央來規畫、給資源。</p>`
+    : k === "c" ? `<b>中央政府的各項政策，需要地方政府的協力推動</b><p>政策訂出來，要有第一線的地方政府去做，民眾才得到服務。</p>`
+    : `<b>河川整治（圖 4-5-17）</b><div class="lane"><div class="box"><b>環境部</b>（中央）補助</div><span class="ar">→</span><div class="box"><b>雲林縣政府</b>（地方）辦理雲林溪汙染整治工程</div><span class="ar">→</span><div class="box hl">改善河川水質，雲林溪成為生態保育及休閒遊憩的場所</div></div>`;
+}, "l");
+
+// ===================== ⑥ 考考你 =====================
+(function(){
+  const SEC = { s1:"① 中央或地方", s2:"② 地方政府有哪幾層", s3:"③ 地方政府的職權", s4:"④ 議會和自治條例", s5:"⑤ 中央和地方合作" };
+  // 選擇題：o 的第一個是正確答案（出題時會打亂）；其他每個選項後面是「你可能是這樣想的」
+  // 排序題：seq 是正確順序
+  const Q = [
+    // ---- ① 中央或地方
+    {id:"a1", s:"s1", q:"颱風逼近，甲縣宣布明天停班停課，隔壁的乙縣宣布照常上班上課。為什麼兩個縣可以不一樣？",
+      o:[["停班停課有因地制宜之性質，屬於地方權限",""],["因為其中一個縣違反了中央的規定","沒有違反。這件事本來就由各地方政府自己宣布。"],["因為停班停課是各學校自己決定的","課本說的是屬於「地方權限」，由地方政府宣布，不是各學校。"],["因為這有全國一致之性質","全國一致的話，兩個縣就會一樣了。各地風雨不同，這是因地制宜。"]],
+      why:"事務有因地制宜之性質者，屬於地方權限，例如天然災害宣布停班停課事宜。"},
+    {id:"a2", s:"s1", q:"外交、國防事務屬於中央權限。課本說的理由是什麼？",
+      o:[["這些事務有全國一致之性質",""],["這些事務有因地制宜之性質","因地制宜是地方權限的理由，剛好相反。"],["因為地方政府沒有錢","課本畫分的依據是「事務的性質」，不是錢多錢少。"],["因為中央政府的官員比較多","依據是事務的性質，不是人數。"]],
+      why:"凡事務有全國一致之性質者，屬於中央權限，例如外交、國防事務。"},
+    {id:"a3", s:"s1", q:"我國中央與地方的分權方式，是依據什麼來畫分權限？",
+      o:[["事務的性質",""],["各地人口的多寡","人口不是畫分的依據。看的是這件事需要全國一致，還是因地制宜。"],["各地面積的大小","面積不是畫分的依據。"],["由中央政府每年重新決定","不是每年重新決定，是看事務的性質。"]],
+      why:"中央與地方的分權方式是依據事務的性質畫分權限。"},
+    {id:"a4", s:"s1", q:"下面哪一個是「垂直分權」的例子？",
+      o:[["中央政府主管全國事務，地方政府主管地方事務",""],["行政院和立法院互相制衡","兩個都在中央這一層，是同一層級分給不同部門，這是水平分權。"],["縣政府和縣議會互相制衡","兩個都在縣這一層，是水平分權。"],["鄉公所和鄉民代表會互相制衡","兩個都在鄉這一層，是水平分權。"]],
+      why:"垂直分權：政府權力分屬中央與地方行使。"},
+    {id:"a5", s:"s1", q:"市議會質詢並監督市政府的施政。市政府和市議會之間，是哪一種分權？",
+      o:[["水平分權",""],["垂直分權","垂直是中央和地方、上下不同層級。市政府和市議會在同一層。"],["兩種都不是","同一層級的行政權和立法權互相制衡，就是水平分權。"],["兩種都是","它們在同一層，沒有上下關係，只算水平分權。"]],
+      why:"水平分權：同一層級的政府權力分配給不同部門，彼此互相制衡，例如行政權、立法權。"},
+    {id:"a6", s:"s1", q:"某縣的縣長說：「我們縣想自己和外國談外交。」依照課本，這樣可以嗎？",
+      o:[["不可以，外交有全國一致之性質，屬於中央權限",""],["可以，這是地方自治","地方自治是管理「地方上的」公共事務。外交屬於中央權限。"],["可以，只要縣議會通過","縣議會議決的是地方的事。外交不是地方權限。"],["不可以，因為縣沒有行政權","縣有行政權。不可以的原因是外交屬於中央權限。"]],
+      why:"外交、國防有全國一致之性質，屬於中央權限。"},
+    // ---- ② 地方政府有哪幾層
+    {id:"b1", s:"s2", q:"下面哪一個說法，最符合課本對「地方自治」的說明？",
+      o:[["地方上的人民依法選出地方行政首長與民意代表，組成地方政府，自行管理地方上的公共事務",""],["地方政府可以不遵守中央的法律","自治不是不守法。自治條例還不可牴觸中央的法律及命令。"],["由中央政府派官員到地方管理","那樣就不是「自治」了。地方行政首長與民意代表是人民選出來的。"],["人民直接管理，不需要政府","還是有地方政府，由選出來的首長和民意代表組成。"]],
+      why:"地方自治：人民依法選出地方行政首長與民意代表，組成地方政府，自行管理地方上的公共事務。"},
+    {id:"b2", s:"s2", q:"下面哪一個是「與縣同級的市」？",
+      o:[["嘉義市",""],["彰化市","彰化市在彰化縣裡面，是和鄉、鎮同級的市。"],["桃園市","桃園市是直轄市。"],["宜蘭市","宜蘭市在宜蘭縣裡面，是和鄉、鎮同級的市。"]],
+      why:"與縣同級的市只有 3 個：基隆市、新竹市、嘉義市。"},
+    {id:"b3", s:"s2", q:"我國目前共計有 22 個行政區。是怎麼組成的？",
+      o:[["6 個直轄市、3 個市、13 個縣",""],["6 個直轄市、13 個市、3 個縣","3 和 13 寫反了。縣有 13 個，與縣同級的市只有 3 個。"],["5 個直轄市、3 個市、14 個縣","直轄市是 6 個：臺北、新北、桃園、臺中、臺南、高雄。"],["3 個直轄市、6 個市、13 個縣","直轄市是 6 個，與縣同級的市是 3 個。"]],
+      why:"6 個直轄市＋3 個市（基隆、新竹、嘉義）＋13 個縣＝22。"},
+    {id:"b4", s:"s2", q:"臺中縣、臺中市合併改制之後，原本由臺中縣管轄的「豐原市」變成什麼？",
+      o:[["臺中市豐原區",""],["臺中縣豐原區","合併之後是「臺中市」，已經沒有臺中縣了。"],["豐原市，改由中央直接管轄","它沒有變成直轄市，是變成臺中市底下的區。"],["臺中市豐原鄉","直轄市底下是「區」，不是鄉。"]],
+      why:"配合臺中縣、臺中市合併改制為臺中市，豐原市改為臺中市豐原區。"},
+    {id:"b5", s:"s2", q:"課本說，進行縣市改制是為了什麼？",
+      o:[["平衡區域發展，提升地方行政效率與收入",""],["讓中央政府收回地方的權力","改制不是收回權力，是為了區域發展和行政效率。"],["減少民意代表的人數","課本沒有這樣說。"],["讓每個縣市的面積一樣大","目的不是面積，是平衡區域發展、提升效率與收入。"]],
+      why:"為了平衡區域發展，提升地方行政效率與收入，進行縣市改制。"},
+    {id:"b6", s:"s2", q:"新北市烏來區是「直轄市山地原住民區」。它和直轄市一般的區，最大的不同是什麼？",
+      o:[["可辦理區長與區民代表選舉",""],["它不屬於新北市","它還是新北市的區，只是享有自治權限。"],["它有自己的法院","司法權屬於中央，地方沒有。"],["它和直轄市同級","它是直轄市底下的區。"]],
+      why:"為落實原住民族自治精神，直轄市山地原住民區可辦理區長與區民代表選舉。"},
+    {id:"b7", s:"s2", q:"下面哪一個是直轄市山地原住民區？",
+      o:[["桃園市復興區",""],["臺中市豐原區","豐原區是臺中縣市合併後改制的一般的區。六個山地原住民區裡，臺中市的是和平區。"],["宜蘭縣大同鄉","它是縣底下的「鄉」，不是直轄市的區。"],["高雄市小港區","高雄市的山地原住民區是那瑪夏區、桃源區、茂林區。"]],
+      why:"六個：烏來區、復興區、和平區、那瑪夏區、桃源區、茂林區。"},
+    {id:"b8", s:"s2", q:"四位國中生填身分證申請書的戶籍地址。哪一位寫的縣市和鄉鎮市區是正確的？",
+      o:[["花蓮縣花蓮市",""],["高雄縣小港區","高雄是直轄市，要寫「高雄市小港區」。"],["臺中縣臺中市","臺中縣、臺中市已經合併改制為臺中市。"],["新竹縣新竹市","新竹市是與縣同級的市，不在新竹縣底下。"]],
+      why:"花蓮市是花蓮縣管轄的市，和鄉、鎮同級。"},
+    {id:"b9", s:"s2", q:"課本的地方政府組織圖上，「省政府」和「省諮議會」是用虛線畫的。為什麼？",
+      o:[["1997 年修憲後，將省「虛級化」",""],["因為省政府是立法機關","虛線不是代表立法機關。圖例寫的是「虛級化」。"],["因為省政府是派出單位","派出單位在圖上是紫色的區公所。"],["因為省政府還沒有成立","不是還沒成立，是修憲後虛級化了。"]],
+      why:"圖例：虛線表示虛級化。1997 年修憲後，將省虛級化。"},
+    {id:"b10", s:"s2", q:"彰化市、宜蘭市、花蓮市，是下面哪一種「市」？",
+      o:[["與鄉、鎮同級的市",""],["直轄市","直轄市只有 6 個：臺北、新北、桃園、臺中、臺南、高雄。"],["與縣同級的市","與縣同級的只有基隆市、新竹市、嘉義市。"],["直轄市山地原住民區","那是直轄市底下的六個區。"]],
+      why:"在某個縣裡面的市，是縣所管轄、和鄉鎮同級的市。"},
+    // ---- ③ 職權
+    {id:"c1", s:"s3", q:"地方政府實施地方自治，包含哪些權力？",
+      o:[["行政權與立法權",""],["行政、立法、司法、考試、監察五權","五權是中央政府。地方只有其中兩種。"],["只有行政權","還有立法權，例如議會議決自治條例。"],["行政權與司法權","司法權屬於中央。地方的另一種是立法權。"]],
+      why:"地方僅包含行政權與立法權，司法權、考試權和監察權仍屬於中央。"},
+    {id:"c2", s:"s3", q:"某位縣長候選人說：「我當選以後，要在縣政府設一個單位，專門舉辦公務員考試。」依照課本，哪裡有問題？",
+      o:[["考試權屬於中央，地方政府沒有考試權",""],["沒有問題，這是地方自治","地方自治只包含行政權與立法權。"],["要先經過縣議會同意就可以","縣議會同意也不行，因為考試權不是地方的權力。"],["考試是鄉公所的工作，不是縣政府的","鄉公所也是地方政府，同樣沒有考試權。"]],
+      why:"司法權、考試權和監察權仍屬於中央。"},
+    {id:"c3", s:"s3", q:"下面哪一個是「地方行政機關」？",
+      o:[["鄉公所",""],["縣議會","議會是地方立法機關。"],["鄉民代表會","代表會是地方立法機關。"],["立法院","立法院是中央的立法機關。"]],
+      why:"地方行政機關：直轄市政府、縣（市）政府、鄉（鎮、市）公所、直轄市山地原住民區公所等。"},
+    {id:"c4", s:"s3", q:"地方行政機關除了「推動地方自治工作」，還要做什麼？",
+      o:[["執行上級政府委辦的事項",""],["議決地方自治條例","議決自治條例是地方立法機關的工作。"],["審判地方上的訴訟","審判是司法權，屬於中央。"],["監督中央政府的施政","地方行政機關不負責監督中央。"]],
+      why:"地方行政機關負責推動地方自治工作，並執行上級政府委辦的事項。"},
+    {id:"c5", s:"s3", q:"基隆市政府開辦社會救助金專戶，幫助弱勢家庭維繫基本生活。這屬於地方政府處理的哪一類事務？",
+      o:[["社會福利",""],["安全衛生","安全衛生是消防安全、預防保健這一類。"],["教育文化","教育文化是在地課程、文化活動這一類。"],["經濟發展","經濟發展是交通建設、產業發展這一類。"]],
+      why:"社會福利：兒少托育、社會救助。"},
+    {id:"c6", s:"s3", q:"高雄輕軌通車，讓民眾善用公共運輸，也串聯周邊景點。這屬於哪一類事務？",
+      o:[["經濟發展",""],["社會福利","社會福利是兒少托育、社會救助這一類。"],["安全衛生","安全衛生是消防安全、預防保健這一類。"],["教育文化","教育文化是在地課程、文化活動這一類。"]],
+      why:"經濟發展：交通建設、產業發展。"},
+    {id:"c7", s:"s3", q:"臺北市政府在多處設置疫苗接種站。這屬於哪一類事務？",
+      o:[["安全衛生",""],["社會福利","容易搞混。課本把預防保健放在「安全衛生」。社會福利是托育、救助。"],["教育文化","教育文化是在地課程、文化活動這一類。"],["經濟發展","經濟發展是交通建設、產業發展這一類。"]],
+      why:"安全衛生：消防安全、預防保健。"},
+    {id:"c8", s:"s3", q:"阿翰已達兵役年齡，但還在念書，要申請在學緩徵。小林滿 14 歲，要辦身分證。他們分別要去哪裡？",
+      o:[["阿翰去兵役課，小林去戶政事務所",""],["阿翰去戶政事務所，小林去兵役課","剛好相反。緩徵是兵役的事，身分證是戶政的事。"],["兩個人都去社會課","社會課辦的是社會福利，像敬老卡。"],["兩個人都去地政事務所","地政事務所辦的是房屋、土地登記。"]],
+      why:"緩徵：兵役課。身分證：戶政事務所。"},
+    {id:"c9", s:"s3", q:"威勝剛買新房子，要辦房屋登記。文芳滿 65 歲，要申請敬老卡。他們分別要去哪裡？",
+      o:[["威勝去地政事務所，文芳去社會課",""],["威勝去戶政事務所，文芳去衛生所","戶政管的是戶籍、身分證；房屋登記是「地政」。敬老卡是社會福利，不是衛生所。"],["威勝去社會課，文芳去地政事務所","剛好相反。"],["兩個人都去戶政事務所","戶政事務所辦戶籍和身分證。房屋登記和敬老卡都不是。"]],
+      why:"房屋登記：地政事務所。敬老卡：社會課。"},
+    {id:"c10", s:"s3", q:"小豪住在臺東，他去戶政事務所申請國民身分證。這個政府機關，也需要負責下面哪個業務？",
+      o:[["推動地方自治工作",""],["決議地方自治法規","那是地方立法機關（議會、代表會）的工作。戶政事務所屬於行政機關。"],["監督中央政府施政","地方行政機關不負責監督中央。"],["發布國家緊急命令","發布緊急命令是總統的職權。"]],
+      why:"戶政事務所屬於地方行政機關，負責推動地方自治工作，並執行上級政府委辦的事項。"},
+    // ---- ④ 議會和自治條例
+    {id:"d1", s:"s4", q:"自治條例是怎麼產生的？",
+      o:[["地方立法機關通過，該地方行政機關公布",""],["地方行政機關通過，地方立法機關公布","剛好相反。議會通過，政府公布。"],["立法院通過，總統公布","那是中央的法律。自治條例是地方自己的。"],["地方行政首長自己決定","首長不能自己決定，要地方立法機關通過。"]],
+      why:"自治條例：由地方立法機關通過，並由該地方行政機關公布。"},
+    {id:"d2", s:"s4", q:"把自治條例的過程排出來：", seq:["地方立法機關通過","該地方行政機關公布","在該地方行政區內適用"],
+      why:"議會通過 → 政府公布 → 只在該地方行政區適用。"},
+    {id:"d3", s:"s4", q:"桃園市的自治條例規定，夾娃娃機店家需設置於國中小學 50 公尺以外。有一家店開在新北市某國中旁邊 30 公尺。桃園市這條自治條例管得到它嗎？",
+      o:[["管不到，自治條例僅能適用於該地方行政區",""],["管得到，自治條例全國都適用","全國都適用的是中央的法律。自治條例只在自己的行政區有效。"],["管得到，因為新北市就在桃園市旁邊","相鄰也不行，自治條例無法適用於其他行政區。"],["管得到，因為兩個都是直轄市","同樣是直轄市，也是不同的行政區。"]],
+      why:"自治條例僅能適用於該地方行政區，無法適用於其他行政區。"},
+    {id:"d4", s:"s4", q:"某縣議會想通過一條自治條例，但內容和中央政府頒布的法律互相衝突。依照課本，可以嗎？",
+      o:[["不可以，自治條例不可牴觸中央政府頒布的法律及命令",""],["可以，在該縣以自治條例為準","自治條例不可牴觸中央的法律及命令。"],["可以，只要縣政府公布就有效","公布只是程序。內容牴觸中央的法律就不行。"],["可以，因為這是因地制宜","因地制宜也要在不牴觸中央法律及命令的範圍內。"]],
+      why:"自治條例不可牴觸中央政府頒布的法律及命令。"},
+    {id:"d5", s:"s4", q:"下面哪一件事，「不是」地方民意代表的工作？",
+      o:[["執行上級政府委辦的事項",""],["議決地方自治條例","這是地方民意代表的工作。"],["議決預算","這是地方民意代表的工作。"],["質詢並監督地方行政機關的施政","這是地方民意代表的工作。"]],
+      why:"執行上級政府委辦的事項，是地方行政機關的工作。"},
+    {id:"d6", s:"s4", q:"鎮公所的施政，是由哪個機關質詢並監督？",
+      o:[["鎮民代表會",""],["縣議會","縣議會監督的是縣政府。和鎮公所同一級的立法機關是鎮民代表會。"],["立法院","立法院是中央的立法機關。"],["鎮公所自己","自己監督自己就沒有制衡了。"]],
+      why:"鄉（鎮、市）公所配鄉（鎮、市）民代表會。"},
+    {id:"d7", s:"s4", q:"下面哪一個是「地方立法機關」？",
+      o:[["直轄市議會",""],["直轄市政府","政府是地方行政機關。"],["區公所","公所是行政這一邊的。"],["立法院","立法院是中央的立法機關，不是地方的。"]],
+      why:"地方立法機關：直轄市議會、縣（市）議會、鄉（鎮、市）民代表會、直轄市山地原住民區民代表會等。"},
+    {id:"d8", s:"s4", q:"苗栗縣通過「苗栗縣石虎保育自治條例」。這條自治條例是哪個機關通過的？",
+      o:[["苗栗縣議會",""],["苗栗縣政府","縣政府是行政機關，負責公布。通過的是縣議會。"],["立法院","立法院制定的是全國的法律。"],["環境部","環境部是中央的行政機關，不通過自治條例。"]],
+      why:"苗栗縣議會通過，讓苗栗縣成為全國第一個通過保育單一物種自治條例的縣市。"},
+    {id:"d9", s:"s4", q:"縣政府明年打算花多少錢（預算），要由誰議決？",
+      o:[["縣議會",""],["縣政府自己","自己決定自己花多少，沒有人把關。預算由地方民意代表議決。"],["鄉民代表會","鄉民代表會議決的是鄉的預算。"],["司法院","司法院負責審判，不議決預算。"]],
+      why:"地方民意代表負責議決地方自治條例與預算。"},
+    // ---- ⑤ 合作
+    {id:"e1", s:"s5", q:"課本說，為什麼有些公共事務不是單一地方政府能獨立處理的？",
+      o:[["公共事務龐雜，往往需投入大量的人力、物力和財力",""],["因為地方政府沒有行政權","地方政府有行政權。"],["因為地方政府不想做","不是不想，是需要的人力、物力、財力太大。"],["因為法律禁止地方政府做","不是禁止，是需要中央和地方合作協調。"]],
+      why:"公共事務龐雜，需投入大量人力、物力和財力，並非單一地方政府所能獨立處理。"},
+    {id:"e2", s:"s5", q:"環境部補助雲林縣政府辦理雲林溪汙染整治工程。在這件事裡，中央和地方各做了什麼？",
+      o:[["中央提供資源，地方辦理工程",""],["地方提供資源，中央辦理工程","剛好相反。環境部是中央，補助的是它；辦理的是雲林縣政府。"],["全部由中央做","辦理工程的是雲林縣政府。"],["全部由地方做","環境部（中央）有補助。"]],
+      why:"地方政府需要中央政府的統籌規畫與資源挹注。"},
+    {id:"e3", s:"s5", q:"課本說：「地方政府需要中央政府的＿＿＿；中央政府的各項政策，需要地方政府的＿＿＿。」",
+      o:[["統籌規畫與資源挹注；協力推動",""],["協力推動；統籌規畫與資源挹注","剛好相反。統籌規畫和給資源的是中央，協力推動的是地方。"],["監督；質詢","監督和質詢是立法機關對行政機關做的事。"],["命令；服從","課本說的是「兩者相互合作」，不是命令和服從。"]],
+      why:"兩者相互合作，才能使政府有效運作，提供民眾所需的公共服務。"},
+    {id:"e4", s:"s5", q:"下面哪一件事，是課本舉的「需透過中央與地方政府合作協調才能完成」的例子？",
+      o:[["空氣汙染",""],["宣布停班停課","那是課本舉的地方權限的例子。"],["外交","那是課本舉的中央權限的例子。"],["國防","那是課本舉的中央權限的例子。"]],
+      why:"例如：水土保持、空氣汙染或河川整治等。"},
+    {id:"e5", s:"s5", q:"有人說：「中央的政策，中央自己做就好，不需要地方政府。」依照課本，這個說法對嗎？",
+      o:[["不對，中央政府的各項政策需要地方政府的協力推動",""],["對，中央的權力比較大","權力大小不是重點。政策要有地方政府協力推動，才能送到民眾手上。"],["對，地方政府只管地方自治的事","地方行政機關也要執行上級政府委辦的事項。"],["不對，因為中央政府沒有行政權","中央有行政權。不對的原因是需要地方協力推動。"]],
+      why:"中央政府的各項政策，需要地方政府的協力推動。"},
+  ];
+  const KEY = "gov5_quiz_v1"; let ST = {};
+  try{ ST = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
+  const rec = id => ST[id] || (ST[id] = { n:0, ok:0, last:"" });
+  const isWrong = q => { const r = ST[q.id]; return r && (r.last === "no" || r.last === "guess"); };
+  const box = $("quiz"), ana = $("ana"), back = $("backBtn");
+  let round = [], idx = 0, okN = 0, misses = [];
+
+  // 跳回去看那一段，再跳回題目
+  function goSec(s, fromQuiz){
+    const el = $(s); el.scrollIntoView({ behavior:"smooth", block:"start" });
+    el.classList.add("flash"); setTimeout(()=> el.classList.remove("flash"), 2600);
+    back.hidden = !fromQuiz;
+  }
+  back.addEventListener("click", ()=>{ $("s6").scrollIntoView({ behavior:"smooth", block:"start" }); back.hidden = true; });
+  const jumpBtn = s => `<button class="chip jump" data-go="${s}" data-q="1">回去看 ${SEC[s]}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) goSec(b.dataset.go, !!b.dataset.q); });
+
+  function build(onlyWrong){
+    const pri = q => isWrong(q) ? 0 : !ST[q.id] || !ST[q.id].n ? 1 : 2;
+    const pool = shuf(Q.filter(q => !onlyWrong || isWrong(q))).sort((a,b) => pri(a)-pri(b));
+    const out = [], cnt = {};
+    // 每一段先各出一題，再平均補到 10 題，確保四段都考到
+    for(const cap of (onlyWrong ? [99] : [1,2,3,99]))
+      for(const q of pool){ if(out.length >= 10) break; if(out.includes(q) || (cnt[q.s]||0) >= cap) continue; cnt[q.s] = (cnt[q.s]||0)+1; out.push(q); }
+    return shuf(out);
+  }
+  function start(onlyWrong){
+    round = build(onlyWrong); idx = 0; okN = 0; misses = [];
+    if(!round.length){ box.innerHTML = `<p class="lead">錯題本是空的。先練一回吧。</p>`; return; }
+    show();
+  }
+  function finish(q, right, diag){
+    const guess = box.querySelector(".guess input").checked, r = rec(q.id);
+    r.n++; if(right) r.ok++; r.last = !right ? "no" : guess ? "guess" : "ok"; save();
+    pracCount++; if(right){ pracOk++; okN++; } if(r.last !== "ok") misses.push(q);
+    logEv({ type:"quiz", q:q.id, sec:q.s, ok:right, guess });
+    const fb = box.querySelector(".fb"); fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
+    let h = right ? (guess ? "<b>答對了。</b>不過你說是用猜的，我先把它放進錯題本，之後再考你一次。" : "<b>答對了。</b>") : "<b>這題沒答對。</b>";
+    if(!right && diag) h += `<p><span class="dx">你可能是這樣想的</span>${esc(diag)}</p>`;
+    h += `<p><span class="dx k">關鍵</span>${esc(q.why)}</p>`;
+    h += `<div class="ctrl">${right && !guess ? "" : jumpBtn(q.s)}<button class="chip on" id="nextQ">${idx+1 < round.length ? "下一題" : "看這一回的結果"}</button></div>`;
+    fb.innerHTML = h; box.querySelector(".guess").style.display = "none";
+    $("nextQ").addEventListener("click", ()=>{ idx++; idx < round.length ? show() : summary(); });
+    renderAna();
+  }
+  function show(){
+    const q = round[idx];
+    let h = `<div class="q"><div class="qhead"><span>第 ${idx+1} / ${round.length} 題</span><span class="tag">${SEC[q.s]}</span></div><p class="t">${esc(q.q)}</p>`;
+    h += `<label class="guess"><input type="checkbox"> 這題我不太確定，是用猜的</label>`;
+    h += q.seq ? `<div class="ans"></div><div class="pool"></div><button class="chip" id="resetO">重排</button>` : `<div class="opts"></div>`;
+    h += `<div class="fb" hidden></div></div>`;
+    box.innerHTML = h;
+    if(q.seq){
+      const ans = box.querySelector(".ans"), pool = box.querySelector(".pool"); let pick = [], done = false;
+      const paint = () => {
+        ans.innerHTML = pick.length ? pick.map((t,i) => `<span class="oc">${i+1}. ${t}</span>`).join("<i>→</i>") : `<span class="ph">照順序點下面的步驟</span>`;
+        [...pool.children].forEach(b => b.disabled = pick.includes(b.textContent));
+      };
+      shuf(q.seq).forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t;
+        b.addEventListener("click", ()=>{ if(done) return; pick.push(t); paint();
+          if(pick.length === q.seq.length){ done = true; $("resetO").style.display = "none";
+            const k = pick.findIndex((x,i) => x !== q.seq[i]), right = k < 0;
+            if(!right) ans.children[k*2].classList.add("no");
+            finish(q, right, right ? "" : (k === 0 ? `第一步應該是「${q.seq[0]}」。` : `「${q.seq[k-1]}」的下一步應該是「${q.seq[k]}」，不是「${pick[k]}」。`)); } });
+        pool.appendChild(b); });
+      $("resetO").addEventListener("click", ()=>{ if(!done){ pick = []; paint(); } }); paint();
+    } else {
+      const opts = box.querySelector(".opts"), order = shuf(q.o.map((_,i) => i)); let done = false;
+      order.forEach(i => { const b = document.createElement("button"); b.textContent = q.o[i][0]; b.dataset.i = i;
+        b.addEventListener("click", ()=>{ if(done) return; done = true; const right = i === 0;
+          b.classList.add(right ? "ok" : "no"); opts.querySelector('[data-i="0"]').classList.add("ok"); finish(q, right, q.o[i][1]); });
+        opts.appendChild(b); });
+    }
+  }
+  function summary(){
+    const bySec = {}; misses.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
+    let h = `<div class="q"><p class="t">這一回：${round.length} 題答對 ${okN} 題</p>`;
+    if(!misses.length) h += `<p>全部答對，而且都不是用猜的。很紮實。</p>`;
+    else {
+      h += `<p>下面這幾段再看一次，然後按「只練錯題」。</p>`;
+      for(const s in bySec) h += `<div class="miss"><b>${SEC[s]}</b>（${bySec[s].length} 題）${jumpBtn(s)}<ul>${bySec[s].map(q => `<li>${esc(q.q)}</li>`).join("")}</ul></div>`;
+    }
+    h += `<div class="ctrl"><button class="chip on" id="again">再練一回（錯的和沒做過的先出）</button>${misses.length ? `<button class="chip" id="onlyW">只練錯題</button>` : ""}</div></div>`;
+    box.innerHTML = h;
+    $("again").addEventListener("click", ()=> start(false));
+    if($("onlyW")) $("onlyW").addEventListener("click", ()=> start(true));
+    cloudSend({ type:"小測驗", detail:`第5章 地方政府 一回 ${round.length} 題；要再看：${Object.keys(bySec).map(s => SEC[s]).join("、") || "無"}`, score:`${okN}/${round.length}` });
+  }
+  function renderAna(){
+    const wrong = Q.filter(isWrong), seen = Q.filter(q => ST[q.id] && ST[q.id].n).length;
+    let h = `<p class="lead">題庫共 ${Q.length} 題，你做過 ${seen} 題。紀錄只存在這台裝置的瀏覽器。</p><div class="bars">`;
+    let weak = null, weakRate = 2;
+    for(const s in SEC){
+      let n = 0, ok = 0; Q.filter(q => q.s === s).forEach(q => { const r = ST[q.id]; if(r){ n += r.n; ok += r.ok; } });
+      const rate = n ? ok/n : 0; if(n >= 2 && rate < weakRate){ weakRate = rate; weak = s; }
+      h += `<div class="bar"><span class="nm">${SEC[s]}</span><span class="tr"><i style="width:${Math.round(rate*100)}%;background:${!n ? "#e5e7eb" : rate >= .8 ? "#16a34a" : rate >= .5 ? "#d97706" : "#dc2626"}"></i></span><span class="pc">${n ? `答對 ${ok}／${n}` : "還沒做"}</span></div>`;
+    }
+    h += `</div>`;
+    if(weak && weakRate < .8) h += `<div class="key">目前最需要再看的是 <b>${SEC[weak]}</b>。${jumpBtn(weak)}</div>`;
+    h += `<h3>錯題本（${wrong.length} 題）</h3>`;
+    if(!wrong.length) h += `<p style="color:var(--sub)">目前沒有錯題。答錯或用猜的題目會出現在這裡，之後答對就會移除。</p>`;
+    else h += `<ul class="wb">${wrong.map(q => `<li>${esc(q.q)} <span class="tag">${ST[q.id].last === "guess" ? "用猜的" : "答錯"}</span> ${jumpBtn(q.s)}</li>`).join("")}</ul><div class="ctrl"><button class="chip on" id="anaW">只練錯題（${Math.min(10, wrong.length)} 題）</button></div>`;
+    h += `<div class="ctrl"><button class="chip" id="clr">清除我的作答紀錄</button></div>`;
+    ana.innerHTML = h;
+    if($("anaW")) $("anaW").addEventListener("click", ()=>{ start(true); $("s6").scrollIntoView({ behavior:"smooth" }); });
+    $("clr").addEventListener("click", ()=>{ if(confirm("確定要清除這一課的作答紀錄和錯題本嗎？清掉就救不回來。")){ ST = {}; save(); renderAna(); } });
+  }
+  box.innerHTML = `<div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`;
+  $("go").addEventListener("click", start.bind(null, false));
+  renderAna();
+})();
+</script>
+</body>
+</html>
