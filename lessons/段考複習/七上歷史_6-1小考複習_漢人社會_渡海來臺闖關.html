@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七上歷史小考｜6-1 漢人社會：渡海來臺闖關</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f28);--ink:light-dark(#17262c,#eaf1f1);--sea:light-dark(#0f4356,#08303f);--land:#f3e6c8;--min:#e8923a;--hak:#6fae7c;--red:light-dark(#b92d1c,#ff8d78);--soft:light-dark(#f8ecd2,#17333f);--line:light-dark(#8fa3a8,#54727d);--ok:light-dark(#d9efdc,#1d4a34);--no:light-dark(#fbdcd5,#5a2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,5vw,60px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:980px;margin-inline:auto}
+h1,h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.2;margin-block:0 12px}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(26px,5vw,36px)}h3{font-size:19px;margin-block:28px 8px}
+p{margin-block:0 14px}
+button{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.soft{background:var(--soft)}
+.key{color:var(--red);font-weight:700}
+.go{background:#b92d1c;color:#fff;border-color:#b92d1c;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sup{background:light-dark(#fff3cd,#4a3a12);border:2px dashed light-dark(#b45309,#e0a84a);border-radius:10px;padding:14px 16px;margin-bottom:18px}
+.sup p:last-child{margin-bottom:0}.sup>b:first-child{color:light-dark(#8a4006,#ffc97a)}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);color:#fff;padding-top:24px}
+header p{margin-bottom:8px}
+#map{display:block;width:100%;height:auto}
+#map .r{cursor:pointer;stroke:#fff;stroke-width:2}
+#map .r.on{stroke:#b92d1c;stroke-width:6}
+#map text{font:700 30px "Noto Sans TC","PingFang TC",sans-serif;fill:#17262c;text-anchor:middle;pointer-events:none}
+#map .ar{fill:none;stroke:#fff;stroke-width:5;opacity:.6}
+#map .ar.on{stroke:#ffb35c;stroke-width:11;opacity:1}
+.tag{display:inline-block;padding:0 10px;border-radius:5px;color:#17262c;font-weight:700}
+#places button{background:transparent;color:#fff;border-color:#9fc0ca}
+#places button[aria-pressed=true]{background:#fff;color:#17262c;border-color:#fff}
+#info{margin-top:14px;min-height:112px}
+#info b{font-size:20px}
+</style>
+<header>
+<h1>渡海來臺闖關</h1>
+<p>清代的漢人從哪裡來？點地圖上的地名。<br>黃色虛線框是「老師補充」，課本沒有寫。</p>
+<p><span class="tag" style="background:var(--min)">閩南人</span> <span class="tag" style="background:var(--hak)">客家人</span></p>
+<svg id="map" viewBox="36 50 756 470" role="img" aria-label="福建、廣東與臺灣的移民示意圖，下方按鈕可選地名"></svg>
+<div class="row" id="places"></div>
+<div id="info" aria-live="polite"></div>
+</header>
+
+<section id="s1">
+<h2>① 移民從哪裡來</h2>
+<p>福建、廣東人口太多，謀生不易，所以往外找活路。</p>
+<p>來臺人數最多的是<span class="key">福建（閩）的閩南人</span>，又以泉州、漳州最多。其次是<span class="key">廣東（粵）的客家人</span>。</p>
+<p>地圖上的陷阱：汀州在福建，卻是客家人的家鄉。潮州在廣東，沿海卻住著閩南人。</p>
+<div class="sup"><b>老師補充：來臺後住在哪裡</b><p>這是大致情況，不是每個人都這樣。</p>
+<svg viewBox="0 0 360 170" style="display:block;width:100%;max-width:560px" role="img" aria-label="由海到山：泉州人住沿海平原，漳州人住內陸平原，客家人住丘陵">
+<rect width="360" height="170" rx="10" fill="#cfe6ec"/><path d="M0 128H52V170H0z" fill="#0f4356"/><path d="M50 122L142 116V170H50z" fill="#f3c08c"/><path d="M142 116L236 106V170H142z" fill="#e8923a"/><path d="M236 106Q262 62 286 82Q312 34 360 52V170H236z" fill="#6fae7c"/>
+<g font-size="15" font-weight="700" fill="#17262c" text-anchor="middle"><text x="26" y="154" fill="#fff">海</text><text x="96" y="104">泉州人</text><text x="96" y="152">沿海平原</text><text x="189" y="94">漳州人</text><text x="189" y="152">內陸平原</text><text x="262" y="42">客家人</text><text x="298" y="142">丘陵</text></g></svg></div>
+</section>
+
+<style>
+#trip{background:var(--sea);color:#fff}
+#trip ol{padding-left:1.3em;margin-block:0 18px}#trip li{margin-bottom:8px}#trip b{color:#ffc27a}
+#crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;max-width:560px;margin:18px auto 14px 0;text-align:center;font-size:15px}
+#crew svg{display:block;width:100%;height:64px;transition:transform .5s,opacity .5s}
+#crew .死 svg{transform:translateY(12px) rotate(70deg);opacity:.35}
+#crew .留 svg{color:#ffb35c}#crew .回 svg{color:#a9d8b2;transform:scaleX(-1)}
+</style>
+<section id="trip"><span id="s2"></span>
+<h2>② 偷渡黑水溝</h2>
+<ol>
+<li>清廷頒布<b>渡臺禁令</b>，管制人民來臺。</li>
+<li>很多人找仲介帶路偷渡，帶路的人叫<b>客頭</b>。</li>
+<li>要橫越臺灣海峽部分水域。那裡海流湍急、常有船難，所以叫<b>黑水溝</b>。</li>
+</ol>
+<p>這十個人上船了。猜猜最後幾個人能留在臺灣？</p>
+<button class="go" id="sail">開船</button>
+<div id="crew"></div>
+<p id="fate" aria-live="polite"></p>
+</section>
+
+<style>
+#chain{display:grid;gap:8px;margin-bottom:12px}
+#chain button{text-align:left;display:flex;gap:12px;align-items:center}
+#chain button i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700}
+#chain .ok{background:var(--ok)}#chain .no{background:var(--no)}
+</style>
+<section class="soft" id="s3">
+<h2>③ 為什麼「有唐山公、無唐山媽」</h2>
+<p><span class="key">唐山</span>是早期福建、廣東移民對中國大陸原鄉的通稱。</p>
+<p>請照先後順序，依序點這四張卡。</p>
+<div id="chain"></div>
+<p id="chainMsg" aria-live="polite"></p>
+</section>
+
+<style>
+.qs{display:grid;gap:14px}
+.q{background:var(--soft);border-radius:10px;padding:16px}.soft .q{background:var(--bg)}
+.q p{margin-bottom:10px;font-weight:700}
+.q .why{font-weight:400;margin:10px 0 0}
+.q .ok{background:var(--ok);border-color:#3f8a55;opacity:1}.q .no{background:var(--no);border-color:#c8432f;opacity:1}
+.q button:disabled{color:var(--ink);cursor:default}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:20px}
+.two>div{padding:18px;border-radius:10px;color:#17262c}.two h3{margin:0 0 6px;font-size:22px}.two p{margin:0}
+</style>
+<section id="s4">
+<h2>④ 分類械鬥：一群人打一群人</h2>
+<p>移民因語言或祖籍不同，容易有隔閡。</p>
+<p>搶<span class="key">田地、水源、商業利益</span>時，就找自己人一起打架。「自己人」有三種：同祖籍、同姓氏、同職業。</p>
+<p>最常見的是<span class="key">閩、粵械鬥</span>和<span class="key">漳、泉械鬥</span>，都是祖籍不同。</p>
+<div class="sup"><b>老師補充：</b><b>羅漢腳</b>很多，造成治安問題，也是械鬥的一個原因。</div>
+<h3>他們是照什麼分邊的？</h3>
+<p>以下是舉例的情境。</p>
+<div class="qs" id="fight"></div>
+<h3>械鬥留下的痕跡</h3>
+<p><b>隘門</b>：械鬥時防禦用的門，例如彰化鹿港的隘門。</p>
+<p><b>同歸所</b>：安置死者遺骸的地方，例如芝山岩同歸所。清代臺灣「羅漢腳」（沒有家的單身漢）很多，常因械鬥喪生。</p>
+</section>
+
+<section class="soft" id="s5">
+<h2>⑤ 諺語在說哪件事</h2>
+<p>這是課本 153 頁的練習題。</p>
+<div class="qs" id="saying"></div>
+</section>
+
+<section id="s6">
+<h2>⑥ 移民把神明也帶來了</h2>
+<div class="two">
+<div style="background:#f3c08c"><h3>家鄉的神</h3><p>泉州人：清水祖師<br>漳州人：開漳聖王<br>潮州人：三山國王</p></div>
+<div style="background:#b5d9bc"><h3>大家都拜的神</h3><p>媽祖、王爺、土地公<br>不分祖籍，是漢人移民的共同信仰。</p></div>
+</div>
+<p><span class="key">有應公</span>祭祀的是無主孤魂。廟很多，代表當時生存艱辛，民變和械鬥頻繁。</p>
+<div class="sup"><b>老師補充：神明原本是誰</b>
+<p><b>清水祖師</b>：陳昭應，北宋的僧人。<br><b>開漳聖王</b>：陳元光，唐代開發漳州的將領。<br><b>三山國王</b>：巾山、明山、獨山的山神。民間還有其他說法。</p>
+<p>泉州人也拜<b>保生大帝</b>吳夲（音同「滔」）。他和清水祖師是兩位不同的神。</p>
+<p>關公、天公也是不分祖籍的神。</p></div>
+<h3>這是誰拜的？</h3>
+<div class="qs" id="god"></div>
+</section>
+
+<section class="soft" id="s7">
+<h2>⑦ 唐山祖和開臺祖</h2>
+<div class="two">
+<div style="background:#f3c08c"><h3>唐山祖</h3><p>時間：移民初期<br>拜誰：原鄉的同姓祖先<br>成員：同姓，<b>未必有血緣</b></p></div>
+<div style="background:#b5d9bc"><h3>開臺祖</h3><p>時間：後代子孫變多以後<br>拜誰：來臺開墾的祖先<br>成員：同姓，<b>有血緣關係</b></p></div>
+</div>
+<div class="qs" id="clan"></div>
+</section>
+
+<style>
+.lead{margin-bottom:12px}.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip.on{background:#b92d1c;color:#fff;border-color:#b92d1c;font-weight:700}
+#quiz .q p{font-weight:400}#quiz .q p.t{font-weight:700;font-size:18px}
+.qhead{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:15px}
+.opts{display:grid;gap:8px}.opts button{text-align:left}
+.guess{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px;cursor:pointer}.guess input{width:20px;height:20px;flex:none}
+.fb{margin-top:12px}.dx{display:block;font-weight:700;color:var(--red)}
+.miss{margin-top:12px}.miss ul,.wb{padding-left:1.2em}.wb li{margin-bottom:10px}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.bar .tr{grid-column:1/-1;grid-row:2;height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%}
+.wk{margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:10px}
+#backBtn{position:fixed;right:16px;bottom:16px;z-index:9;background:#b92d1c;color:#fff;border-color:#fff;max-width:none}#backBtn[hidden]{display:none}
+</style>
+<section class="soft" id="s8" style="background:var(--bg)">
+<h2>⑧ 考考你</h2>
+<p>一回 10 題，每一段至少出一題。答錯會告訴你可能哪裡想錯。</p>
+<p>不確定就勾「用猜的」。猜對也會進錯題本，之後再考一次。</p>
+<div id="quiz"></div>
+</section>
+<section class="soft" id="s9">
+<h2>⑨ 我的弱點和錯題本</h2>
+<div id="ana"></div>
+</section>
+<button id="backBtn" hidden>回到題目</button>
+<footer><p>依七年級社會課本 6-1（p.152～154）的一到四節編寫，不含「文教的發展」與「開港後的西方文化」。地圖為簡化示意，邊界不精確。標示「老師補充」的內容課本沒有寫。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* 地圖：經緯度簡化 */
+const P=s=>s.split(' ').map(p=>{const[a,b]=p.split(',');return[((a-113.5)*91).toFixed(0),((27-b)*100).toFixed(0)]}).join(' ');
+const regs=[
+['惠州','h','114.1,22.55 114.6,22.7 115,22.7 115.4,22.75 116,22.85 115.95,23.1 116.1,23.7 115.7,23.8 115.5,24.2 115,24.4 114.6,24 114.2,23.6'],
+['嘉應','h','115.5,24.2 115.5,24.8 116,24.9 116.4,24.85 116.9,24.7 116.9,24.3 116.5,24 116.1,23.7 115.7,23.8'],
+['潮州','h','116.1,23.7 116.5,24 116.9,24.3 117,23.85 116.7,23.7 116.3,23.3 115.95,23.1'],
+['潮州','m','116,22.85 116.5,22.95 116.75,23.3 117,23.6 117,23.85 116.7,23.7 116.3,23.3 115.95,23.1'],
+['汀州','h','116,24.9 116.4,24.85 116.9,24.7 117.1,24.85 116.95,25.3 117.2,25.9 117,26.4 116.5,26.4 116.3,25.9 115.95,25.4'],
+['','m','117.1,24.85 117.6,25 117.9,25.2 118.2,25.4 117.9,25.7 117.4,25.65 117.1,25.65 116.95,25.3'],
+['漳州','m','117,23.6 117.3,23.65 117.5,23.75 117.9,24.05 118.1,24.3 118.05,24.5 118,24.85 117.9,25.2 117.6,25 117.1,24.85 116.9,24.7 116.9,24.3 117,23.85'],
+['泉州','m','118.05,24.5 118.25,24.6 118.6,24.55 118.75,24.85 118.95,24.9 119,25.1 118.7,25.3 118.2,25.4 117.9,25.2 118,24.85']];
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" ${a}>${t}</text>`,W='style="fill:#fff"';
+const tw='121.55,25.3 122,25 121.85,24.8 121.85,24.5 121.6,24 121.4,23.3 121.15,22.75 120.9,22.35 120.85,21.9 120.7,21.95 120.6,22.3 120.3,22.55 120.1,23 120.05,23.4 120.15,23.7 120.4,24.1 120.65,24.5 120.95,24.85 121.1,25.1 121.4,25.2';
+$('map').innerHTML=`<defs><marker id="hd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<polygon fill="#f3e6c8" points="${P('113,22.3 114.1,22.55 114.6,22.7 115,22.7 115.4,22.75 116,22.85 116.5,22.95 116.75,23.3 117,23.6 117.3,23.65 117.5,23.75 117.9,24.05 118.1,24.3 118.05,24.5 118.25,24.6 118.6,24.55 118.75,24.85 118.95,24.9 119.2,25.15 119.5,25.25 119.6,25.6 119.7,26.1 120,26.7 113,26.7')}"/>
+${regs.map(([n,k,p])=>`<polygon class="${n?'r':''}" data-n="${n}" fill="${k=='m'?'#e8923a':'#6fae7c'}" points="${P(p)}"/>`).join('')}
+<polyline points="${P('116.5,26.6 116.5,26.4 116.3,25.9 115.95,25.4 116,24.9 116.4,24.85 116.9,24.7 116.9,24.3 117,23.85 117,23.6')}" fill="none" stroke="#7a1c10" stroke-width="4" stroke-dasharray="10 7"/>
+<polygon fill="#f3e6c8" points="${P(tw)}"/>
+<path class="ar" data-a="泉州" d="M488 226Q560 268 612 288" marker-end="url(#hd)"/><path class="ar" data-a="漳州" d="M424 290Q510 334 586 342" marker-end="url(#hd)"/><path class="ar" data-a="潮州" d="M322 366Q450 412 578 402" marker-end="url(#hd)"/>
+${T(450,215,'泉州')+T(364,275,'漳州')+T(287,150,'汀州')+T(237,270,'嘉應')+T(268,358,'潮州')+T(146,376,'惠州')+T(450,98,'福建省')+T(100,215,'廣東省')+T(470,470,'黑水溝',W)+T(676,360,'臺灣')}
+${[[630,295],[599,400],[719,185]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#17262c" stroke-width="3"/>`).join('')}
+${T(674,306,'鹿港')+T(656,411,'鹿耳門')+T(656,180,'八里坌',W)}`;
+const info={
+泉州:['福建','閩南人','移民人數很多的地方。信奉清水祖師。'],
+漳州:['福建','閩南人','移民人數很多的地方。信奉開漳聖王。'],
+潮州:['廣東','沿海是閩南人，內陸是客家人','信奉三山國王。'],
+汀州:['福建','客家人','容易考錯：在福建，但不是閩南人。'],
+嘉應:['廣東','客家人','廣東客家人的家鄉之一。'],
+惠州:['廣東','大多是客家人','廣東客家人的家鄉之一。']};
+$('places').innerHTML=Object.keys(info).map(n=>`<button data-n="${n}">${n}</button>`).join('');
+const pick=n=>{const i=info[n];if(!i)return;
+$('info').innerHTML=`<b>${n}</b>（${i[0]}省）<br>${i[1]}<br>${i[2]}`;
+document.querySelectorAll('#places button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));
+document.querySelectorAll('#map .r').forEach(e=>e.classList.toggle('on',e.dataset.n==n));
+document.querySelectorAll('#map .ar').forEach(e=>e.classList.toggle('on',e.dataset.a==n))};
+$('map').onclick=$('places').onclick=e=>pick(e.target.dataset.n);
+pick('泉州');
+
+/* 渡海 */
+const man='<svg viewBox="0 0 40 64" fill="currentColor" aria-hidden="true"><path d="M6 14L20 3L34 14z"/><circle cx="20" cy="18" r="7"/><path d="M10 28Q20 23 30 28L33 45H27L26 62H21V47H19V62H14L13 45H7z"/></svg>';
+const fate=['死','留','死','死','回','死','留','死','死','留'];let sailed=false;
+const crew=()=>{$('crew').innerHTML=fate.map(f=>`<div>${man}<span>${sailed?{死:'喪命',留:'留下',回:'回頭'}[f]:'？'}</span></div>`).join('');
+if(sailed)requestAnimationFrame(()=>[...$('crew').children].forEach((d,i)=>d.className=fate[i]));
+$('sail').textContent=sailed?'再看一次':'開船';
+$('fate').textContent=sailed?'只有 3 個人留下。這就是諺語「六死三留一回頭」：十人裡六人喪命、三人留下、一人回去。它形容渡海很危險，不是精確統計。':''};
+$('sail').onclick=()=>{sailed=!sailed;crew()};crew();
+
+/* 因果排序 */
+const steps=['渡臺禁令管制，偷渡來的多半是男性','臺灣男多女少，性別比例懸殊','清廷禁止漢人與原住民通婚，仍擋不住','出現「有唐山公、無唐山媽」的俗諺'],ord=[2,0,3,1];let at=0;
+const chain=bad=>{$('chain').innerHTML=ord.map(i=>`<button data-i="${i}" class="${i<at?'ok':i===bad?'no':''}"><i>${i<at?i+1:''}</i><span>${steps[i]}</span></button>`).join('');
+$('chainMsg').textContent=at==4?'答對了。意思是：祖先裡，爸爸這邊來自唐山，媽媽這邊常是臺灣的原住民。':bad!=null?'還沒輪到這張。想想看，要先發生什麼事？':''};
+$('chain').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i<at)return;if(i==at){at++;chain()}else chain(i)};chain();
+
+/* 題目：[題目, 選項, 正解, 解釋] */
+const F=['祖籍','姓氏','職業'],S=['渡臺艱辛','男女懸殊','械鬥頻繁'],G=['泉州人','漳州人','潮州人','大家都拜'],C=['唐山祖','開臺祖'];
+const Q={
+fight:[
+['漳州人和泉州人搶水源',F,0,'漳州、泉州是不同的祖籍。'],
+['姓陳的和姓林的搶田地',F,1,'同姓的人站同一邊。'],
+['兩群碼頭工人搶生意',F,2,'靠工作結成一群。'],
+['閩南人和廣東客家人打起來',F,0,'這就是閩、粵械鬥，也是祖籍不同。']],
+saying:[
+['甲、六死三留一回頭',S,0,'十個人渡海，只有三個留下。'],
+['乙、仙拚仙，拚死猴齊天',S,2,'兩邊互相拚鬥，連旁人也遭殃。'],
+['丙、一个某較好三个天公祖',S,1,'「某」是妻子。娶到一個老婆，比拜三個天公還好，可見女性很少。'],
+['丁、輸人不輸陣，輸陣歹看面',S,2,'「陣」是自己這一群人。整群輸了很沒面子。'],
+['戊、唐山過臺灣，心肝結歸丸',S,0,'離鄉渡海很害怕，心都糾成一團。']],
+god:[
+['三山國王',G,2,'潮州人的家鄉神。'],
+['媽祖',G,3,'不分祖籍，大家都拜。'],
+['開漳聖王',G,1,'名字裡就有「漳」。'],
+['清水祖師',G,0,'「泉」是泉水，「清水」也是水，這樣記。'],
+['土地公',G,3,'不分祖籍，大家都拜。']],
+clan:[
+['剛來臺灣，找同姓的人一起拜原鄉祖先，彼此不一定是親戚',C,0,'關鍵字：初期、原鄉、未必有血緣。'],
+['傳了好幾代，親戚一起拜第一位來臺的祖先',C,1,'關鍵字：後代增加、有血緣、來臺祖先。']]};
+const KEY='hist61_practice_v1';let ans={};try{ans=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const all=Object.entries(Q).flatMap(([g,a])=>a.map((q,i)=>[g+i,q]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch{}};
+const card=(k,[q,o,a,w])=>{const c=ans[k],d=c!=null;return`<div class="q" id="${k}"><p>${q}</p><div class="row">${o.map((t,i)=>`<button data-k="${k}" data-i="${i}" ${d?'disabled':''} class="${d&&i==a?'ok':d&&i==c?'no':''}">${d&&i==a?'✓ ':d&&i==c?'✗ ':''}${t}</button>`).join('')}</div>${d?`<div class="why" role="status">${c==a?'答對了。':'答案是「'+o[a]+'」。'}${w}</div>`:''}</div>`};
+const draw=()=>{for(const g in Q)$(g).innerHTML=Q[g].map((q,i)=>card(g+i,q)).join('')};
+for(const g in Q)$(g).onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;ans[k]=+b.dataset.i;save();$(k).outerHTML=card(k,all.find(x=>x[0]==k)[1])};
+draw();
+}
+</script>
+<script>
+// ===== 學習紀錄（存在此瀏覽器的 localStorage，供「學習紀錄」頁面讀取）=====
+const LOG_KEY = "study_log_v1", CH = "歷史 6-1 漢人社會";
+function logEv(ev){
+  try{
+    const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    a.push(Object.assign({ t: Date.now(), ch: CH }, ev));
+    localStorage.setItem(LOG_KEY, JSON.stringify(a));
+  }catch(e){}
+}
+// 上傳網址不寫在教材裡；家長在「學習紀錄」頁設定一次，存於此瀏覽器。
+let CLOUD_URL = "";
+try{ CLOUD_URL = localStorage.getItem("cloud_url_v1") || ""; }catch(e){}
+function cloudSend(row){
+  if(!CLOUD_URL) return;
+  const body = JSON.stringify(Object.assign({ ch: CH }, row));
+  try{ navigator.sendBeacon(CLOUD_URL, new Blob([body], { type: "text/plain" })); }
+  catch(e){ try{ fetch(CLOUD_URL, { method: "POST", mode: "no-cors", body }); }catch(_){} }
+}
+let studySec = 0, pracCount = 0, pracOk = 0;
+(function(){
+  const vid = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  logEv({ type: "visit", vid, min: 0 });
+  setInterval(()=>{
+    if(document.visibilityState !== "visible") return;
+    studySec += 30;
+    try{
+      const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      const v = a.find(e => e.vid === vid);
+      if(v){ v.min = Math.round(studySec / 6) / 10; localStorage.setItem(LOG_KEY, JSON.stringify(a)); }
+    }catch(e){}
+  }, 30000);
+})();
+window.addEventListener("pagehide", ()=>{
+  const min = Math.round(studySec / 6) / 10;
+  if(min < 0.5 && pracCount === 0) return;
+  cloudSend({ type: "念書時段", detail: `停留 ${min} 分鐘、練習 ${pracCount} 題、答對 ${pracOk} 題`, score: "" });
+  studySec = 0; pracCount = 0; pracOk = 0;
+});
+
+(function(){
+const $=id=>document.getElementById(id);
+const SEC={s1:"① 移民從哪裡來",s2:"② 偷渡黑水溝",s3:"③ 有唐山公、無唐山媽",s4:"④ 分類械鬥",s5:"⑤ 諺語",s6:"⑥ 宗教信仰",s7:"⑦ 唐山祖和開臺祖"};
+const Q=[
+{id:"a1",s:"s1",q:"清代來臺的漢人，哪一群最多？",o:[["福建的閩南人",""],["廣東的客家人","他們是第二多，不是最多。"],["福建的客家人","汀州確實有客家人，但人數不是最多。"]],why:"最多的是福建閩南人，其次是廣東客家人。"},
+{id:"a2",s:"s1",q:"福建移民之中，又以哪兩地的人居多？",o:[["泉州、漳州",""],["汀州、潮州","汀州是客家人的家鄉，潮州在廣東。"],["福州、惠州","惠州在廣東，福州也不是主要來源。"]],why:"課本寫泉州、漳州兩地居多。"},
+{id:"a3",s:"s1",q:"有人說：「從福建來的一定是閩南人。」看地圖，哪個地方可以反駁他？",o:[["汀州",""],["漳州","漳州在福建，但住的就是閩南人。"],["嘉應","嘉應住客家人，但它在廣東，不在福建。"]],why:"汀州在福建，地圖上卻是客家人的顏色。"},
+{id:"a4",s:"s1",q:"福建、廣東的人為什麼想往外地發展？",o:[["人口過多，謀生不易",""],["清廷鼓勵人民來臺開墾","相反，當時有渡臺禁令。"],["臺灣已經有很多工廠","那時的移民是來開墾土地。"]],why:"為了生存才冒險離開家鄉。"},
+{id:"b1",s:"s2",q:"阿土想去臺灣，付錢請人帶路偷渡。帶路的人叫什麼？",o:[["客頭",""],["客家人","兩個都有「客」字，但客頭是仲介，和客家人無關。"],["羅漢腳","羅漢腳是沒有家的單身漢。"]],why:"帶路偷渡的仲介叫「客頭」。"},
+{id:"b2",s:"s2",q:"為什麼有一段海叫「黑水溝」？",o:[["海流湍急，容易發生船難",""],["海水被工廠污染了","當時沒有工業污染，這名字是形容危險。"],["它是一條人工挖的水溝","它是臺灣海峽的部分水域。"]],why:"黑水溝是臺灣海峽部分水域，海流湍急、常有船難。"},
+{id:"b3",s:"s2",q:"渡臺需要請客頭帶路，最主要的原因是什麼？",o:[["有渡臺禁令，只好偷渡",""],["移民不認識字","關鍵是官方有限制，不是識字問題。"],["客頭在臺灣有土地要賣","課本說的是帶路偷渡的仲介。"]],why:"渡臺禁令的管制，讓許多人選擇透過仲介偷渡。"},
+{id:"c1",s:"s3",q:"「有唐山公、無唐山媽」反映了什麼？",o:[["來臺移民男多女少",""],["移民只祭拜男性祖先","這句話在說通婚，不是祭拜規矩。"],["女性都搬回唐山了","女性本來就很少來，不是來了又回去。"]],why:"女性移民少，漢人男子常和原住民女子通婚。"},
+{id:"c2",s:"s3",q:"移民口中的「唐山」是指哪裡？",o:[["中國大陸的原鄉",""],["臺灣的一座山","名字有「山」，但它不是山。"],["唐朝的首都","和唐朝首都無關，是移民對原鄉的通稱。"]],why:"唐山是早期福建、廣東移民對中國大陸原鄉的通稱。"},
+{id:"c3",s:"s3",q:"清廷禁止漢人和原住民通婚，結果怎麼樣？",o:[["還是擋不住，仍有人通婚",""],["從此沒有人通婚","有禁令不代表人人遵守，「無唐山媽」就是證據。"],["漢人女性因此大量來臺","課本沒有這個結果，當時仍是男多女少。"]],why:"儘管有禁令，仍無法阻止漢人男子與原住民女子通婚。"},
+{id:"d1",s:"s4",q:"甲村祖先來自漳州，乙村來自泉州。兩村為了水源打起來。這是照什麼分邊？",o:[["祖籍",""],["姓氏","題目講的是祖先來自哪裡，沒有提到姓什麼。"],["職業","搶水是原因，不是分邊的標準。"]],why:"漳、泉是不同的祖籍，這叫漳、泉械鬥。"},
+{id:"d2",s:"s4",q:"碼頭上兩群搬貨工人，為了搶生意打起來。這是照什麼分邊？",o:[["職業",""],["祖籍","題目沒有說他們來自哪裡。"],["姓氏","題目沒有說他們姓什麼。"]],why:"同一種工作的人聚在一起，就是照職業分。"},
+{id:"d3",s:"s4",q:"下面哪一個「不是」課本說的械鬥原因？",o:[["爭奪考試名額",""],["爭奪田地","這是課本列的原因。"],["爭奪水源","這是課本列的原因。"]],why:"課本列的是田地、水源、商業利益。"},
+{id:"d4",s:"s4",q:"在鹿港老街看到一座「隘門」。它當時有什麼用？",o:[["械鬥時防禦",""],["祭拜無主孤魂","那是有應公廟，或安置遺骸的地方。"],["向商人收稅","它是用來保護街坊的門。"]],why:"隘門是械鬥時防禦的重要設施。"},
+{id:"e1",s:"s5",q:"「唐山過臺灣，心肝結歸丸」在說什麼心情？",o:[["離鄉渡海，擔心害怕",""],["到臺灣賺大錢，很開心","「結歸丸」是糾結成一團，不是開心。"],["和鄰村打架，很生氣","這句的重點是「過臺灣」，也就是渡海。"]],why:"心糾結成一團，反映移民渡臺的艱辛。"},
+{id:"e2",s:"s5",q:"哪一句諺語反映「男多女少」？",o:[["一个某較好三个天公祖",""],["輸人不輸陣，輸陣歹看面","這句講成群對抗，反映械鬥。"],["六死三留一回頭","這句講渡海危險。"]],why:"「某」是妻子。妻子這麼珍貴，可見女性很少。"},
+{id:"f1",s:"s6",q:"某個老聚落的大廟主祀開漳聖王。最早來開墾的人可能來自哪裡？",o:[["漳州",""],["泉州","泉州人多供奉清水祖師。"],["潮州","潮州人多供奉三山國王。"]],why:"移民會把家鄉的神帶來，漳州人多供奉開漳聖王。"},
+{id:"f2",s:"s6",q:"哪一位神明「不能」用來判斷移民的祖籍？",o:[["媽祖",""],["三山國王","三山國王多由潮州人供奉，可以當線索。"],["清水祖師","清水祖師多由泉州人供奉，可以當線索。"]],why:"媽祖是漢人移民的共同信仰，不分祖籍。"},
+{id:"f3",s:"s6",q:"清代臺灣到處都有「有應公」廟，反映什麼？",o:[["生存艱辛，民變和械鬥頻繁",""],["農作物年年豐收","有應公祭祀的是無主孤魂，和豐收無關。"],["移民都來自同一個地方","有應公不是某個地方的家鄉神。"]],why:"很多人死後沒有人祭拜，所以立廟祭祀。"},
+{id:"g1",s:"s7",q:"一群姓林的人剛來臺灣，彼此不是親戚，一起祭拜原鄉的林姓祖先。這叫什麼？",o:[["唐山祖",""],["開臺祖","開臺祖拜的是來臺的祖先，成員有血緣關係。"],["有應公","有應公是無主孤魂，不是祖先。"]],why:"初期移民、拜原鄉祖先、未必有血緣，就是唐山祖。"},
+{id:"g2",s:"s7",q:"唐山祖和開臺祖，哪一點是「一樣」的？",o:[["成員都是同姓",""],["成員都一定有血緣","只有開臺祖一定有血緣，唐山祖未必有。"],["都是拜第一位來臺的祖先","只有開臺祖拜來臺祖先，唐山祖拜原鄉祖先。"]],why:"兩種都是同姓。差別在血緣，還有拜的是誰。"},
+{id:"g3",s:"s7",q:"為什麼後來才出現拜「開臺祖」的組織？",o:[["後代子孫愈來愈多",""],["清廷規定要拜開臺祖","課本沒有說這是官方規定。"],["移民忘了原鄉在哪裡","原因是在臺灣的家族人數增加了。"]],why:"後代增加，有血緣的同姓族人才開始祭祀開臺祖先。"}
+];
+  const KEY = "hist61_quiz_v1"; let ST = {};
+  try{ ST = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
+  const rec = id => ST[id] || (ST[id] = { n:0, ok:0, last:"" });
+  const isWrong = q => { const r = ST[q.id]; return r && (r.last === "no" || r.last === "guess"); };
+  const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  const box = $("quiz"), ana = $("ana"), back = $("backBtn");
+  let round = [], idx = 0, okN = 0, misses = [];
+
+  // 跳回去看那一段，再跳回題目
+  function goSec(s){
+    const el = $(s); el.scrollIntoView({ behavior:"smooth", block:"start" });
+    el.classList.add("flash"); setTimeout(()=> el.classList.remove("flash"), 2600); back.hidden = false;
+  }
+  back.addEventListener("click", ()=>{ $("s8").scrollIntoView({ behavior:"smooth", block:"start" }); back.hidden = true; });
+  const jumpBtn = s => `<button class="chip jump" data-go="${s}">回去看 ${SEC[s]}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) goSec(b.dataset.go); });
+
+  function build(onlyWrong){
+    const pri = q => isWrong(q) ? 0 : !ST[q.id] || !ST[q.id].n ? 1 : 2;
+    const pool = shuf(Q.filter(q => !onlyWrong || isWrong(q))).sort((a,b) => pri(a)-pri(b));
+    const out = [], cnt = {};
+    // 每一段先各出一題，再補到 10 題，確保每段都考到
+    for(const cap of (onlyWrong ? [99] : [1,2,99]))
+      for(const q of pool){ if(out.length >= 10) break; if(out.includes(q) || (cnt[q.s]||0) >= cap) continue; cnt[q.s] = (cnt[q.s]||0)+1; out.push(q); }
+    return shuf(out);
+  }
+  function start(onlyWrong){
+    round = build(onlyWrong); idx = 0; okN = 0; misses = [];
+    if(!round.length){ box.innerHTML = `<p class="lead">錯題本是空的。先練一回吧。</p><div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`; $("go").addEventListener("click", ()=> start(false)); return; }
+    show();
+  }
+  function finish(q, right, diag){
+    const guess = box.querySelector(".guess input").checked, r = rec(q.id);
+    r.n++; if(right) r.ok++; r.last = !right ? "no" : guess ? "guess" : "ok"; save();
+    pracCount++; if(right){ pracOk++; okN++; } if(r.last !== "ok") misses.push(q);
+    logEv({ type:"quiz", q:q.id, sec:q.s, ok:right, guess });
+    const fb = box.querySelector(".fb"); fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
+    let h = right ? (guess ? "<b>答對了。</b>不過你說是用猜的，我先把它放進錯題本，之後再考你一次。" : "<b>答對了。</b>") : "<b>這題沒答對。</b>";
+    if(!right && diag) h += `<p><span class="dx">你可能是這樣想的</span>${esc(diag)}</p>`;
+    h += `<p><span class="dx k">關鍵</span>${esc(q.why)}</p>`;
+    h += `<div class="ctrl">${right && !guess ? "" : jumpBtn(q.s)}<button class="chip on" id="nextQ">${idx+1 < round.length ? "下一題" : "看這一回的結果"}</button></div>`;
+    fb.innerHTML = h; box.querySelector(".guess").style.display = "none";
+    $("nextQ").addEventListener("click", ()=>{ idx++; idx < round.length ? show() : summary(); });
+    renderAna();
+  }
+  function show(){
+    const q = round[idx];
+    let h = `<div class="q"><div class="qhead"><span>第 ${idx+1} / ${round.length} 題</span><span class="tag">${SEC[q.s]}</span></div><p class="t">${esc(q.q)}</p>`;
+    h += `<label class="guess"><input type="checkbox"> 這題我不太確定，是用猜的</label>`;
+    h += q.seq ? `<div class="ans"></div><div class="pool"></div><button class="chip" id="resetO">重排</button>` : `<div class="opts"></div>`;
+    h += `<div class="fb" hidden></div></div>`;
+    box.innerHTML = h;
+    if(q.seq){
+      const ans = box.querySelector(".ans"), pool = box.querySelector(".pool"); let pick = [], done = false;
+      const paint = () => {
+        ans.innerHTML = pick.length ? pick.map((t,i) => `<span class="oc">${i+1}. ${t}</span>`).join("<i>→</i>") : `<span class="ph">照順序點下面的事件</span>`;
+        [...pool.children].forEach(b => b.disabled = pick.includes(b.textContent));
+      };
+      shuf(q.seq).forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t;
+        b.addEventListener("click", ()=>{ if(done) return; pick.push(t); paint();
+          if(pick.length === q.seq.length){ done = true; $("resetO").style.display = "none";
+            const k = pick.findIndex((x,i) => x !== q.seq[i]), right = k < 0;
+            if(!right) ans.children[k*2].classList.add("no");
+            finish(q, right, right ? "" : (k === 0 ? `最早的應該是「${q.seq[0]}」。` : `「${q.seq[k-1]}」的下一件應該是「${q.seq[k]}」，不是「${pick[k]}」。`)); } });
+        pool.appendChild(b); });
+      $("resetO").addEventListener("click", ()=>{ if(!done){ pick = []; paint(); } }); paint();
+    } else {
+      const opts = box.querySelector(".opts"), order = shuf(q.o.map((_,i) => i)); let done = false;
+      order.forEach(i => { const b = document.createElement("button"); b.textContent = q.o[i][0]; b.dataset.i = i;
+        b.addEventListener("click", ()=>{ if(done) return; done = true; const right = i === 0;
+          b.classList.add(right ? "ok" : "no"); opts.querySelector('[data-i="0"]').classList.add("ok"); finish(q, right, q.o[i][1]); });
+        opts.appendChild(b); });
+    }
+  }
+  function summary(){
+    const bySec = {}; misses.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
+    let h = `<div class="q"><p class="t">這一回：${round.length} 題答對 ${okN} 題</p>`;
+    if(!misses.length) h += `<p>全部答對，而且都不是用猜的。很紮實。</p>`;
+    else {
+      h += `<p>下面這幾段再看一次，然後按「只練錯題」。</p>`;
+      for(const s in bySec) h += `<div class="miss"><b>${SEC[s]}</b>（${bySec[s].length} 題）${jumpBtn(s)}<ul>${bySec[s].map(q => `<li>${esc(q.q)}</li>`).join("")}</ul></div>`;
+    }
+    h += `<div class="ctrl"><button class="chip on" id="again">再練一回（錯的和沒做過的先出）</button>${misses.length ? `<button class="chip" id="onlyW">只練錯題</button>` : ""}</div></div>`;
+    box.innerHTML = h;
+    $("again").addEventListener("click", ()=> start(false));
+    if($("onlyW")) $("onlyW").addEventListener("click", ()=> start(true));
+    cloudSend({ type:"小測驗", detail:`歷史 6-1 一回 ${round.length} 題；要再看：${Object.keys(bySec).map(s => SEC[s]).join("、") || "無"}`, score:`${okN}/${round.length}` });
+  }
+  function renderAna(){
+    const wrong = Q.filter(isWrong), seen = Q.filter(q => ST[q.id] && ST[q.id].n).length;
+    let h = `<p class="lead">題庫共 ${Q.length} 題，你做過 ${seen} 題。紀錄只存在這台裝置的瀏覽器。</p><div class="bars">`;
+    let weak = null, weakRate = 2;
+    for(const s in SEC){
+      let n = 0, ok = 0; Q.filter(q => q.s === s).forEach(q => { const r = ST[q.id]; if(r){ n += r.n; ok += r.ok; } });
+      const rate = n ? ok/n : 0; if(n >= 2 && rate < weakRate){ weakRate = rate; weak = s; }
+      h += `<div class="bar"><span class="nm">${SEC[s]}</span><span class="tr"><i style="width:${Math.round(rate*100)}%;background:${!n ? "#e5e7eb" : rate >= .8 ? "#16a34a" : rate >= .5 ? "#d97706" : "#dc2626"}"></i></span><span class="pc">${n ? `答對 ${ok}／${n}` : "還沒做"}</span></div>`;
+    }
+    h += `</div>`;
+    if(weak && weakRate < .8) h += `<div class="wk">目前最需要再看的是 <b>${SEC[weak]}</b>。${jumpBtn(weak)}</div>`;
+    h += `<h3>錯題本（${wrong.length} 題）</h3>`;
+    if(!wrong.length) h += `<p >目前沒有錯題。答錯或用猜的題目會出現在這裡，之後答對就會移除。</p>`;
+    else h += `<ul class="wb">${wrong.map(q => `<li>${esc(q.q)} <span class="tag">${ST[q.id].last === "guess" ? "用猜的" : "答錯"}</span> ${jumpBtn(q.s)}</li>`).join("")}</ul><div class="ctrl"><button class="chip on" id="anaW">只練錯題（${Math.min(10, wrong.length)} 題）</button></div>`;
+    h += `<div class="ctrl"><button class="chip" id="clr">清除我的作答紀錄</button></div>`;
+    ana.innerHTML = h;
+    if($("anaW")) $("anaW").addEventListener("click", ()=>{ start(true); $("s8").scrollIntoView({ behavior:"smooth" }); });
+    $("clr").addEventListener("click", ()=>{ if(confirm("確定要清除這一課的作答紀錄和錯題本嗎？清掉就救不回來。")){ ST = {}; save(); renderAna(); } });
+  }
+  box.innerHTML = `<div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`;
+  $("go").addEventListener("click", ()=> start(false));
+  renderAna();
+})();
+</script>
+</body>
+</html>
