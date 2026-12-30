@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>形音義好棒棒｜B1L9 音樂家與職籃巨星</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --bg:#f6f5f2; --card:#ffffff;
+    --blue:#2563eb; --blue-soft:#dbeafe; --green:#16a34a; --green-soft:#dcfce7;
+    --red:#dc2626; --red-soft:#fee2e2; --amber:#d97706; --amber-soft:#fef3c7;
+    --main:#0f766e; --main-soft:#ccfbf1; --main-dark:#115e59;
+    --hl:#fef08a;
+    --border:#e5e7eb; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.8;}
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 80px;}
+
+  header.hero{background:linear-gradient(135deg,#115e59,#0d9488); color:#fff; border-radius:var(--radius); padding:24px; margin-bottom:18px;}
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.22); border-radius:99px; padding:2px 12px; font-size:.8rem; margin-bottom:8px;}
+  header.hero h1{font-size:1.45rem; margin-bottom:6px;}
+  header.hero p{opacity:.93; font-size:.9rem;}
+
+  nav.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:10;}
+  nav.tabs button{flex:1 1 auto; min-width:104px; border:1px solid var(--border); background:var(--card); color:var(--ink);
+    padding:10px 8px; border-radius:99px; font-size:.92rem; cursor:pointer; font-family:inherit; transition:.15s;}
+  nav.tabs button:hover{border-color:var(--main);}
+  nav.tabs button.active{background:var(--main); border-color:var(--main); color:#fff; font-weight:bold;}
+
+  section.panel{display:none;}
+  section.panel.show{display:block; animation:fade .22s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:14px;}
+  .card h2{font-size:1.08rem; color:var(--main); margin-bottom:10px;}
+  .card h3{font-size:.98rem; color:var(--main-dark); margin:14px 0 6px;}
+  .card p{font-size:.93rem;}
+
+  /* 訣竅卡 */
+  .tip .no{display:inline-block; background:var(--main); color:#fff; border-radius:8px; padding:0 9px; margin-right:8px; font-size:.85rem;}
+  .tip .kind{display:inline-block; font-size:.75rem; border:1px solid var(--main); color:var(--main); border-radius:99px; padding:0 9px; margin-left:6px; vertical-align:middle;}
+  .tip .one{background:var(--main-soft); border-radius:8px; padding:8px 12px; margin:6px 0 10px; font-size:.95rem; font-weight:bold; color:var(--main-dark);}
+  .tip ul{list-style:none; margin:4px 0;}
+  .tip li{padding:6px 0; border-bottom:1px dashed var(--border); font-size:.93rem;}
+  .tip li:last-child{border-bottom:none;}
+  .src{display:inline-block; font-size:.72rem; background:#fef3c7; color:#92400e; border-radius:99px; padding:0 8px; margin-left:4px; vertical-align:middle;}
+  .warn{background:var(--red-soft); color:#991b1b; border-radius:8px; padding:7px 12px; font-size:.86rem; margin-top:8px;}
+  .fl{display:inline-block; border:1px solid var(--main); background:#fff; color:var(--main-dark); border-radius:8px;
+    padding:0 8px; margin:2px 2px; cursor:pointer; font-weight:bold; font-size:1.05rem; user-select:none;}
+  .fl::after{content:" ？"; color:var(--sub); font-weight:normal; font-size:.8rem;}
+  .fl.open{background:var(--main-soft);}
+  .fl.open::after{content:" " attr(data-a); color:var(--ink); font-weight:normal; font-size:.88rem;}
+  .big3{font-size:1.9rem; letter-spacing:4px; font-weight:bold; color:var(--main-dark);}
+  table.cmp{width:100%; border-collapse:collapse; font-size:.92rem; margin:6px 0;}
+  table.cmp th, table.cmp td{border:1px solid var(--border); padding:6px 8px; text-align:center;}
+  table.cmp th{background:var(--main-soft); color:var(--main-dark);}
+  table.cmp td.c{font-size:1.5rem; font-weight:bold;}
+  table.cmp td.l{text-align:left;}
+  .steps{counter-reset:s; list-style:none;}
+  .steps li{counter-increment:s; padding-left:30px; position:relative;}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:7px; width:22px; height:22px; border-radius:50%;
+    background:var(--main); color:#fff; font-size:.8rem; text-align:center; line-height:22px;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chips button{border:1px solid var(--border); background:#fff; color:var(--ink); padding:8px 15px;
+    border-radius:99px; font-size:.9rem; cursor:pointer; font-family:inherit; transition:.12s;}
+  .chips button:hover{border-color:var(--main);}
+  .chips button.on{background:var(--main-soft); border-color:var(--main); color:var(--main-dark); font-weight:bold;}
+
+  .rangerow{display:none; align-items:center; gap:8px; margin-top:10px; font-size:.95rem; flex-wrap:wrap;}
+  .rangerow.show{display:flex;}
+  .rangerow select{padding:8px 10px; font-size:1rem; border:1px solid var(--border); border-radius:8px; font-family:inherit; background:#fff;}
+
+  .bigbtn{display:block; width:100%; background:var(--main); color:#fff; border:none; border-radius:10px;
+    padding:14px; font-size:1.02rem; font-weight:bold; cursor:pointer; font-family:inherit; margin-top:14px;}
+  .bigbtn:disabled{background:#a7c9c4; cursor:not-allowed;}
+  .ghostbtn{display:block; width:100%; background:#fff; color:var(--main); border:1px solid var(--main);
+    border-radius:10px; padding:11px; font-size:.95rem; cursor:pointer; font-family:inherit; margin-top:10px;}
+  .tip .ghostbtn{margin-top:12px;}
+
+  .bar{height:8px; background:#cfeee9; border-radius:99px; overflow:hidden; margin-bottom:6px;}
+  .bar > i{display:block; height:100%; background:var(--main); width:0; transition:width .25s;}
+  .meta{display:flex; justify-content:space-between; font-size:.84rem; color:var(--sub); margin-bottom:12px;}
+  .tag{display:inline-block; background:var(--blue-soft); color:#1e40af; border-radius:99px;
+    padding:1px 11px; font-size:.78rem; margin-bottom:10px; margin-right:6px;}
+  .tag.num{background:var(--amber-soft); color:#92400e;}
+  .stem{font-size:1.1rem; line-height:2.1; margin-bottom:10px;}
+  .stem .words{font-size:1.45rem; letter-spacing:2px; font-weight:bold; color:var(--main-dark); line-height:2;}
+  .stem .hl{color:var(--red); border-bottom:3px solid var(--red); padding:0 2px;}
+  .blank{display:inline-block; color:var(--main); font-weight:bold;}
+  .clue{background:#fafaf9; border-left:4px solid var(--main); border-radius:6px; padding:8px 12px; margin:6px 0 14px; font-size:.92rem; color:#374151;}
+  .clue b{color:var(--main-dark);}
+
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .opts.one{grid-template-columns:1fr;}
+  .opts button{border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:10px;
+    padding:12px; font-size:1.02rem; cursor:pointer; font-family:inherit; transition:.12s; text-align:center; line-height:1.6;}
+  .opts button.big{font-size:2rem; padding:10px;}
+  .opts button.zy{font-size:1.35rem; letter-spacing:2px;}
+  .opts button:hover:not(:disabled){border-color:var(--main); background:#f0fdfa;}
+  .opts button:disabled{cursor:default;}
+  .opts button.ok{background:var(--green-soft); border-color:var(--green); color:#166534; font-weight:bold;}
+  .opts button.no{background:var(--red-soft); border-color:var(--red); color:#991b1b;}
+
+  .typerow{display:flex; gap:8px;}
+  .typerow input{flex:1; min-width:0; padding:12px 14px; font-size:1.6rem; text-align:center;
+    border:1px solid var(--border); border-radius:10px; font-family:inherit;}
+  .typerow button{background:var(--main); color:#fff; border:none; border-radius:10px;
+    padding:0 20px; font-size:.95rem; cursor:pointer; font-family:inherit;}
+  .hintline{font-size:.85rem; color:var(--sub); margin-top:8px;}
+  .hintline a{color:var(--main); cursor:pointer; text-decoration:underline;}
+
+  /* 手寫格 */
+  .hw{display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .hwbox{position:relative; width:min(260px,80vw); aspect-ratio:1; border:2px solid var(--main); border-radius:10px; background:#fff; overflow:hidden; touch-action:none;}
+  .hwbox canvas{position:absolute; inset:0; width:100%; height:100%;}
+  .hwbox .ans{position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+    font-size:min(190px,58vw); line-height:1; color:rgba(220,38,38,.45); font-weight:bold; pointer-events:none; font-family:"標楷體","BiauKai","DFKai-SB","Kaiti TC","KaiTi",serif;}
+  .hwbox.show .ans{display:flex;}
+  .hwrow{display:flex; gap:8px; width:100%;}
+  .hwrow button{flex:1; border-radius:10px; padding:10px; font-size:.95rem; cursor:pointer; font-family:inherit; border:1px solid var(--main); background:#fff; color:var(--main);}
+  .hwrow button.main{background:var(--main); color:#fff;}
+  .hwrow button.ok{border-color:var(--green); background:var(--green-soft); color:#166534;}
+  .hwrow button.no{border-color:var(--red); background:var(--red-soft); color:#991b1b;}
+  .hwtip{font-size:.85rem; color:var(--sub); text-align:center;}
+
+  .fb{margin-top:14px; padding:12px 15px; border-radius:10px; font-size:.95rem; display:none;}
+  .fb.ok{display:block; background:var(--green-soft); color:#166534;}
+  .fb.no{display:block; background:var(--red-soft); color:#991b1b;}
+  .fb b{font-size:1.1rem; letter-spacing:1px;}
+  .fb .mean{display:block; margin-top:6px; color:var(--ink); font-size:.9rem; line-height:1.75;}
+  .fb .mean i{font-style:normal; color:var(--main-dark); font-weight:bold;}
+  .fb .trick{display:block; margin-top:8px; background:#fff; border-radius:8px; padding:6px 10px; color:var(--main-dark); font-size:.88rem;}
+
+  .score{text-align:center; padding:24px 16px;}
+  .score .big{font-size:2.6rem; font-weight:bold; color:var(--main); line-height:1.2;}
+  .score .say{font-size:1.05rem; margin-top:6px;}
+  ul.wronglist{list-style:none; margin-top:12px;}
+  ul.wronglist li{border:1px solid var(--border); border-left:4px solid var(--red);
+    border-radius:8px; padding:9px 13px; margin:7px 0; font-size:.9rem;}
+  ul.wronglist li b{color:var(--red); font-size:1.05rem;}
+  ul.wronglist li span{display:block; color:var(--sub); font-size:.85rem;}
+
+  .dictsearch{width:100%; padding:11px 14px; font-size:1rem; border:1px solid var(--border);
+    border-radius:10px; font-family:inherit; margin-bottom:12px;}
+  ul.dict{list-style:none;}
+  ul.dict li{border-bottom:1px solid var(--border); padding:12px 2px;}
+  ul.dict li:last-child{border-bottom:none;}
+  ul.dict .head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;}
+  ul.dict .n{font-size:.78rem; color:var(--sub); min-width:2em;}
+  ul.dict .c{font-size:1.6rem; font-weight:bold; color:var(--main-dark); line-height:1.2;}
+  ul.dict .r{font-size:.85rem; color:var(--main-dark); background:var(--main-soft); border-radius:99px; padding:0 10px;}
+  ul.dict .fam{font-size:.75rem; color:var(--sub); border:1px solid var(--border); border-radius:99px; padding:0 8px;}
+  ul.dict .w{font-size:.92rem; line-height:1.75;}
+  ul.dict .w b{letter-spacing:1px;}
+  ul.dict .w b em{font-style:normal; color:var(--red);}
+  ul.dict .w span{color:var(--sub);}
+  ul.dict .w mark{background:var(--hl); color:var(--ink); padding:0 2px;}
+  ul.dict .t{font-size:.84rem; color:var(--main-dark); margin-top:4px;}
+  .empty{text-align:center; color:var(--sub); padding:26px 10px; font-size:.92rem;}
+
+  .note{background:var(--blue-soft); border-radius:8px; padding:9px 14px; margin:10px 0; font-size:.87rem; color:#1e40af;}
+  footer{text-align:center; color:var(--sub); font-size:.78rem; margin-top:26px; line-height:1.7;}
+  footer a{color:var(--main);}
+  @media (max-width:520px){ nav.tabs button{min-width:46%;} .stem{font-size:1rem;} .stem .words{font-size:1.3rem;} .opts{grid-template-columns:1fr;} .opts button.big,.opts button.zy{padding:8px;} }
+  /* 進度、聰明複習、用猜的 */
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 4px;}
+  .seg div{border:1px solid var(--border); border-radius:10px; padding:7px 10px; font-size:.82rem; color:var(--sub); cursor:pointer;}
+  .seg div.on{border-color:var(--main); background:var(--main-soft); color:var(--main-dark);}
+  .seg div b{display:block; color:var(--ink); font-size:.9rem;}
+  .seg .bar{margin:5px 0 2px;}
+  .smart{border:2px solid var(--main);}
+  .smart .why{font-size:.86rem; color:var(--sub); margin-top:8px;}
+  details.own{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 20px; margin-bottom:14px;}
+  details.own summary{cursor:pointer; font-weight:bold; color:var(--main); font-size:1rem;}
+  details.own h2{font-size:1rem; color:var(--main); margin:16px 0 8px;}
+  .retry{display:inline-block; background:var(--red-soft); color:#991b1b; border-radius:99px; padding:1px 11px; font-size:.78rem; margin-bottom:10px;}
+  @media (max-width:520px){ .seg{grid-template-columns:1fr;} }
+  .guess{display:flex; align-items:center; gap:8px; font-size:.9rem; color:#374151; background:var(--amber-soft); border-radius:8px; padding:7px 12px; margin:0 0 12px; cursor:pointer;}
+  .guess input{width:18px; height:18px; flex:none;}
+  .gtag{display:inline-block; background:var(--amber-soft); color:#92400e; border-radius:99px; padding:0 9px; font-size:.75rem; margin-left:4px;}
+  ul.wronglist li.gs{border-left-color:var(--amber);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">國語文 · 國一 · 第一冊第九課 音樂家與職籃巨星</span>
+  <h1>形音義好棒棒｜音樂家與職籃巨星 50 組</h1>
+  <p>祟崇、鶩騖、徇絢詢旬、衷哀衰、湛堪斟勘戡、札紮扎、璞樸撲僕、詮筌銓栓拴，還有徵、率、漲、扎四個破音字……會的快速跳過，不會的自動多練。</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-t="pStart">✏️ 開始練習</button>
+  <button data-t="pTips">💡 五個訣竅</button>
+  <button data-t="pDict">📖 形音義表</button>
+  <button data-t="pWrong">🔁 我的錯題</button>
+</nav>
+
+<!-- ══════ 設定 ══════ -->
+<section id="pStart" class="panel show">
+  <div class="card">
+    <h2>1. 要練哪一段？（點一格）</h2>
+    <div class="seg" id="segBox"></div>
+    <div class="chips" id="selRange" style="margin-top:8px">
+      <button class="on" data-v="1-50">全部 50 組</button>
+      <button data-v="custom">自己選範圍</button>
+    </div>
+    <div class="rangerow" id="rangeRow">從第 <select id="rFrom"></select> 組到第 <select id="rTo"></select> 組</div>
+    <div class="note" id="rangeNote"></div>
+  </div>
+
+  <div class="card smart">
+    <h2>2. 聰明複習（建議用這個）</h2>
+    <p id="smartStat"></p>
+    <button class="bigbtn" id="btnSmart">開始聰明複習（一回 12 題）</button>
+    <button class="ghostbtn" id="btnReview" style="display:none">這一段都熟了，隨機抽 12 題驗收</button>
+    <p class="why">一回大約 3 分鐘。上次答錯的先出，再出還沒做過的；第一次就答對的直接算「熟了」，不再浪費時間。答錯的題，隔幾題會再出一次，之後還要再答對一次才算熟。<br>不確定的題目，作答前先勾「這題我是用猜的」：猜對也不算熟，會收進錯題本下次再考。</p>
+  </div>
+
+  <details class="own">
+    <summary>想自己選題型、題數，或改成用手寫</summary>
+    <h2>練哪一種題型？</h2>
+    <div class="chips" id="selType">
+      <button class="on" data-v="z">選注音（音）</button>
+      <button data-v="c">看詞選字（形）</button>
+      <button data-v="s">一字多義（義）</button>
+      <button data-v="p">成語比喻（義）</button>
+      <button data-v="all">四種混合</button>
+    </div>
+    <div class="note" id="typeNote"></div>
+
+    <h2>看詞選字怎麼作答？（聰明複習也會照這個）</h2>
+    <div class="chips" id="selMode">
+      <button class="on" data-v="mc">四選一</button>
+      <button data-v="hw">用手寫</button>
+      <button data-v="tp">自己打字</button>
+    </div>
+    <div class="note">用手寫：不給選項，在格子裡用手指或滑鼠把字寫出來，再翻答案對照。對不對由自己判斷，最接近考試寫字的感覺。</div>
+
+    <h2>這次做幾題？</h2>
+    <div class="chips" id="selCount">
+      <button class="on" data-v="10">10 題</button>
+      <button data-v="20">20 題</button>
+      <button data-v="0">全部</button>
+    </div>
+
+    <button class="bigbtn" id="btnStart">照我選的開始（共 <span id="poolN">0</span> 題可出）</button>
+  </details>
+
+  <div class="card">
+    <h2>怎麼排最省力</h2>
+    <ol class="steps">
+      <li>一天練一段（大約 12 組），每段做聰明複習，做到進度條變滿。</li>
+      <li>隔天先回上一段做一回，再開新的一段。隔一天再想起來，記得最久。</li>
+      <li>考前一天選「全部 50 組」做驗收，再到「我的錯題」把剩下的清掉。</li>
+      <li>老是錯同一組字，去「五個訣竅」看那一家的比較表。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════ 訣竅 ══════ -->
+<section id="pTips" class="panel">
+  <div class="card">
+    <h2>怎麼用這一頁</h2>
+    <p>這一課的字很多是「一家人」：一半長得一樣，部首不同。每一招先看例子，<b>點有框的字</b>會翻出答案。看完按「用這招練幾題」。</p>
+    <p style="margin-top:6px">標著 <span class="src">講義筆記</span> 的，是講義上手寫的提醒。</p>
+  </div>
+
+  <div class="card tip">
+    <h2><span class="no">1</span>一半一樣，看部首選字<span class="kind">形</span></h2>
+    <div class="one">部首告訴你「這個字跟什麼有關」。先想詞的意思，再挑部首。</div>
+    <ul>
+      <li><span class="fl" data-a="出＋示：鬼神出來作怪">祟</span> <span class="fl" data-a="山＋宗：像山一樣高、尊敬">崇</span></li>
+      <li><span class="fl" data-a="鳥：野鴨子">鶩</span> <span class="fl" data-a="馬：奔跑、拚命追求">騖</span></li>
+      <li><span class="fl" data-a="彳：曲從、謀求">徇</span> <span class="fl" data-a="糸：多彩">絢</span> <span class="fl" data-a="言：問">詢</span> <span class="fl" data-a="日：十天、十年">旬</span></li>
+      <li><span class="fl" data-a="水：深、深厚">湛</span> <span class="fl" data-a="土：承受、可以">堪</span> <span class="fl" data-a="斗：倒酒、考慮">斟</span> <span class="fl" data-a="力：核對、察看">勘</span> <span class="fl" data-a="戈：用武力平定">戡</span></li>
+      <li><span class="fl" data-a="食：洩氣">餒</span> <span class="fl" data-a="糸：安撫">綏</span></li>
+      <li><span class="fl" data-a="羽：翅膀">翼</span> <span class="fl" data-a="北：希望">冀</span></li>
+      <li><span class="fl" data-a="木：寫字的木片、書信">札</span> <span class="fl" data-a="糸：綁、軍隊屯駐">紮</span> <span class="fl" data-a="手：刺、鑽入">扎</span></li>
+      <li><span class="fl" data-a="玉：還沒雕過的玉">璞</span> <span class="fl" data-a="木：樸素、實在">樸</span> <span class="fl" data-a="手：拍打、捕捉、猛衝">撲</span> <span class="fl" data-a="人：被使喚的人">僕</span></li>
+      <li><span class="fl" data-a="言：解釋">詮</span> <span class="fl" data-a="竹：捕魚的竹器">筌</span> <span class="fl" data-a="金：選拔官吏">銓</span> <span class="fl" data-a="木：活門、塞住">栓</span> <span class="fl" data-a="手：綁">拴</span></li>
+    </ul>
+    <h3>「衣」中間夾什麼？</h3>
+    <table class="cmp">
+      <tr><th>字</th><th>中間</th><th>意思</th></tr>
+      <tr><td class="c">衷</td><td class="l">口被直線穿過（中）</td><td class="l">內心、心意</td></tr>
+      <tr><td class="c">哀</td><td class="l">只有口</td><td class="l">悲傷</td></tr>
+      <tr><td class="c">衰</td><td class="l">口被橫線穿過</td><td class="l">變弱</td></tr>
+    </table>
+    <div class="note">其他單獨要認的字：<b>穫</b>是禾字旁（收割稻禾）；<b>琢</b>是玉字旁（雕玉）；<b>懈</b>是心字旁（心鬆了）；<b>徒</b>右上是「土」。</div>
+    <button class="ghostbtn" data-tip="T1">用這招練幾題</button>
+  </div>
+
+  <div class="card tip">
+    <h2><span class="no">2</span>同一家，但有人念不一樣<span class="kind">音</span></h2>
+    <div class="one">一家人的音通常一樣。只要記「不一樣的那一個」。</div>
+    <table class="cmp">
+      <tr><th>家族</th><th>大家都念</th><th>例外（要背這個）</th></tr>
+      <tr><td class="c">旬</td><td>詢、旬 ㄒㄩㄣˊ</td><td class="l">徇 ㄒㄩㄣˋ（四聲）；絢 ㄒㄩㄢˋ</td></tr>
+      <tr><td class="c">甚</td><td>堪、勘、戡 ㄎㄢ</td><td class="l">湛 ㄓㄢˋ；斟 ㄓㄣ</td></tr>
+      <tr><td class="c">菐</td><td>璞、樸、僕 ㄆㄨˊ</td><td class="l">撲 ㄆㄨ（一聲）</td></tr>
+      <tr><td class="c">全</td><td>詮、筌、銓 ㄑㄩㄢˊ</td><td class="l">栓、拴 ㄕㄨㄢ</td></tr>
+      <tr><td class="c">妥</td><td>兩個都不一樣</td><td class="l">餒 ㄋㄟˇ；綏 ㄙㄨㄟ</td></tr>
+      <tr><td><b>札紮扎</b></td><td>札、紮、掙扎 ㄓㄚˊ</td><td class="l">扎針、扎根 ㄓㄚ（一聲）</td></tr>
+    </table>
+    <div class="warn">最常念錯：「堪、勘、戡」都是一聲ㄎㄢ，不是四聲。「綏」是一聲ㄙㄨㄟ。「徇」是四聲ㄒㄩㄣˋ。</div>
+    <div class="note">長得像、音完全不同：祟 ㄙㄨㄟˋ／崇 ㄔㄨㄥˊ；衷 ㄓㄨㄥ／哀 ㄞ／衰 ㄕㄨㄞ；翼 ㄧˋ／冀 ㄐㄧˋ。<br>長得像、音一樣：鶩、騖都念ㄨˋ。<br>其他要記的音：穫 ㄏㄨㄛˋ、懈 ㄒㄧㄝˋ、琢 ㄓㄨㄛˊ、穎 ㄧㄥˇ、彌 ㄇㄧˊ。門衰祚薄的「祚」念ㄗㄨㄛˋ，率爾操觚的「觚」念ㄍㄨ。<span class="src">講義筆記</span></div>
+    <button class="ghostbtn" data-tip="T2">用這招練幾題</button>
+  </div>
+
+  <div class="card tip">
+    <h2><span class="no">3</span>破音字：先看意思，音就出來<span class="kind">音</span></h2>
+    <div class="one">同一個字念不同音，是因為意思不同。這一課有四個。</div>
+    <table class="cmp">
+      <tr><th>字</th><th>念法</th><th>什麼時候</th><th>例子</th></tr>
+      <tr><td class="c" rowspan="2">徵</td><td>ㄓㄥ</td><td class="l">證明、召集、詢問、尋求</td><td class="l">旁徵博引、徵兵、徵詢、徵人</td></tr>
+      <tr><td>ㄓˇ</td><td class="l">古代五音之一</td><td class="l">宮商角徵羽</td></tr>
+      <tr><td class="c" rowspan="2">率</td><td>ㄌㄩˋ</td><td class="l">比例的數</td><td class="l">比率、報酬率</td></tr>
+      <tr><td>ㄕㄨㄞˋ</td><td class="l">帶領、榜樣、輕浮、坦白</td><td class="l">率領、表率、輕率、坦率</td></tr>
+      <tr><td class="c" rowspan="2">漲</td><td>ㄓㄤˇ</td><td class="l">水位、價錢升高</td><td class="l">漲潮、水位暴漲、漲價</td></tr>
+      <tr><td>ㄓㄤˋ</td><td class="l">體積變大、瀰漫</td><td class="l">漲大、煙塵漲天</td></tr>
+      <tr><td class="c" rowspan="2">扎</td><td>ㄓㄚˊ</td><td class="l">和「掙」連用</td><td class="l">掙扎</td></tr>
+      <tr><td>ㄓㄚ</td><td class="l">刺、鑽入</td><td class="l">扎了一針、往下扎根</td></tr>
+    </table>
+    <div class="warn">「宮商角徵羽」的徵念三聲ㄓˇ，不是ㄓㄥ。<span class="src">講義筆記</span></div>
+    <div class="note">兩個字、兩個音：「拚」念ㄆㄢˋ（拚命），「拼」念ㄆㄧㄣ（拼湊）。「拼到底」的拼通「拚」，意思一樣是豁出去。<br>部分、身分、緣分、養分的「分」都念四聲ㄈㄣˋ。</div>
+    <button class="ghostbtn" data-tip="T3">用這招練幾題</button>
+  </div>
+
+  <div class="card tip">
+    <h2><span class="no">4</span>一字多義：把解釋放回去念念看<span class="kind">義</span></h2>
+    <div class="one">不要硬背。把選項的解釋換進詞裡念一次，最通順的就是答案。</div>
+    <h3>「徒」有九個意思（講義第 50 組）</h3>
+    <ul>
+      <li>徒步 → <span class="fl" data-a="步行">徒</span></li>
+      <li>暴徒 → <span class="fl" data-a="人，多指壞人">徒</span></li>
+      <li>信徒 → <span class="fl" data-a="信仰某一宗教或學說的人">徒</span></li>
+      <li>學徒 → <span class="fl" data-a="門人、弟子">徒</span></li>
+      <li>無期徒刑 → <span class="fl" data-a="拘禁犯人、強服勞役的刑罰">徒</span></li>
+      <li>徒增煩惱 → <span class="fl" data-a="但、僅">徒</span></li>
+      <li>徒勞無功 → <span class="fl" data-a="白白的、平白">徒</span></li>
+      <li>今徒不然 → <span class="fl" data-a="卻、竟然">徒</span></li>
+      <li>徒手搏虎 → <span class="fl" data-a="空的、不憑藉什麼的">徒</span></li>
+    </ul>
+    <h3>其他多義字</h3>
+    <ul>
+      <li>旁徵博引 <span class="fl" data-a="驗證、證明">徵</span>　徵兵 <span class="fl" data-a="召集">徵</span>　徵詢 <span class="fl" data-a="詢問、責問">徵</span>　徵人 <span class="fl" data-a="公開尋求">徵</span></li>
+      <li>十月上旬 <span class="fl" data-a="十天">旬</span>　八旬老人 <span class="fl" data-a="十年">旬</span></li>
+      <li>率領 <span class="fl" data-a="帶領、引導">率</span>　表率 <span class="fl" data-a="榜樣">率</span>　輕率 <span class="fl" data-a="輕浮">率</span>　坦率 <span class="fl" data-a="坦白">率</span></li>
+      <li>部分 <span class="fl" data-a="整體中一個單位">分</span>　身分證 <span class="fl" data-a="名位、職責與權利的範圍">分</span>　緣分 <span class="fl" data-a="情誼、關係">分</span>　養分 <span class="fl" data-a="成分">分</span></li>
+      <li>彌補 <span class="fl" data-a="填補">彌</span>　日久彌新 <span class="fl" data-a="更加">彌</span>　煙霧彌漫 <span class="fl" data-a="遍布的">彌</span></li>
+      <li>不堪一擊 <span class="fl" data-a="勝任、承受">堪</span>　不堪設想 <span class="fl" data-a="可以、能夠">堪</span></li>
+      <li>撲滅蚊蠅 <span class="fl" data-a="拍打">撲</span>　全面撲殺 <span class="fl" data-a="捕捉">撲</span>　飛蛾撲火 <span class="fl" data-a="向前猛衝">撲</span></li>
+      <li>馳騖 <span class="fl" data-a="奔馳">騖</span>　好高騖遠 <span class="fl" data-a="強力地追求">騖</span></li>
+      <li>如虎添翼 <span class="fl" data-a="翅膀">翼</span>　小心翼翼 <span class="fl" data-a="恭謹">翼翼</span></li>
+    </ul>
+    <div class="warn">最容易搞混：同一個「旬」，上旬是十「天」，八旬老人是八十「歲」。</div>
+    <button class="ghostbtn" data-tip="T4">用這招練幾題</button>
+  </div>
+
+  <div class="card tip">
+    <h2><span class="no">5</span>成語先抓「比喻」那一句<span class="kind">義</span></h2>
+    <div class="one">先想字面的畫面，再問「這個畫面在比喻什麼」。</div>
+    <ul>
+      <li>趨之若鶩：像一群野鴨跑過去 → <span class="fl" data-a="前往趨附的人非常多">形容</span></li>
+      <li>雞鶩爭食：雞和鴨搶東西吃 → <span class="fl" data-a="目光狹小的庸俗小人互相爭奪名利">比喻</span></li>
+      <li>如虎添翼：老虎多了翅膀 → <span class="fl" data-a="強有力的人又增添生力軍，變得更強">比喻</span></li>
+      <li>不翼而飛：沒有翅膀卻飛走了 → <span class="fl" data-a="物品無故遺失">比喻</span></li>
+      <li>飛蛾撲火：飛蛾衝向火 → <span class="fl" data-a="自尋死路、自取滅亡">比喻</span></li>
+      <li>得魚忘筌：抓到魚就忘了捕魚的竹器 → <span class="fl" data-a="成功之後就忘本背恩">比喻</span></li>
+      <li>臨陣磨鎗：到了陣前才磨槍 → <span class="fl" data-a="事態急迫了才匆忙應變">意思</span></li>
+      <li>脫穎而出：尖端穿出來 → <span class="fl" data-a="顯露才能，超越眾人">意思</span></li>
+    </ul>
+    <div class="note">心無旁騖＝專心一志。<span class="src">講義筆記</span></div>
+    <button class="ghostbtn" data-tip="T5">用這招練幾題</button>
+  </div>
+</section>
+
+<!-- ══════ 出題 ══════ -->
+<section id="pQuiz" class="panel">
+  <div class="card">
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="meta"><span id="mProg"></span><span id="mScore"></span></div>
+    <div><span id="qNum" class="tag num"></span><span id="qTag" class="tag"></span><span id="qRetry" class="retry" style="display:none">剛剛錯過，再試一次</span></div>
+    <div class="stem" id="qStem"></div>
+    <div id="qClue" class="clue"></div>
+    <label class="guess" id="qGuessBox"><input type="checkbox" id="qGuess"> 這題我不太確定，是用猜的</label>
+    <div class="opts" id="qOpts"></div>
+    <div id="qHw" class="hw" style="display:none">
+      <div class="hwbox" id="hwBox"><canvas id="hwCv"></canvas><div class="ans" id="hwAns"></div></div>
+      <div class="hwtip" id="hwTip">在格子裡把字寫出來</div>
+      <div class="hwrow" id="hwRow1"><button id="hwClear">擦掉重寫</button><button class="main" id="hwReveal">寫好了，看答案</button></div>
+      <div class="hwrow" id="hwRow2" style="display:none"><button class="ok" id="hwOk">我寫對了</button><button class="no" id="hwNo">寫錯了</button></div>
+    </div>
+    <div id="qType" style="display:none">
+      <div class="typerow">
+        <input type="text" id="typeIn" maxlength="2" placeholder="打一個字" autocomplete="off">
+        <button id="btnTypeGo">確定</button>
+      </div>
+      <div class="hintline">想不出來？<a id="btnHint">看注音提示</a><span id="hintTxt"></span></div>
+    </div>
+    <div class="fb" id="qFb"></div>
+    <button class="bigbtn" id="btnNext" style="display:none">下一題 →</button>
+  </div>
+  <button class="ghostbtn" id="btnQuit">結束這次練習</button>
+</section>
+
+<!-- ══════ 結算 ══════ -->
+<section id="pDone" class="panel">
+  <div class="card">
+    <div class="score">
+      <div class="big" id="dScore">0 / 0</div>
+      <div class="say" id="dSay"></div>
+    </div>
+    <div class="note" id="dProg"></div>
+    <div id="dWrongBox"></div>
+    <button class="bigbtn" id="btnSmartAgain">再來一回聰明複習</button>
+    <button class="ghostbtn" id="btnAgainWrong" style="display:none">只重做這次答錯和用猜的題</button>
+    <button class="ghostbtn" id="btnBackStart">回到設定，換一段再練</button>
+  </div>
+</section>
+
+<!-- ══════ 形音義表 ══════ -->
+<section id="pDict" class="panel">
+  <div class="card">
+    <h2>形音義表（講義 50 組）</h2>
+    <input type="text" class="dictsearch" id="dictQ" placeholder="輸入字、詞或解釋來找，例如「徒」或「比喻」">
+    <ul class="dict" id="dictList"></ul>
+  </div>
+</section>
+
+<!-- ══════ 錯題本 ══════ -->
+<section id="pWrong" class="panel">
+  <div class="card">
+    <h2>我的錯題本</h2>
+    <div class="note">答錯的、還有勾了「用猜的」的題目，會自動存進來（只存在這台裝置的瀏覽器）。同一題有把握地答對兩次之後會自動移除。</div>
+    <div id="wrongBox"></div>
+    <button class="bigbtn" id="btnPracWrong" style="display:none">開始重練錯題</button>
+    <button class="ghostbtn" id="btnClearWrong" style="display:none">清空錯題本</button>
+    <button class="ghostbtn" id="btnClearProg">把「熟了」的進度全部歸零</button>
+  </div>
+</section>
+
+<footer>
+  互動知識庫 · 國語文形音義練習<br>
+  內容依「形音好棒棒加油站」「形音字義好棒棒補充卷」第一冊第九課音樂家與職籃巨星紙本講義整理；解釋文字配合練習略作改寫。<br>
+  注音已用教育部《國語辭典簡編本》逐字核對。辭典也收的寫法（例如收獲、瀰漫、反樸歸真）不拿來當錯誤選項。<br>
+  參考的教法：自我測驗和分散練習是研究裡效果最好的兩種讀書方法（<a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/" target="_blank" rel="noopener">Dunlosky 等，2013</a>），所以用「聰明複習」和隔天再練。<br>
+  部首識字比逐字分散記更能掌握字的規則（<a href="https://teachernet.admin.moe.edu.tw/storage/files/Zd9mDviOGjohlb4a2ElEqaWXKjAQ80GnBBoUYIZu.pdf" target="_blank" rel="noopener">教育部教師進修資料</a>），所以訣竅把同一家的字放在一起比。
+</footer>
+</div>
+
+<script>
+// ═══════════ 題庫：講義 50 組 ═══════════
+// n=講義組號 id=同一組拆開時用（3a、3b） c=考的字 z=注音 zt=注音陷阱
+// o=看詞選字的干擾字。辭典也收的寫法不能當干擾字：收獲、部份、算我一分、拼命、
+//   扎（同紮、同札）、脹大、瀰漫、夙夜匪解、得魚忘荃、好高務遠、反樸歸真
+// alt=講義括號或辭典註明相通的另一種寫法（打字時也算對） nz=不出注音題
+// w=詞語 [{t:詞, m:完整解釋, g:這個字的字義, p:成語的比喻, nc:這個詞不出看詞選字, nz:這個詞不出注音}]
+const ITEMS = [
+  {n:1,c:"祕",z:"ㄇㄧˋ",zt:["ㄅㄧˋ","ㄇㄧˊ","ㄇㄧˇ"],o:["泌","蜜","謐"],alt:["秘"],w:[
+    {t:"祕訣",m:"祕：不可知、不讓人知或不公開的。私密且有效的處理方法或關鍵。"},
+    {t:"神祕",m:"高深莫測，超乎尋常理性認識之外。"},
+    {t:"祕書",m:"管理文書並協助主管管理事務的人員。"}],
+    note:"左邊是「示」（礻）。講義上手寫補了一個詞：祕密。常看到的「秘」是另一種寫法。當姓氏才念ㄅㄧˋ。"},
+  {n:2,c:"穫",z:"ㄏㄨㄛˋ",zt:["ㄏㄨˋ","ㄏㄨㄛˊ","ㄍㄨㄛˋ"],o:["護","穢","穩"],w:[
+    {t:"收穫",m:"①割取成熟的農作物。②泛指得到的成果或利益。"}],
+    note:"禾字旁：收割稻禾。犬字旁的「獲」是打獵得到，用在獲得、獲益。"},
+  {n:3,id:"3a",c:"徵",z:"ㄓㄥ",zt:["ㄓˇ","ㄓㄥˋ","ㄨㄟˊ"],o:["微","徽","懲"],tips:["T3"],w:[
+    {t:"旁徵博引",m:"徵：驗證、證明。多方引證，以資徵信。",g:"驗證、證明",p:"多方引用資料來證明"},
+    {t:"無徵不信",m:"徵：預兆、跡象。沒有證據，不能使人相信。",p:"沒有證據，不能使人相信"},
+    {t:"徵兵",m:"徵：召集。",g:"召集"},
+    {t:"徵詢",m:"徵：詢問、責問。",g:"詢問、責問"},
+    {t:"徵人",m:"徵：公開尋求。",g:"公開尋求"}],
+    note:"中間由上到下是「山、一、王」。換成「几」是微小的「微」，換成「糸」是校徽的「徽」。只有「宮商角徵羽」念ㄓˇ，其他都念ㄓㄥ。"},
+  {n:3,id:"3b",c:"徵",z:"ㄓˇ",zt:["ㄓㄥ","ㄓˋ","ㄓˊ"],o:["微","徽","懲"],tips:["T3"],w:[
+    {t:"宮商角徵羽",m:"徵：古代五音之一。用來表示音調高低的詞，相當於西樂音階中的 sol。",g:"古代五音之一"}],
+    note:"當「五音之一」時念三聲ㄓˇ（講義上的手寫標音）。其他的徵都念ㄓㄥ。"},
+  {n:4,c:"祟",z:"ㄙㄨㄟˋ",zt:["ㄔㄨㄥˊ","ㄙㄨㄟˊ","ㄘㄨㄟˋ"],o:["崇","奈","票"],tips:["T1","T2"],w:[
+    {t:"作祟",m:"祟：作怪、為害。①鬼怪妖物為禍害人。②陰謀搗鬼。"},
+    {t:"鬼鬼祟祟",m:"行事不光明的樣子。",p:"行事不光明的樣子"}],
+    note:"上面是「出」，下面是「示」：鬼神「出」來作怪。上面是「山」的是崇拜的「崇」。"},
+  {n:5,c:"崇",z:"ㄔㄨㄥˊ",zt:["ㄙㄨㄟˋ","ㄗㄨㄥ","ㄔㄨㄥˇ"],o:["祟","宗","嵩"],tips:["T1","T2"],w:[
+    {t:"崇山峻嶺",m:"崇：高峻的。高大陡峭的山嶺。",g:"高峻的",p:"高大陡峭的山嶺"},
+    {t:"崇拜",m:"崇：尊敬、尊重。敬仰佩服。",g:"尊敬、尊重"},
+    {t:"崇尚",m:"崇：重視。"}],
+    note:"上面是「山」，下面是「宗」：像山一樣高，引申成尊敬。"},
+  {n:6,c:"鶩",z:"ㄨˋ",zt:["ㄨˊ","ㄇㄨˋ","ㄨˇ"],o:["騖","鷲","霧"],tips:["T1"],w:[
+    {t:"趨之若鶩",m:"鶩：野鴨子。像成群的鴨子般跑過去。形容前往趨附者極多。",p:"前往趨附的人非常多"},
+    {t:"雞鶩爭食",m:"本指雞鴨爭奪食物。比喻目光狹小的庸俗小人互相爭奪名利。",p:"目光狹小的庸俗小人互相爭奪名利"}],
+    note:"下面是「鳥」：野鴨子。下面是「馬」的「騖」是奔跑、追求。兩個字都念ㄨˋ。"},
+  {n:7,c:"騖",z:"ㄨˋ",zt:["ㄨˊ","ㄇㄨˋ","ㄠˋ"],o:["鶩","驁","霧"],tips:["T1"],w:[
+    {t:"馳騖",m:"騖：奔馳。",g:"奔馳"},
+    {t:"心無旁騖",m:"騖：強力地追求。旁騖是「無心工作，被外物所吸引」。整句是說專心致志、聚精會神、全神貫注。",g:"強力地追求",p:"專心一志，全神貫注"},
+    {t:"好高騖遠",m:"騖：強力地追求。形容一味地嚮往高遠的目標而不切實際。",g:"強力地追求",p:"一味嚮往高遠的目標而不切實際"}],
+    note:"下面是「馬」：馬在奔跑，引申成拚命追求。講義手寫筆記：心無旁騖＝專心一志。好高騖遠的解釋，講義上用紅筆畫了線。"},
+  {n:8,c:"徇",z:"ㄒㄩㄣˋ",zt:["ㄒㄩㄣˊ","ㄒㄩㄢˋ","ㄒㄩㄣ"],o:["詢","絢","殉"],tips:["T1","T2"],w:[
+    {t:"徇私舞弊",m:"徇：曲從、謀求。為謀取私利而違法造假。",p:"為了謀取私利而違法造假"}],
+    note:"雙人旁（彳）。講義這四個旬家族的字裡，只有它念四聲ㄒㄩㄣˋ。"},
+  {n:9,c:"絢",z:"ㄒㄩㄢˋ",zt:["ㄒㄩㄣˊ","ㄒㄩㄣˋ","ㄒㄩㄢˊ"],o:["徇","詢","旬"],tips:["T1","T2"],w:[
+    {t:"絢麗多姿",m:"絢：多彩的樣子。形容色彩亮麗繽紛的樣子。",p:"色彩亮麗繽紛的樣子"}],
+    note:"糸字旁：彩色的絲線。旬家族只有它念ㄒㄩㄢˋ（有ㄢ）。"},
+  {n:10,c:"詢",z:"ㄒㄩㄣˊ",zt:["ㄒㄩㄣˋ","ㄒㄩㄢˋ","ㄒㄩㄣ"],o:["徇","絢","旬"],tips:["T1","T2"],w:[
+    {t:"詢問",m:"詢：查問、徵求意見。諮詢查問。"},
+    {t:"質詢",m:"民意代表在議會中，向政府官員提出詢問，稱為「質詢」。不論答覆如何，均不得辯論、表決。"}],
+    note:"言字旁：開口問。"},
+  {n:11,c:"旬",z:"ㄒㄩㄣˊ",zt:["ㄒㄩㄣˋ","ㄒㄩㄢˋ","ㄉㄧㄢˋ"],o:["詢","徇","甸"],tips:["T1","T2"],w:[
+    {t:"十月上旬",m:"旬：十天。",g:"十天"},
+    {t:"八旬老人",m:"旬：十年。",g:"十年"}],
+    note:"裡面是「日」。算日子，一旬是十天；算年紀，一旬是十年。"},
+  {n:12,c:"率",z:"ㄌㄩˋ",zt:["ㄕㄨㄞˋ","ㄌㄩˇ","ㄌㄨˋ"],tips:["T3"],w:[
+    {t:"報酬率",m:"投資在某一行業或商品所獲利益，占投資金額的比率。"},
+    {t:"比率",m:"率：比例中相比的數。",g:"比例中相比的數"}],
+    note:"算比例的時候念ㄌㄩˋ。率領、表率、輕率、坦率念ㄕㄨㄞˋ。"},
+  {n:13,c:"率",z:"ㄕㄨㄞˋ",zt:["ㄌㄩˋ","ㄕㄨㄞ","ㄕㄨㄞˇ"],tips:["T3"],w:[
+    {t:"率領",m:"率：帶領、引導。",g:"帶領、引導"},
+    {t:"表率",m:"率：榜樣。",g:"榜樣"},
+    {t:"輕率",m:"率：輕浮。",g:"輕浮"},
+    {t:"坦率",m:"率：坦白。",g:"坦白"},
+    {t:"率爾操觚",m:"不加思索，揮筆成文。形容文思敏捷，或草率作文，不多考慮。觚：古代書寫的木簡。",p:"文思敏捷，或草率作文、不多考慮"}],
+    note:"帶領、榜樣、輕浮、坦白都念ㄕㄨㄞˋ。講義手寫筆記：率爾操觚的「觚」念ㄍㄨ，是古代書寫的木簡。"},
+  {n:14,c:"分",z:"ㄈㄣˋ",zt:["ㄈㄣ","ㄈㄣˊ","ㄈㄣˇ"],o:["份","紛","忿"],tips:["T3"],w:[
+    {t:"部分",m:"分：整體中一個單位。",g:"整體中一個單位",nc:1},
+    {t:"身分證",m:"分：個人在社會中所擁有的名位、職責與權利的範圍。法定證明國民身分的證件，如國民身分證。",g:"個人在社會中的名位、職責與權利的範圍"},
+    {t:"緣分",m:"分：情誼、關係。",g:"情誼、關係"},
+    {t:"養分",m:"分：成分。",g:"成分"}],
+    note:"這四個詞的「分」都念四聲ㄈㄣˋ，而且沒有人字旁。身分、緣分、養分辭典只收「分」。"},
+  {n:15,c:"份",z:"ㄈㄣˋ",zt:["ㄈㄣ","ㄈㄣˊ","ㄈㄣˇ"],o:["紛","忿","吩"],w:[
+    {t:"算我一份",m:"份：整體中的一個單位。或量詞，計算定量事物的單位。①一組成套的物品稱為「一份」。②全體的一部分。"}],
+    note:"人字旁。一份報紙、一份工作這種「一份一份」的量詞寫「份」。"},
+  {n:16,c:"拚",z:"ㄆㄢˋ",zt:["ㄆㄧㄣ","ㄆㄧㄣˋ","ㄅㄧㄢˋ"],o:["拌","絆","伴"],tips:["T3"],w:[
+    {t:"拚命",m:"拚：豁出去、捨去。",g:"豁出去、捨去"},
+    {t:"拚個你死我活",m:"拚：爭鬥。",g:"爭鬥"}],
+    note:"右邊是「弁」。念四聲ㄆㄢˋ。右邊是「并」的「拼」念ㄆㄧㄣ。"},
+  {n:17,c:"拼",z:"ㄆㄧㄣ",zt:["ㄆㄢˋ","ㄆㄧㄣˋ","ㄅㄧㄥˋ"],o:["併","餅","屏"],tips:["T3"],w:[
+    {t:"拼湊",m:"拼：將零碎的事物連綴在一起。",g:"將零碎的事物連綴在一起"},
+    {t:"拼到底",m:"拼：豁出去、捨去。通「拚」。",g:"豁出去、捨去",nc:1}],
+    note:"右邊是「并」。念一聲ㄆㄧㄣ。「拼到底」的拼通「拚」，意思一樣是豁出去。"},
+  {n:18,c:"衷",z:"ㄓㄨㄥ",zt:["ㄞ","ㄕㄨㄞ","ㄓㄨㄥˋ"],o:["哀","衰","袞"],tips:["T1","T2"],w:[
+    {t:"熱衷",m:"衷：內心。熱心、沉迷。"},
+    {t:"莫衷一是",m:"衷：內心。眾說紛紜，無法得到一致的結論。",p:"眾說紛紜，無法得到一致的結論"},
+    {t:"初衷",m:"衷：心意、心事。最初的心願。",g:"心意、心事"},
+    {t:"衷心",m:"衷：真誠的、內心的。",g:"真誠的"}],
+    note:"「衣」中間的口被直線穿過，就是「中」：藏在心「中」。講義上手寫補了一個詞：由衷。"},
+  {n:19,c:"哀",z:"ㄞ",zt:["ㄕㄨㄞ","ㄓㄨㄥ","ㄞˊ"],o:["衷","衰","袞"],tips:["T1","T2"],w:[
+    {t:"悲哀",m:"哀：悲傷痛苦。"},
+    {t:"哀莫大於心死",m:"哀：悲痛憂傷的情緒。一個人最可悲的事，莫過於喪失了良知靈魂，變得麻木不仁。",p:"最可悲的事，莫過於喪失良知、變得麻木不仁"},
+    {t:"哀兵必勝",m:"指受壓迫的一方，因懷有悲憤的情緒，必能克敵制勝。",p:"受壓迫的一方懷著悲憤的情緒，一定能打勝仗"}],
+    note:"「衣」中間只有一個「口」：張開口哭。"},
+  {n:20,c:"衰",z:"ㄕㄨㄞ",zt:["ㄞ","ㄓㄨㄥ","ㄕㄨㄞˋ"],o:["衷","哀","袞"],tips:["T1","T2"],w:[
+    {t:"衰弱",m:"衰：減退、由強盛而微弱。不再強健或興盛。"},
+    {t:"門衰祚薄",m:"門庭衰微、福祚淺薄。",p:"門庭衰微，福分淺薄"}],
+    note:"「衣」中間的口被橫線穿過。講義上的手寫標音：門衰祚薄的「祚」念ㄗㄨㄛˋ。"},
+  {n:21,c:"彌",z:"ㄇㄧˊ",zt:["ㄇㄧˇ","ㄋㄧˊ","ㄦˇ"],o:["瀰","獼","邇"],w:[
+    {t:"彌補",m:"彌：填補。補足。",g:"填補"},
+    {t:"日久彌新",m:"彌：更加。比喻禁得起時間的考驗。日子越長久，越能發覺其精神與特質。",g:"更加",p:"禁得起時間的考驗，日子越久越看得出它的精神與特質"},
+    {t:"煙霧彌漫",m:"彌：遍布的。煙霧遍布、滿布。",g:"遍布的",nc:1}],
+    note:"左邊是「弓」，右邊是「爾」。只有「彌漫」也可以寫成「瀰漫」（辭典兩種都收），彌補、日久彌新只能用「彌」。"},
+  {n:22,c:"湛",z:"ㄓㄢˋ",zt:["ㄕㄣˋ","ㄎㄢ","ㄓㄣ"],o:["堪","斟","戡"],tips:["T1","T2"],w:[
+    {t:"球藝精湛",m:"湛：深厚。精良深厚。"},
+    {t:"海水湛藍",m:"湛藍：深藍色。"}],
+    note:"水字旁：水很深，引申成深厚、顏色深。甚家族只有它念ㄓㄢˋ。"},
+  {n:23,c:"堪",z:"ㄎㄢ",zt:["ㄎㄢˋ","ㄓㄢˋ","ㄕㄣˋ"],o:["湛","勘","戡"],tips:["T1","T2"],w:[
+    {t:"不堪一擊",m:"堪：勝任、承受。比喻脆弱，禁不起任何的攻擊或打擊。",g:"勝任、承受",p:"脆弱，禁不起任何的攻擊或打擊"},
+    {t:"情何以堪",m:"堪：勝任、承受。事已違異常情，那種境況如何能忍受？含有感慨或體諒的語氣。",g:"勝任、承受",p:"那種境況怎麼能忍受（含有感慨或體諒的語氣）"},
+    {t:"不堪設想",m:"堪：可以、能夠。比喻事情壞到極點。",g:"可以、能夠",p:"事情壞到極點"},
+    {t:"堪輿",m:"堪，天道。輿，地道。天地的總名。相地、看風水。",g:"天道"}],
+    note:"土字旁。意思是承受得住、可以。念一聲ㄎㄢ。"},
+  {n:24,c:"斟",z:"ㄓㄣ",zt:["ㄓㄢˋ","ㄕㄣˋ","ㄓㄣˋ"],o:["湛","堪","勘"],tips:["T1","T2"],w:[
+    {t:"斟酒",m:"斟：注入、添加。倒酒。",g:"注入、添加"},
+    {t:"字斟句酌",m:"①斟，倒酒。酌，飲酒。斟酌借指飲酒。②斟酌：審度、考慮。逐字逐句皆仔細斟酌、推敲。形容作文章或說話時態度謹慎。",g:"審度、考慮",p:"作文章或說話時態度謹慎，逐字逐句仔細推敲"}],
+    note:"右邊是「斗」（舀酒的勺子）：倒酒要看著倒，引申成仔細考慮。甚家族只有它念ㄓㄣ。"},
+  {n:25,c:"勘",z:"ㄎㄢ",zt:["ㄎㄢˋ","ㄓㄢˋ","ㄕㄣˋ"],o:["堪","戡","斟"],tips:["T1","T2"],w:[
+    {t:"校勘文字",m:"勘：校正、核對。集合同一部書的不同版本，加以研究審定文字上的謬誤與同異。",g:"校正、核對"},
+    {t:"勘測地形",m:"勘：察看、考核。勘察測量。",g:"察看、考核"}],
+    note:"力字旁。念一聲ㄎㄢ，不是四聲。「校勘」的校念ㄐㄧㄠˋ。"},
+  {n:26,c:"戡",z:"ㄎㄢ",zt:["ㄎㄢˋ","ㄓㄢˋ","ㄍㄜ"],o:["勘","堪","湛"],tips:["T1","T2"],w:[
+    {t:"動員戡亂時期",m:"戡：克、平定。民國三十六年七月，國民政府因共產黨的叛亂，下令動員戡亂，此後即稱為「動員戡亂時期」。"}],
+    note:"戈字旁（武器）：用武力平定。念一聲ㄎㄢ。"},
+  {n:27,c:"餒",z:"ㄋㄟˇ",zt:["ㄙㄨㄟ","ㄊㄨㄛˇ","ㄋㄟˋ"],o:["綏","妥","餃"],tips:["T1","T2"],w:[
+    {t:"氣餒",m:"餒：沮喪、失去勇氣。喪失鬥志，失去勇氣和信心。"},
+    {t:"勝不驕，敗不餒",m:"勝利了不驕傲，失敗了也不氣餒。表示不論勝敗，都能保持平常心。",p:"不論勝敗，都能保持平常心"}],
+    note:"食字旁：沒吃飽、沒力氣，引申成洩氣。"},
+  {n:28,c:"綏",z:"ㄙㄨㄟ",zt:["ㄙㄨㄟˊ","ㄋㄟˇ","ㄊㄨㄛˇ"],o:["餒","妥","緩"],tips:["T1","T2"],w:[
+    {t:"綏靖",m:"綏：安撫、平定。"},
+    {t:"綏遠",m:"舊省名。今屬內蒙古自治區。"}],
+    note:"糸字旁。念一聲ㄙㄨㄟ，很容易念成二聲。"},
+  {n:29,c:"翼",z:"ㄧˋ",zt:["ㄐㄧˋ","ㄧˊ","ㄧˇ"],o:["冀","糞","異"],tips:["T1","T2"],w:[
+    {t:"如虎添翼",m:"翼：翅膀。比喻強有力者又增添生力軍，使之更強。",g:"翅膀",p:"強有力的人又增添生力軍，變得更強"},
+    {t:"不翼而飛",m:"比喻物品無故遺失。",p:"物品無故遺失"},
+    {t:"小心翼翼",m:"翼翼：恭謹。非常謹慎，不敢疏忽。",g:"恭謹",p:"非常謹慎，不敢疏忽"}],
+    note:"上面是「羽」：翅膀。"},
+  {n:30,c:"冀",z:"ㄐㄧˋ",zt:["ㄧˋ","ㄐㄧˊ","ㄐㄧ"],o:["翼","糞","異"],tips:["T1","T2"],w:[
+    {t:"有所希冀",m:"冀：希望得到。"}],
+    note:"上面是「北」：希望。上面是「羽」的才是翅膀的「翼」。"},
+  {n:31,c:"漲",z:"ㄓㄤˇ",zt:["ㄓㄤˋ","ㄓㄤ","ㄔㄤˊ"],o:["脹","張","帳"],tips:["T3"],w:[
+    {t:"漲潮",m:"漲：水位升高。",g:"水位升高"},
+    {t:"水位暴漲",m:"漲：水位升高。",g:"水位升高"},
+    {t:"漲價",m:"漲：數目、價錢等的上升、提高。與「跌」相對。",g:"數目、價錢等的上升、提高"}],
+    note:"水位、價錢「升高」念三聲ㄓㄤˇ。體積「變大」、到處「瀰漫」念四聲ㄓㄤˋ。"},
+  {n:32,c:"漲",z:"ㄓㄤˋ",zt:["ㄓㄤˇ","ㄓㄤ","ㄔㄤˋ"],tips:["T3"],w:[
+    {t:"漲大",m:"漲：物體擴張。通「脹」。",g:"物體擴張"},
+    {t:"煙塵漲天",m:"漲：瀰漫。",g:"瀰漫"}],
+    note:"體積變大、到處瀰漫念四聲ㄓㄤˋ。講義註明「漲大」的漲通「脹」。漲潮、漲價念三聲ㄓㄤˇ。"},
+  {n:33,c:"懈",z:"ㄒㄧㄝˋ",zt:["ㄐㄧㄝˇ","ㄒㄧㄝˊ","ㄒㄧㄝˇ"],o:["械","蟹","邂"],w:[
+    {t:"勤奮不懈",m:"懈：怠惰、弛緩不振。勤勉努力而不怠惰。"},
+    {t:"夙夜匪懈",m:"日夜勤奮不懈怠。",p:"日夜勤奮，不懈怠"}],
+    note:"心字旁（忄）加「解」：心鬆開了，就是鬆懈。"},
+  {n:34,c:"鎗",z:"ㄑㄧㄤ",zt:["ㄑㄧㄤˇ","ㄘㄤ","ㄑㄧㄤˋ"],o:["搶","嗆","艙"],alt:["槍"],w:[
+    {t:"臨陣磨鎗",m:"鎗（槍）：一種長柄、金屬尖頭的古代兵器。到了陣前才磨槍。意謂事態急迫，匆忙應變。",p:"事態急迫了才匆忙應變"},
+    {t:"臨渴掘井",m:"比喻事到臨頭才著手準備，為時已晚。",p:"事到臨頭才著手準備，為時已晚",nc:1,nz:1}],
+    note:"講義寫「鎗（槍）」：金字旁、木字旁兩種寫法都可以。"},
+  {n:35,c:"琢",z:"ㄓㄨㄛˊ",zt:["ㄓㄨㄛ","ㄓㄨˊ","ㄓㄨㄛˋ"],o:["啄","逐","涿"],w:[
+    {t:"琢磨",m:"琢：雕磨玉石，或仔細推敲。①雕琢和磨製玉石。②比喻對品德或文章不斷精益求精。③思索、研究。"},
+    {t:"精雕細琢",m:"精心細緻的雕刻琢磨。形容做事仔細用心。多指藝術品的創作。",p:"做事仔細用心（多指藝術品的創作）"}],
+    note:"玉字旁（王）：雕玉。口字旁的「啄」是鳥用嘴啄。"},
+  {n:36,c:"穎",z:"ㄧㄥˇ",zt:["ㄧㄥˊ","ㄑㄧㄥˇ","ㄧㄥˋ"],o:["潁","頃","穩"],w:[
+    {t:"脫穎而出",m:"穎：禾的尖端，物體尖銳的末端。顯露才能，超越眾人。",g:"禾的尖端，物體尖銳的末端",p:"顯露才能，超越眾人"},
+    {t:"聰穎",m:"聰明穎悟。",g:"聰明"},
+    {t:"新穎",m:"穎：新的、特出的。新奇別緻。",g:"新的、特出的"}],
+    note:"左下角是「禾」：稻穗的尖端。尖端冒出來，就是脫穎而出。"},
+  {n:37,c:"札",z:"ㄓㄚˊ",zt:["ㄓㄚ","ㄓㄚˋ","ㄓㄚˇ"],o:["紮","軋","朴"],tips:["T1","T2"],w:[
+    {t:"手札",m:"親手寫的書信。"},
+    {t:"信札",m:"札：古時用以寫字的小木片。今泛指書信、文件。"}],
+    note:"木字旁：古時候寫字用的小木片，後來指書信。"},
+  {n:38,c:"紮",z:"ㄓㄚˊ",zt:["ㄓㄚ","ㄓㄚˋ","ㄔㄚˊ"],o:["軋","匝","砸"],tips:["T2"],w:[
+    {t:"駐紮",m:"紮：軍隊屯駐。",g:"軍隊屯駐"},
+    {t:"包紮傷口",m:"紮：綑綁、纏束。",g:"綑綁、纏束"}],
+    note:"下面是「糸」：用繩子綁。軍隊停下來紮營，也用這個字。"},
+  {n:39,c:"扎",z:"ㄓㄚˊ",zt:["ㄓㄚ","ㄓㄚˋ","ㄓㄚˇ"],o:["札","軋","孔"],tips:["T2","T3"],w:[
+    {t:"掙扎",m:"扎：與「掙」字連用。勉強支撐或奮力抵抗。"}],
+    note:"「掙扎」念二聲ㄓㄚˊ。扎針、扎根念一聲ㄓㄚ。"},
+  {n:40,c:"扎",z:"ㄓㄚ",zt:["ㄓㄚˊ","ㄓㄚˋ","ㄓㄚˇ"],o:["札","軋","孔"],tips:["T2","T3"],w:[
+    {t:"扎了一針",m:"扎：刺。",g:"刺"},
+    {t:"往下扎根",m:"扎：鑽入、深入。",g:"鑽入、深入"}],
+    note:"手字旁：用手刺進去。刺、鑽入念一聲ㄓㄚ；掙扎念二聲ㄓㄚˊ。"},
+  {n:41,c:"璞",z:"ㄆㄨˊ",zt:["ㄆㄨ","ㄆㄨˇ","ㄅㄨˊ"],o:["樸","撲","僕"],tips:["T1","T2"],w:[
+    {t:"待琢磨的璞玉",m:"璞：未經雕琢的玉石。",g:"未經雕琢的玉石"},
+    {t:"反璞歸真",m:"璞：比喻人純樸的本質。回復到本初的質樸境界。",g:"比喻人純樸的本質",p:"回復到本來質樸的境界",nc:1}],
+    note:"玉字旁（王）：還沒雕過的玉。"},
+  {n:42,c:"樸",z:"ㄆㄨˊ",zt:["ㄆㄨ","ㄆㄨˇ","ㄆㄨˋ"],o:["璞","撲","僕"],tips:["T1","T2"],w:[
+    {t:"生活儉樸",m:"儉樸：節約不奢侈。"},
+    {t:"質樸無華",m:"樸素實在，不浮華。",p:"樸素實在，不浮華"}],
+    note:"木字旁：還沒加工的木頭，引申成樸素、實在。"},
+  {n:43,c:"撲",z:"ㄆㄨ",zt:["ㄆㄨˊ","ㄆㄨˇ","ㄅㄨ"],o:["璞","樸","僕"],tips:["T1","T2"],w:[
+    {t:"撲滅蚊蠅",m:"撲：拍打。",g:"拍打"},
+    {t:"全面撲殺",m:"撲：捕捉。",g:"捕捉"},
+    {t:"飛蛾撲火",m:"撲：向前猛衝。比喻自尋死路、自取滅亡。",g:"向前猛衝",p:"自尋死路、自取滅亡"}],
+    note:"手字旁：用手拍、用手抓。菐家族只有它念一聲ㄆㄨ。"},
+  {n:44,c:"僕",z:"ㄆㄨˊ",zt:["ㄆㄨ","ㄆㄨˇ","ㄅㄨˊ"],o:["璞","樸","撲"],tips:["T1","T2"],w:[
+    {t:"僕人",m:"僕：供人使喚的工役或車夫。"}],
+    note:"人字旁：被使喚的「人」。"},
+  {n:45,c:"詮",z:"ㄑㄩㄢˊ",zt:["ㄕㄨㄢ","ㄑㄩㄢ","ㄑㄩㄢˇ"],o:["銓","筌","痊"],tips:["T1","T2"],w:[
+    {t:"詮釋",m:"詮：解釋、評說事理。對文字解釋，或指解釋的文字。"}],
+    note:"言字旁：用話解釋。"},
+  {n:46,c:"筌",z:"ㄑㄩㄢˊ",zt:["ㄕㄨㄢ","ㄑㄩㄢ","ㄑㄩㄢˇ"],o:["詮","銓","痊"],tips:["T1","T2"],w:[
+    {t:"得魚忘筌",m:"筌：捕魚的竹器。比喻悟道者忘其形骸。比喻人在成功後就忘本背恩。",p:"成功之後就忘本背恩（也比喻悟道的人忘了形骸）"}],
+    note:"竹字頭：竹子編的捕魚器。"},
+  {n:47,c:"銓",z:"ㄑㄩㄢˊ",zt:["ㄕㄨㄢ","ㄑㄩㄢ","ㄑㄩㄢˇ"],o:["詮","筌","痊"],tips:["T1","T2"],w:[
+    {t:"銓敘",m:"銓：選擇官吏。考核官員的資歷、功績等，以定其官職的等第和升貶。"}],
+    note:"金字旁：像用秤來衡量，選拔官員。"},
+  {n:48,c:"栓",z:"ㄕㄨㄢ",zt:["ㄑㄩㄢˊ","ㄕㄨㄢˋ","ㄓㄨㄢ"],o:["拴","詮","銓"],tips:["T1","T2"],w:[
+    {t:"消防栓",m:"栓：器物上可以開關的活門。",g:"器物上可以開關的活門"},
+    {t:"靜脈栓塞",m:"栓：阻塞。血塊或阻塞物隨血液流至較窄的血管中時，造成靜脈阻塞的現象。",g:"阻塞"}],
+    note:"木字旁：塞子、開關。全家族裡，栓、拴念ㄕㄨㄢ。"},
+  {n:49,c:"拴",z:"ㄕㄨㄢ",zt:["ㄑㄩㄢˊ","ㄕㄨㄢˋ","ㄓㄨㄢ"],o:["栓","詮","痊"],tips:["T1","T2"],w:[
+    {t:"拴住",m:"拴：繫、綁。"}],
+    note:"手字旁：用手綁住。"},
+  {n:50,c:"徒",z:"ㄊㄨˊ",zt:["ㄒㄧˇ","ㄊㄨˇ","ㄉㄨˋ"],o:["徙","從","陡"],w:[
+    {t:"徒步",m:"徒：步行。",g:"步行"},
+    {t:"暴徒",m:"徒：人，多指壞人。",g:"人，多指壞人"},
+    {t:"信徒",m:"徒：服膺、信仰某一宗教或學說的人。",g:"信仰某一宗教或學說的人"},
+    {t:"學徒",m:"徒：門人、弟子。",g:"門人、弟子"},
+    {t:"無期徒刑",m:"徒：一種拘禁犯人，強服勞役的刑罰。無期限的徒刑，終身囚禁，為最重的自由刑。",g:"拘禁犯人、強服勞役的刑罰"},
+    {t:"徒增煩惱",m:"徒：但、僅。",g:"但、僅"},
+    {t:"徒勞無功",m:"徒：白白的、平白。白白浪費精力，沒有任何效益。",g:"白白的、平白",p:"白白浪費精力，沒有任何效益"},
+    {t:"今徒不然",m:"徒：卻、竟然。",g:"卻、竟然"},
+    {t:"徒手搏虎",m:"徒：空的、不憑藉什麼的。",g:"空的、不憑藉什麼的"}],
+    note:"右上是「土」。右上是「止」的「徙」念ㄒㄧˇ，是搬遷。"}
+];
+const LAST_N = 50;
+const SEGS = [[1,13],[14,26],[27,36],[37,50]];
+
+// 一字多義、成語比喻兩種題目，直接從上面的 g、p 欄位整理出來
+ITEMS.forEach(it=>{ it.id = it.id || String(it.n); });
+let SENSES = [], IDIOMS = [];
+ITEMS.forEach(it=>it.w.forEach(w=>{
+  if(w.g) SENSES.push({c:it.sc||it.c, t:w.t, m:w.g, n:it.n});
+  if(w.p) IDIOMS.push({t:w.t, m:w.p, n:it.n, full:w.m});
+}));
+// 同一個字至少要有兩個不同意思，才出一字多義
+SENSES = SENSES.filter(s=>new Set(SENSES.filter(x=>x.c===s.c).map(x=>x.m)).size>=2);
+
+const TIP_NAME = {T1:"第 1 招：看部首選字",T2:"第 2 招：同一家不同音",T3:"第 3 招：破音字看意思",T4:"第 4 招：一字多義代入法",T5:"第 5 招：成語抓比喻"};
+
+// ═══════════ 工具 ═══════════
+const $ = s => document.querySelector(s);
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick = (a,n) => shuffle(a.slice()).slice(0,n);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const blankify = (t,c) => esc(t).split(c).join('<span class="blank">◯</span>');
+const highlight = (t,c) => esc(t).split(c).join('<span class="hl">'+c+'</span>');
+const BYID = {}; ITEMS.forEach(it=>{ BYID[it.id]=it; });
+const canC = it => !!it.o && it.w.some(w=>!w.nc);
+const canZ = it => !it.nz;
+
+function charOptions(item){ return shuffle([item.c, ...item.o]); }
+function zyOptions(item){ return shuffle([item.z, ...item.zt.slice(0,3)]); }
+// 一字多義選項：同一個字的其他意思優先，不夠再從別的字補
+function senseOptions(s){
+  let same = [...new Set(SENSES.filter(x=>x.c===s.c && x.m!==s.m).map(x=>x.m))];
+  let opts = pick(same,3);
+  if(opts.length<3){
+    const other = [...new Set(SENSES.filter(x=>x.c!==s.c && x.m!==s.m && !opts.includes(x.m)).map(x=>x.m))];
+    opts = opts.concat(pick(other,3-opts.length));
+  }
+  return shuffle([s.m, ...opts]);
+}
+function idiomOptions(d){
+  return shuffle([d.m, ...pick([...new Set(IDIOMS.filter(x=>x.m!==d.m && x.n!==d.n).map(x=>x.m))],3)]);
+}
+
+// ═══════════ 題目物件 ═══════════
+// {kind:"z"|"c", item, word}  {kind:"s", sense}  {kind:"p", idiom}
+function qKey(q){
+  if(q.kind==="s") return `s:${q.sense.t}:${q.sense.c}`;
+  if(q.kind==="p") return `p:${q.idiom.t}`;
+  return `${q.kind}:${q.item.id}`;
+}
+function keyToQ(k){
+  const p=k.split(":");
+  if(p[0]==="s"){ const s=SENSES.find(x=>x.t===p[1] && x.c===p[2]); return s?{kind:"s",sense:s}:null; }
+  if(p[0]==="p"){ const d=IDIOMS.find(x=>x.t===p[1]); return d?{kind:"p",idiom:d}:null; }
+  const it=BYID[p[1]]; if(!it) return null;
+  if(p[0]==="c" && !canC(it)) return null;
+  if(p[0]==="z" && !canZ(it)) return null;
+  return {kind:p[0], item:it};
+}
+const qNo = q => q.kind==="s"?q.sense.n : q.kind==="p"?q.idiom.n : q.item.n;
+const ALLK = ["z","c","s","p"];
+function allQuestions(kinds, from, to){
+  const qs=[];
+  if(kinds.includes("z")) ITEMS.forEach(it=>{ if(canZ(it)) qs.push({kind:"z",item:it}); });
+  if(kinds.includes("c")) ITEMS.forEach(it=>{ if(canC(it)) qs.push({kind:"c",item:it}); });
+  if(kinds.includes("s")) SENSES.forEach(s=>qs.push({kind:"s",sense:s}));
+  if(kinds.includes("p")) IDIOMS.forEach(d=>qs.push({kind:"p",idiom:d}));
+  if(from===undefined) return qs;
+  return qs.filter(q=>{ const n=qNo(q); return n>=from && n<=to; });
+}
+function tipQuestions(tip){
+  if(tip==="T4") return pick(allQuestions(["s"]),8);
+  if(tip==="T5") return pick(allQuestions(["p"]),8);
+  const qs=[];
+  ITEMS.filter(it=>(it.tips||[]).includes(tip)).forEach(it=>{
+    if(tip==="T1" && canC(it)) qs.push({kind:"c",item:it}); else if(canZ(it)) qs.push({kind:"z",item:it});
+  });
+  return pick(qs,8);
+}
+
+// ═══════════ 儲存（localStorage，讀寫失敗也不影響練習） ═══════════
+function loadJ(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}"); }catch(e){ return {}; } }
+function saveJ(k,o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
+// 錯題本
+const WKEY = "b1l9_yinyuejia_wrong_v1";
+const loadWrong = () => loadJ(WKEY), saveWrong = o => saveJ(WKEY,o);
+function markWrong(key, guessed){ const w=loadWrong(); w[key]={okStreak:0, t:Date.now()}; if(guessed) w[key].g=1; saveWrong(w); }
+function markRight(key){ const w=loadWrong(); if(!w[key]) return; w[key].okStreak=(w[key].okStreak||0)+1; if(w[key].okStreak>=2) delete w[key]; saveWrong(w); }
+// 熟練度：b=0 剛答錯、1 練習中、2 熟了。第一次就答對直接到 2；答錯歸 0，之後要連對兩次
+const PKEY = "b1l9_yinyuejia_prog_v1";
+const loadProg = () => loadJ(PKEY);
+// 用猜的：就算猜對也只到 1（練習中），不算熟
+function grade(key, ok, guessed){
+  const p=loadProg(), e=p[key];
+  p[key] = {b: !ok ? 0 : guessed ? 1 : (e ? Math.min(2,e.b+1) : 2), t:Date.now()};
+  saveJ(PKEY,p);
+}
+function statsOf(from,to){
+  const p=loadProg(); const s={total:0, done:0, learn:0, fresh:0};
+  allQuestions(ALLK,from,to).forEach(q=>{ const e=p[qKey(q)]; s.total++; if(!e) s.fresh++; else if(e.b>=2) s.done++; else s.learn++; });
+  return s;
+}
+const SMART_N = 12;
+function smartList(){
+  const p=loadProg(); const wrong=[], learning=[], fresh=[];
+  allQuestions(ALLK,cfg.from,cfg.to).forEach(q=>{ const e=p[qKey(q)]; if(!e) fresh.push(q); else if(e.b===0) wrong.push({q,t:e.t}); else if(e.b===1) learning.push({q,t:e.t}); });
+  const byT=(a,b)=>a.t-b.t;
+  const list=[...wrong.sort(byT).map(x=>x.q), ...learning.sort(byT).map(x=>x.q), ...shuffle(fresh)].slice(0,SMART_N);
+  return shuffle(list);
+}
+
+// ═══════════ 分頁切換 ═══════════
+function showPanel(id){
+  document.querySelectorAll("section.panel").forEach(p=>p.classList.toggle("show", p.id===id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active", b.dataset.t===id));
+  if(id==="pWrong") renderWrongBook();
+  if(id==="pDict") renderDict($("#dictQ").value);
+  if(id==="pStart") updatePool();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.t)));
+
+// 訣竅頁：點字翻答案、按鈕練習
+document.querySelectorAll(".fl").forEach(el=>el.addEventListener("click",()=>el.classList.toggle("open")));
+document.querySelectorAll("[data-tip]").forEach(b=>b.addEventListener("click",()=>{
+  quizSource = TIP_NAME[b.dataset.tip];
+  startQuiz(tipQuestions(b.dataset.tip), false);
+}));
+
+// ═══════════ 設定頁 ═══════════
+let cfg = {type:"z", mode:"mc", count:"10", range:"1-50", from:1, to:LAST_N};
+const TYPE_NOTE = {
+  z:"選注音：紅字在這個詞裡怎麼念。破音字（徵、率、漲、扎）要先看意思。",
+  c:"看詞選字：詞裡挖掉一個字，從長得很像的字裡挑出對的。",
+  s:"一字多義：同一個字在不同詞裡意思不同。把選項代回去念念看。",
+  p:"成語比喻：選出成語真正要比喻（形容）的意思。",
+  all:"四種題型混著出，最接近真正考試的感覺。"
+};
+function bindChips(id, key, cb){
+  $("#"+id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    $("#"+id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); cfg[key]=b.dataset.v; if(cb) cb();
+  }));
+}
+function kindsOf(){ return cfg.type==="all" ? ALLK : [cfg.type]; }
+function renderSegs(){
+  $("#segBox").innerHTML = SEGS.map(([a,b])=>{
+    const s=statsOf(a,b); const chars=[...new Set(ITEMS.filter(it=>it.n>=a&&it.n<=b).map(it=>it.c))].slice(0,6).join("");
+    return `<div data-v="${a}-${b}" class="${cfg.range===a+"-"+b?"on":""}"><b>第 ${a}～${b} 組</b>${chars}…<div class="bar"><i style="width:${s.total?s.done/s.total*100:0}%"></i></div>熟了 ${s.done}／${s.total} 題</div>`;
+  }).join("");
+  $("#segBox").querySelectorAll("div[data-v]").forEach(d=>d.addEventListener("click",()=>setRange(d.dataset.v)));
+}
+function setRange(v){
+  cfg.range=v;
+  $("#selRange").querySelectorAll("button").forEach(x=>x.classList.toggle("on", x.dataset.v===v));
+  $("#rangeRow").classList.toggle("show", v==="custom");
+  if(v==="custom"){ cfg.from=+$("#rFrom").value; cfg.to=+$("#rTo").value; if(cfg.from>cfg.to){ [cfg.from,cfg.to]=[cfg.to,cfg.from]; } }
+  else { const [a,b]=v.split("-").map(Number); cfg.from=a; cfg.to=b; }
+  updatePool();
+}
+function updatePool(){
+  renderSegs();
+  const n = allQuestions(kindsOf(), cfg.from, cfg.to).length;
+  $("#poolN").textContent = n; $("#typeNote").textContent=TYPE_NOTE[cfg.type];
+  const its = ITEMS.filter(it=>it.n>=cfg.from && it.n<=cfg.to).map(it=>it.c);
+  $("#rangeNote").textContent = `現在選的是第 ${cfg.from}～${cfg.to} 組：${[...new Set(its)].join("、")}`;
+  $("#btnStart").disabled = !n;
+  const s=statsOf(cfg.from,cfg.to); const left=s.learn+s.fresh;
+  $("#smartStat").innerHTML = `這一段共 <b>${s.total}</b> 題：熟了 <b>${s.done}</b>、要再練 <b>${s.learn}</b>、還沒做過 <b>${s.fresh}</b>。` + (left ? `大約再 ${Math.ceil(left/SMART_N)} 回可以全部碰過一次。` : "全部熟了！");
+  $("#btnSmart").style.display = left ? "block" : "none";
+  $("#btnReview").style.display = left ? "none" : "block";
+}
+(function(){
+  let h=""; for(let i=1;i<=LAST_N;i++) h+=`<option value="${i}">${i}</option>`;
+  $("#rFrom").innerHTML=h; $("#rTo").innerHTML=h; $("#rFrom").value="1"; $("#rTo").value=String(LAST_N);
+  const onSel=()=>setRange("custom");
+  $("#rFrom").addEventListener("change",onSel); $("#rTo").addEventListener("change",onSel);
+})();
+$("#selRange").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>setRange(b.dataset.v)));
+bindChips("selType","type",updatePool);
+bindChips("selMode","mode");
+bindChips("selCount","count");
+updatePool();
+
+// ═══════════ 出題流程 ═══════════
+let quiz = {list:[], i:0, score:0, wrong:[], answered:false, smart:false};
+let quizSource = "";
+const KIND_NAME = {c:"看詞選字（形）", z:"選注音（音）", s:"一字多義（義）", p:"成語比喻（義）"};
+const rangeName = () => (cfg.from===1 && cfg.to===LAST_N) ? "" : `第 ${cfg.from}～${cfg.to} 組`;
+
+function startQuiz(list, smart){
+  if(!list.length) return;
+  quiz = {list, i:0, score:0, wrong:[], answered:false, smart:!!smart};
+  showPanel("pQuiz"); renderQ();
+}
+function startSmart(){ quizSource = "聰明複習" + (rangeName()?"・"+rangeName():""); startQuiz(smartList(), true); }
+$("#btnSmart").addEventListener("click", startSmart);
+$("#btnSmartAgain").addEventListener("click", ()=>{ if(smartList().length) startSmart(); else showPanel("pStart"); });
+$("#btnReview").addEventListener("click", ()=>{ quizSource="驗收"; startQuiz(pick(allQuestions(ALLK,cfg.from,cfg.to),SMART_N), false); });
+$("#btnStart").addEventListener("click",()=>{
+  quizSource = rangeName();
+  let pool = shuffle(allQuestions(kindsOf(), cfg.from, cfg.to));
+  const n = parseInt(cfg.count,10); if(n>0) pool = pool.slice(0,n);
+  startQuiz(pool, false);
+});
+
+function addOpt(text, correct, cls){
+  const b=document.createElement("button"); if(cls) b.className=cls; b.textContent=text;
+  b.addEventListener("click",()=>answer(text===correct, b, correct));
+  $("#qOpts").appendChild(b);
+}
+
+function renderQ(){
+  const q = quiz.list[quiz.i];
+  quiz.answered=false;
+  $("#barFill").style.width = (quiz.i/quiz.list.length*100)+"%";
+  $("#mProg").textContent = `第 ${quiz.i+1} / ${quiz.list.length} 題` + (quizSource?`　${quizSource}`:"");
+  $("#mScore").textContent = `答對 ${quiz.score} 題`;
+  $("#qTag").textContent = KIND_NAME[q.kind];
+  $("#qRetry").style.display = q.retry ? "inline-block" : "none";
+  $("#qFb").className="fb"; $("#qFb").innerHTML="";
+  $("#btnNext").style.display="none";
+  $("#qOpts").innerHTML=""; $("#qOpts").className="opts";
+  $("#qType").style.display="none"; $("#hintTxt").textContent=""; $("#qHw").style.display="none";
+  $("#qClue").style.display="block";
+  $("#qGuess").checked=false; $("#qGuess").disabled=false;
+
+  if(q.kind==="z"){
+    const it=q.item; q.word = q.word || pick(it.w.filter(w=>!w.nz),1)[0];
+    $("#qNum").textContent = `講義第 ${it.n} 組`;
+    $("#qStem").innerHTML = `<div>紅字在這個詞裡怎麼念？</div><div class="words">${highlight(q.word.t,it.c)}</div>`;
+    $("#qClue").innerHTML = `<b>意思</b>：${esc(q.word.m)}`;
+    zyOptions(it).forEach(z=>addOpt(z, it.z, "zy"));
+  }else if(q.kind==="c"){
+    const it=q.item; q.word = q.word || pick(it.w.filter(w=>!w.nc),1)[0];
+    $("#qNum").textContent = `講義第 ${it.n} 組`;
+    $("#qStem").innerHTML = `<div>◯ 要填哪一個字？</div><div class="words">${blankify(q.word.t,it.c)}</div>`;
+    $("#qClue").innerHTML = `<b>意思</b>：${esc(q.word.m)}`;
+    if(cfg.mode==="hw"){
+      $("#qHw").style.display="flex"; hwReset(it.c);
+    }else if(cfg.mode==="tp"){
+      $("#qType").style.display="block"; $("#typeIn").value=""; setTimeout(()=>$("#typeIn").focus(),50);
+    }else{
+      charOptions(it).forEach(ch=>addOpt(ch, it.c, "big"));
+    }
+  }else if(q.kind==="s"){
+    const s=q.sense;
+    $("#qNum").textContent = `「${s.c}」的意思`;
+    $("#qStem").innerHTML = `<div>紅字在這裡是什麼意思？</div><div class="words">${highlight(s.t,s.c)}</div>`;
+    $("#qClue").innerHTML = `<b>代入法</b>：把每個選項換進去念一次，最通順的就是答案。`;
+    $("#qOpts").className="opts one";
+    senseOptions(s).forEach(m=>addOpt(m, s.m));
+  }else{
+    const d=q.idiom;
+    $("#qNum").textContent = "成語・詞語";
+    $("#qStem").innerHTML = `<div>這個詞比喻（形容）什麼？</div><div class="words">${esc(d.t)}</div>`;
+    $("#qClue").style.display="none";
+    $("#qOpts").className="opts one";
+    idiomOptions(d).forEach(m=>addOpt(m, d.m));
+  }
+}
+
+function explainHTML(q){
+  if(q.kind==="z"||q.kind==="c"){
+    const it=q.item;
+    const words = it.w.map(w=>`<i>${esc(w.t)}</i> ${esc(w.m)}`).join("<br>");
+    const alt = it.alt ? `　也可寫「${esc(it.alt.join("、"))}」` : "";
+    return `<span class="mean">${esc(it.c)}${it.z?`（${esc(it.z)}）`:""}${alt}<br>${words}</span>` + (it.note?`<span class="trick">記法：${esc(it.note)}</span>`:"");
+  }
+  if(q.kind==="s"){
+    const s=q.sense;
+    const sibs = SENSES.filter(x=>x.c===s.c).map(x=>`<i>${esc(x.t)}</i> ${esc(x.m)}`).join("<br>");
+    return `<span class="mean">「${esc(s.c)}」在講義裡的意思：<br>${sibs}</span>`;
+  }
+  return `<span class="mean"><i>${esc(q.idiom.t)}</i> ${esc(q.idiom.full)}</span>`;
+}
+function answer(ok, btn, correct){
+  if(quiz.answered) return;
+  quiz.answered=true;
+  const q=quiz.list[quiz.i];
+  $("#qOpts").querySelectorAll("button").forEach(b=>{ b.disabled=true; if(b.textContent===correct) b.classList.add("ok"); });
+  if(btn && btn.id==="btnTypeGo") btn=null;
+  const fb=$("#qFb"); const key=qKey(q);
+  const guessed=$("#qGuess").checked; $("#qGuess").disabled=true;
+  grade(key, ok, guessed);
+  if(ok && guessed){
+    quiz.score++; markWrong(key, true);
+    if(!q.retry) quiz.wrong.push({...q, gs:true});
+    fb.className="fb ok"; fb.innerHTML = `猜對了！<b>${esc(correct)}</b>　因為是用猜的，這題先收進錯題本，下次再確認一次。` + explainHTML(q);
+  }else if(ok){
+    quiz.score++; markRight(key);
+    fb.className="fb ok"; fb.innerHTML = `答對了！<b>${esc(correct)}</b>` + explainHTML(q);
+  }else{
+    if(btn) btn.classList.add("no");
+    if(!q.retry) quiz.wrong.push(q);
+    markWrong(key);
+    // 聰明複習：答錯的題隔三題再出一次（同一題最多補考一次）
+    if(quiz.smart && !q.retry) quiz.list.splice(Math.min(quiz.i+4, quiz.list.length), 0, {...q, word:undefined, retry:true});
+    fb.className="fb no"; fb.innerHTML = `正確答案是 <b>${esc(correct)}</b>` + explainHTML(q);
+  }
+  $("#mScore").textContent = `答對 ${quiz.score} 題`;
+  $("#btnNext").style.display="block";
+  $("#btnNext").textContent = quiz.i+1<quiz.list.length ? "下一題 →" : "看結果";
+}
+// ═══════════ 手寫格 ═══════════
+const hwCv=$("#hwCv"), hwCtx=hwCv.getContext("2d");
+let hwDrawing=false, hwHasInk=false;
+function hwGrid(){
+  const w=hwCv.width, h=hwCv.height;
+  hwCtx.clearRect(0,0,w,h);
+  hwCtx.save(); hwCtx.strokeStyle="#cfe3e0"; hwCtx.setLineDash([8,8]); hwCtx.lineWidth=2;
+  hwCtx.beginPath(); hwCtx.moveTo(w/2,0); hwCtx.lineTo(w/2,h); hwCtx.moveTo(0,h/2); hwCtx.lineTo(w,h/2);
+  hwCtx.moveTo(0,0); hwCtx.lineTo(w,h); hwCtx.moveTo(w,0); hwCtx.lineTo(0,h); hwCtx.stroke(); hwCtx.restore();
+}
+function hwSize(){
+  const r=$("#hwBox").getBoundingClientRect(); const dpr=window.devicePixelRatio||1;
+  hwCv.width=Math.round(r.width*dpr); hwCv.height=Math.round(r.height*dpr);
+  hwGrid();
+}
+function hwReset(ch){
+  $("#hwAns").textContent=ch; $("#hwBox").classList.remove("show");
+  $("#hwRow1").style.display="flex"; $("#hwRow2").style.display="none";
+  $("#hwTip").textContent="在格子裡把字寫出來";
+  hwHasInk=false; setTimeout(hwSize,0);
+}
+function hwPos(e){ const r=hwCv.getBoundingClientRect(); const sx=hwCv.width/r.width, sy=hwCv.height/r.height; return [(e.clientX-r.left)*sx,(e.clientY-r.top)*sy]; }
+hwCv.addEventListener("pointerdown",e=>{ if($("#hwBox").classList.contains("show")) return; hwDrawing=true; hwCv.setPointerCapture(e.pointerId); const [x,y]=hwPos(e);
+  hwCtx.strokeStyle="#1f2937"; hwCtx.lineWidth=Math.max(6, hwCv.width/36); hwCtx.lineCap="round"; hwCtx.lineJoin="round"; hwCtx.setLineDash([]);
+  hwCtx.beginPath(); hwCtx.moveTo(x,y); hwCtx.lineTo(x+0.1,y+0.1); hwCtx.stroke(); hwHasInk=true; });
+hwCv.addEventListener("pointermove",e=>{ if(!hwDrawing) return; const [x,y]=hwPos(e); hwCtx.lineTo(x,y); hwCtx.stroke(); });
+["pointerup","pointercancel","pointerleave"].forEach(ev=>hwCv.addEventListener(ev,()=>{ hwDrawing=false; }));
+window.addEventListener("resize",()=>{ if($("#qHw").style.display!=="none" && !hwHasInk) hwSize(); });
+$("#hwClear").addEventListener("click",()=>{ hwGrid(); hwHasInk=false; });
+$("#hwReveal").addEventListener("click",()=>{
+  if(quiz.answered) return;
+  if(!hwHasInk && !confirm("還沒寫字，直接看答案嗎？")) return;
+  $("#hwBox").classList.add("show"); $("#hwRow1").style.display="none"; $("#hwRow2").style.display="flex";
+  $("#hwTip").textContent="紅字是正確答案。對照一下，你寫對了嗎？";
+});
+$("#hwOk").addEventListener("click",()=>{ const q=quiz.list[quiz.i]; if(q.kind==="c"){ $("#hwRow2").style.display="none"; answer(true,null,q.item.c); } });
+$("#hwNo").addEventListener("click",()=>{ const q=quiz.list[quiz.i]; if(q.kind==="c"){ $("#hwRow2").style.display="none"; answer(false,null,q.item.c); } });
+
+function answerTyped(){
+  if(quiz.answered) return;
+  const q=quiz.list[quiz.i]; if(q.kind!=="c") return;
+  const v=$("#typeIn").value.trim(); if(!v) return;
+  answer(v===q.item.c || (q.item.alt||[]).includes(v), $("#btnTypeGo"), q.item.c);
+}
+$("#btnTypeGo").addEventListener("click", answerTyped);
+$("#typeIn").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); if(quiz.answered) nextQ(); else answerTyped(); } });
+$("#btnHint").addEventListener("click", ()=>{ const q=quiz.list[quiz.i]; if(q.kind==="c") $("#hintTxt").textContent = `　注音：${q.item.z}`; });
+function nextQ(){
+  if(!quiz.answered) return;
+  quiz.i++;
+  if(quiz.i<quiz.list.length) renderQ(); else showDone();
+}
+$("#btnNext").addEventListener("click", nextQ);
+$("#btnQuit").addEventListener("click", ()=>{
+  if(quiz.i===0 && !quiz.answered){ showPanel("pStart"); return; }
+  quiz.list=quiz.list.slice(0, quiz.answered ? quiz.i+1 : quiz.i);
+  showDone();
+});
+
+function wrongLine(q){
+  const gt = q.gs ? '<span class="gtag">猜對的</span>' : "";
+  const lc = q.gs ? ' class="gs"' : "";
+  if(q.kind==="s") return `<li${lc}><b>${esc(q.sense.t)}</b>${gt} <span style="display:inline">一字多義・「${esc(q.sense.c)}」</span><span>${esc(q.sense.m)}</span></li>`;
+  if(q.kind==="p") return `<li${lc}><b>${esc(q.idiom.t)}</b>${gt} <span style="display:inline">成語比喻</span><span>${esc(q.idiom.m)}</span></li>`;
+  const it=q.item;
+  return `<li${lc}><b>${esc(it.c)}（${esc(it.z)}）</b>${gt} <span style="display:inline">講義第 ${it.n} 組・${KIND_NAME[q.kind]}</span><span>${it.w.map(w=>esc(w.t)).join("、")}</span></li>`;
+}
+function showDone(){
+  const total=quiz.list.length;
+  $("#dScore").textContent = `${quiz.score} / ${total}`;
+  const r = total? quiz.score/total : 0;
+  $("#dSay").textContent = r===1 ? "全對！這組你已經很熟了。" : r>=.8 ? "很好，把錯的幾題再看一次就穩了。" : r>=.5 ? "過半了。錯的題目回「五個訣竅」找那一家的比較表再看一次。" : "沒關係，先去「五個訣竅」和「形音義表」看一遍再回來。";
+  const s=statsOf(cfg.from,cfg.to);
+  $("#dProg").textContent = `第 ${cfg.from}～${cfg.to} 組的進度：熟了 ${s.done}／${s.total} 題，要再練 ${s.learn} 題，還沒做過 ${s.fresh} 題。`;
+  const left = s.learn+s.fresh;
+  $("#btnSmartAgain").textContent = left ? "再來一回聰明複習" : "這一段全部熟了，回去換下一段";
+  const box=$("#dWrongBox");
+  if(quiz.wrong.length){
+    box.innerHTML = `<h2 style="font-size:1rem;color:var(--red);margin-top:6px">這次答錯或用猜的題目</h2><ul class="wronglist">${quiz.wrong.map(wrongLine).join("")}</ul>`;
+    $("#btnAgainWrong").style.display="block";
+  }else{ box.innerHTML=""; $("#btnAgainWrong").style.display="none"; }
+  showPanel("pDone");
+}
+$("#btnAgainWrong").addEventListener("click", ()=>startQuiz(shuffle(quiz.wrong.map(q=>({...q, word:undefined, retry:false, gs:false}))), false));
+$("#btnBackStart").addEventListener("click", ()=>showPanel("pStart"));
+
+// ═══════════ 形音義表 ═══════════
+function renderDict(qs){
+  qs=(qs||"").trim();
+  const list = ITEMS.filter(it=>{
+    if(!qs) return true;
+    if(it.c.includes(qs) || (it.z||"").includes(qs)) return true;
+    return it.w.some(w=>w.t.includes(qs) || w.m.includes(qs));
+  });
+  $("#dictList").innerHTML = list.length ? list.map(it=>`
+    <li>
+      <div class="head"><span class="n">${it.n}</span><span class="c">${esc(it.c)}</span>${it.z?`<span class="r">${esc(it.z)}</span>`:""}${it.alt?`<span class="fam">也可寫：${esc(it.alt.join("、"))}</span>`:""}${it.o?`<span class="fam">別寫成：${esc(it.o.join("・"))}</span>`:""}</div>
+      <div class="w">${it.w.map(w=>`<b>${esc(w.t).split(it.c).join(`<em>${it.c}</em>`)}</b>　<span>${esc(w.m)}</span>`).join("<br>")}</div>
+      ${it.note?`<div class="t">記法：${esc(it.note)}</div>`:""}
+    </li>`).join("") : `<div class="empty">找不到「${esc(qs)}」，換個字試試。</div>`;
+}
+$("#dictQ").addEventListener("input", e=>renderDict(e.target.value));
+
+// ═══════════ 錯題本 ═══════════
+function wrongToQuestions(){ const w=loadWrong(); return Object.keys(w).map(k=>{ const q=keyToQ(k); if(q && w[k].g) q.gs=true; return q; }).filter(Boolean); }
+function renderWrongBook(){
+  const qs=wrongToQuestions();
+  const box=$("#wrongBox");
+  if(!qs.length){ box.innerHTML=`<div class="empty">目前沒有錯題。去練幾題再回來看。</div>`; $("#btnPracWrong").style.display="none"; $("#btnClearWrong").style.display="none"; return; }
+  box.innerHTML = `<ul class="wronglist">${qs.map(wrongLine).join("")}</ul>`;
+  $("#btnPracWrong").style.display="block"; $("#btnClearWrong").style.display="block";
+}
+$("#btnPracWrong").addEventListener("click", ()=>{ quizSource="錯題重練"; startQuiz(shuffle(wrongToQuestions().map(q=>({...q, gs:false}))), false); });
+$("#btnClearWrong").addEventListener("click", ()=>{ if(confirm("確定要清空錯題本嗎？清掉就找不回來。")){ saveWrong({}); renderWrongBook(); } });
+$("#btnClearProg").addEventListener("click", ()=>{ if(confirm("確定要把「熟了」的進度全部歸零嗎？歸零後找不回來，要從頭練。")){ saveJ(PKEY,{}); alert("進度已歸零。"); } });
+</script>
+</body>
+</html>
