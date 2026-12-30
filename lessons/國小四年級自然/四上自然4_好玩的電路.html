@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小四自然｜四上 第4單元 好玩的電路</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --bg:#f7f5f2; --card:#ffffff;
+    --pri:#c2410c; --pri-soft:#ffedd5; --red:#dc2626; --red-soft:#fee2e2;
+    --green:#15803d; --green-soft:#dcfce7; --amber:#b45309; --amber-soft:#fef3c7;
+    --blue:#1d4ed8; --blue-soft:#dbeafe; --vio:#6d28d9; --border:#e5e7eb; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{font-size:17px;}
+  body{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.85;}
+  .wrap{max-width:860px; margin:0 auto; padding:20px 16px 80px;}
+  a{color:var(--blue);}
+
+  header.hero{background:linear-gradient(135deg,#f59e0b,#ea580c 55%,#1d4ed8); color:#fff; border-radius:var(--radius); padding:26px 24px; margin-bottom:16px;}
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.24); border-radius:99px; padding:2px 12px; font-size:.8rem; margin-bottom:8px;}
+  header.hero h1{font-size:1.6rem; margin-bottom:6px;}
+  header.hero p{opacity:.97; font-size:.98rem;}
+
+  nav.toc{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+  nav.toc a{background:#fff; border:1px solid var(--border); border-radius:99px; padding:3px 12px; font-size:.86rem; text-decoration:none; color:var(--ink);}
+  nav.toc a:hover{border-color:var(--pri); color:var(--pri);}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px;}
+  .card h2{font-size:1.2rem; color:var(--pri); margin-bottom:8px;}
+  .card h3{font-size:1.02rem; margin:18px 0 6px; padding-top:12px; border-top:1px dashed var(--border);}
+  .card ul,.card ol{margin-left:1.3em;}
+  .lead{font-size:1rem; margin-bottom:10px;}
+  .hint{font-size:.88rem; color:var(--sub); margin:6px 2px;}
+  .life{background:var(--amber-soft); border-left:4px solid var(--amber); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.94rem;}
+  .life b{color:var(--amber);}
+  .key{background:var(--pri-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.96rem; color:#7c2d12;}
+  .note{background:var(--blue-soft); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.92rem; color:#1e3a8a;}
+  .warn{background:var(--red-soft); border-left:4px solid var(--red); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:.94rem; color:#7f1d1d;}
+  .sup{border:2px solid #c4b5fd; background:#faf8ff; border-radius:10px; padding:8px 14px; margin:10px 0; font-size:.92rem;}
+  .sup .sl{display:inline-block; background:var(--vio); color:#fff; border-radius:6px; padding:0 8px; font-size:.78rem; font-weight:bold; margin-right:6px;}
+  details.more{margin-top:10px; border:1px solid var(--border); border-radius:10px; padding:6px 14px; background:#fafbfc; font-size:.94rem;}
+  details.more summary{cursor:pointer; color:var(--sub); font-weight:bold; font-size:.92rem;}
+  details.more[open] summary{margin-bottom:6px;}
+  ul.src{font-size:.86rem;} ul.src li{margin-bottom:6px;}
+
+  .ctrl{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0;}
+  .ctrl .lab{font-size:.86rem; color:var(--sub); margin-right:2px;}
+  .chip{border:1px solid var(--border); background:#fff; border-radius:99px; padding:6px 14px; cursor:pointer; font-family:inherit; font-size:.9rem; color:var(--ink);}
+  .chip:hover{border-color:var(--pri); color:var(--pri);}
+  .chip.on{background:var(--pri); border-color:var(--pri); color:#fff;}
+  .chip.on:hover{color:#fff;}
+  .chip.big{padding:9px 18px; font-size:.98rem; font-weight:bold;}
+  .chip.done::after{content:" ✓";}
+  .chip.v{border-color:#c4b5fd; color:var(--vio);} .chip.v.on{background:var(--vio); border-color:var(--vio); color:#fff;}
+
+  .stage{background:#fffdf7; border:1px solid #f1e4d3; border-radius:12px; padding:6px;}
+  .stage svg{display:block; width:100%; max-width:640px; margin:0 auto; height:auto; user-select:none; -webkit-user-select:none;}
+  .stage.tap svg{cursor:pointer;}
+  .lb{paint-order:stroke; stroke-width:4px; stroke-linejoin:round;}
+  .wire{fill:none; stroke-width:6; stroke-linecap:round; stroke-linejoin:round;}
+  .strip{fill:none; stroke:#b45309; stroke-width:5; stroke-linecap:round; stroke-linejoin:round;}
+  .flow{fill:none; stroke:#fff3a3; stroke-width:4; stroke-linecap:round; stroke-dasharray:1 15; animation:dash 1.2s linear infinite; pointer-events:none;}
+  @keyframes dash{to{stroke-dashoffset:-32;}}
+  .spin{animation:spin 1.1s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .wind{fill:none; stroke:#38bdf8; stroke-width:4; stroke-linecap:round; stroke-dasharray:10 8; animation:dash2 .8s linear infinite;}
+  @keyframes dash2{to{stroke-dashoffset:-36;}}
+  .handle,.handle *{cursor:grab; touch-action:none;}
+  .handle.drag{cursor:grabbing;}
+
+  .status{border:2px solid var(--border); background:#f8fafc; border-radius:12px; padding:10px 14px; margin-top:10px; font-size:.96rem;}
+  .status b.big{display:block; font-size:1.1rem;}
+  .status.on{border-color:#facc15; background:#fefce8;}
+  .status.bad{border-color:#fca5a5; background:var(--red-soft);}
+  .task{list-style:none; margin:8px 0 0 !important; font-size:.94rem;}
+  .task li{padding-left:1.7em; position:relative; color:var(--sub);}
+  .task li::before{content:"□"; position:absolute; left:.2em;}
+  .task li.ok{color:var(--green); font-weight:bold;}
+  .task li.ok::before{content:"✓";}
+
+  table{border-collapse:collapse; width:100%; font-size:.94rem; margin-top:10px;}
+  th,td{border:1px solid var(--border); padding:6px 8px; text-align:center;}
+  th{background:#f8fafc;}
+  td.l{text-align:left;}
+  .tw{overflow-x:auto;}
+  .lv i{display:inline-block; width:16px; height:16px; border-radius:50%; margin:0 2px; vertical-align:-2px; background:#e5e7eb;}
+  .lv i.f{background:#facc15; box-shadow:0 0 6px #facc15;}
+  .wait{color:var(--sub);}
+
+  .cells{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:10px;}
+  .cell{border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:#fff;}
+  .cell b.h{display:block; color:var(--pri);}
+  .cell p{font-size:.92rem;}
+  .bins{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+  .bins div{border-radius:10px; padding:8px 10px; font-size:.92rem; min-height:76px;}
+  .bins .y{background:var(--green-soft);} .bins .n{background:#f1f5f9;}
+  .bins b{display:block;}
+
+  .safe{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-top:8px;}
+  .scard{border:2px solid var(--border); border-radius:12px; padding:10px; background:#fff;}
+  .scard svg{display:block; width:132px; height:88px; margin:0 auto 4px;}
+  .scard p{font-size:.94rem;}
+  .scard .res{font-size:.9rem; margin-top:6px; border-radius:8px; padding:4px 8px; background:#f8fafc;}
+  .scard.ok{border-color:var(--green);} .scard.no{border-color:var(--red);}
+  .pb{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;}
+  .pb button{border:1px solid var(--border); background:#fff; border-radius:99px; padding:6px 16px; font-family:inherit; font-size:.92rem; cursor:pointer; color:var(--ink);}
+  .pb button:hover{border-color:var(--blue);}
+  .pb button.on{border-color:var(--blue); background:var(--blue-soft);}
+  .pb button.ok{border-color:var(--green); background:var(--green-soft);}
+  .pb button.no{border-color:var(--red); background:var(--red-soft);}
+  .pb button:disabled{cursor:default; opacity:.8;}
+  .ask{border:2px dashed #93c5fd; background:#f0f7ff; border-radius:12px; padding:10px 14px; margin:10px 0; font-size:.96rem; min-height:3.6em;}
+
+  .q{border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:10px;}
+  .q p.t{font-weight:bold; margin-bottom:6px;}
+  .q .opts{display:grid; gap:6px;}
+  .q button{border:1px solid var(--border); background:#fff; border-radius:8px; padding:8px 12px; font-family:inherit; font-size:.96rem; cursor:pointer; text-align:left; color:var(--ink);}
+  .q button:hover{border-color:var(--pri);}
+  .q button.ok{background:var(--green-soft); border-color:var(--green);}
+  .q button.no{background:var(--red-soft); border-color:var(--red);}
+  .q .qhead{display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--sub); margin-bottom:4px;}
+  .qfig{margin:6px 0 8px; background:#fffdf7; border:1px solid #f1e4d3; border-radius:10px; padding:4px;}
+  .qfig svg{display:block; width:100%; max-width:440px; margin:0 auto; height:auto;}
+  .tag{display:inline-block; background:#f1f5f9; border-radius:99px; padding:0 9px; font-size:.78rem; color:#475569; white-space:nowrap;}
+  .guess{display:block; font-size:.9rem; color:var(--sub); margin:2px 0 8px; cursor:pointer;}
+  .fb{margin-top:10px; border-radius:10px; padding:10px 12px; font-size:.95rem;}
+  .fb.good{background:var(--green-soft);} .fb.bad{background:var(--red-soft);}
+  .fb p{margin-top:6px;}
+  .dx{display:inline-block; background:#fff; border:1px solid #fca5a5; color:#b91c1c; border-radius:6px; padding:0 7px; font-size:.8rem; font-weight:bold; margin-right:6px;}
+  .dx.k{border-color:#86efac; color:#15803d;}
+  .chip.jump{border-color:var(--blue); color:var(--blue);}
+  .ans{min-height:44px; border:2px dashed var(--border); border-radius:10px; padding:6px 8px; margin-bottom:8px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;}
+  .ans .oc{background:var(--blue-soft); border-radius:8px; padding:1px 8px; font-size:.9rem;} .ans .oc.no{background:var(--red-soft); outline:2px solid var(--red);}
+  .ans i{color:var(--sub); font-style:normal;} .ans .ph{color:var(--sub); font-size:.88rem;}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;} .pool .chip:disabled{opacity:.3; cursor:default;}
+  .miss{border-top:1px dashed var(--border); padding-top:8px; margin-top:8px;} .miss ul{font-size:.9rem; color:var(--sub);} .miss .chip{margin-left:6px;}
+  .bars{display:grid; gap:6px;}
+  .bar{display:grid; grid-template-columns:8.5em 1fr 6em; gap:8px; align-items:center; font-size:.88rem;}
+  .bar .tr{height:12px; background:#f1f5f9; border-radius:99px; overflow:hidden;} .bar .tr i{display:block; height:100%; border-radius:99px;}
+  .bar .pc{color:var(--sub); text-align:right;}
+  .wb{font-size:.92rem;} .wb li{margin-bottom:6px;} .wb .chip{padding:2px 10px; font-size:.8rem;}
+  .card.flash{animation:flash 2.6s;} @keyframes flash{0%,60%{box-shadow:0 0 0 4px #facc15;}100%{box-shadow:0 0 0 0 transparent;}}
+  #backBtn{position:fixed; right:14px; bottom:16px; z-index:20; background:var(--blue); color:#fff; border:none; border-radius:99px; padding:11px 18px; font-family:inherit; font-size:1rem; font-weight:bold; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer;}
+  .predict{border:2px dashed #93c5fd; background:#f0f7ff; border-radius:12px; padding:10px 14px; margin:10px 0; font-size:.96rem;}
+  [hidden]{display:none !important;}
+  footer{text-align:center; color:var(--sub); font-size:.8rem; margin-top:24px;}
+  @media (max-width:520px){ .card{padding:14px 14px;} .bins{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">國小自然 · 四年級上學期 · 康軒版第 4 單元</span>
+  <h1>好玩的電路</h1>
+  <p>在這裡接電線，接錯也不會壞。自己動手接、換電池、轉馬達，看看燈泡什麼時候會亮。</p>
+</header>
+
+<nav class="toc">
+  <a href="#s1">① 讓燈泡亮起來</a><a href="#s2">② 開關和導電</a><a href="#s3">③ 電池的接法</a><a href="#s4">④ 燈泡的接法</a><a href="#s5">⑤ 小馬達</a><a href="#s6">⑥ 用電安全</a><a href="#s7">⑦ 考考你</a><a href="#s8">⑧ 錯題本</a><a href="#sx">來源</a>
+</nav>
+
+<!-- ============ ① ============ -->
+<div class="card" id="s1">
+  <h2>① 讓燈泡亮起來：通路和斷路</h2>
+  <p class="lead">燈籠和手電筒會亮，裡面都有<b>電池、電線、燈泡</b>。把這三樣接成<b>一圈</b>，燈泡才會亮。</p>
+
+  <div class="predict" data-id="p1" data-ans="1" data-exp="只接一條不會亮。電要從電池出去，穿過燈泡，再回到電池。少一條路，就是斷路。">
+    <p><b>先猜再看：</b>只用一條電線，把電池的正極和燈泡接起來。燈泡會亮嗎？</p>
+    <div class="pb"><button>會亮</button><button>不會亮</button></div>
+    <p class="watch" hidden>先不告訴你答案。按下面的「只接一條」，或是自己拖電線試試看。 <button class="chip rev">我試過了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="ctrl">
+    <span class="lab">幫我接</span>
+    <button class="chip" data-pre="ok">會亮的接法</button>
+    <button class="chip" data-pre="one">只接一條</button>
+    <button class="chip" data-pre="same">兩條接在同一塊金屬</button>
+    <button class="chip" data-pre="clr">全部拔掉</button>
+  </div>
+  <div class="stage"><svg id="lab" viewBox="20 0 540 352" role="img" aria-label="接線實驗台：電池、燈泡和兩條可以拖動的電線"></svg></div>
+  <p class="hint">用手指（或滑鼠）拖電線兩頭的<b>橘色圓點</b>，放到<b>虛線圈圈</b>上。圓點就是露出來的金屬線。</p>
+
+  <div class="status" id="labSt"></div>
+  <ul class="task">
+    <li id="tk1">任務 1：讓燈泡亮起來</li>
+    <li id="tk2">任務 2：換一種接法，也讓它亮（提示：把接在電池上的兩頭對調）</li>
+    <li id="tk3">任務 3：找出一種燈泡不會亮的接法</li>
+  </ul>
+
+  <div class="key">
+    <b>通路：</b>電池、電線、燈泡接成一圈，燈泡會亮。<br>
+    <b>斷路：</b>有地方沒接上，燈泡不亮。
+  </div>
+
+  <div class="cells">
+    <div class="cell"><b class="h">電池</b><p>凸起來的一端是<b>正極</b>。平的一端是<b>負極</b>。</p></div>
+    <div class="cell"><b class="h">燈泡</b><p>外面是玻璃罩，裡面有<b>燈絲</b>。燈絲的兩頭，一頭連到<b>螺紋狀金屬</b>，一頭連到<b>底部連接點</b>。</p></div>
+    <div class="cell"><b class="h">電線</b><p>外面是塑膠皮，裡面是金屬線。要用露出金屬線的地方去接。</p></div>
+  </div>
+
+  <div class="note"><b>接對了卻不亮？</b>檢查三件事：電線有沒有接緊、電池有沒有電、燈絲有沒有斷。<b>燈泡座</b>和<b>電池座</b>可以把燈泡和電池固定好，接線比較方便。</div>
+  <div class="warn"><b>安全提醒：</b>不可以用電線把電池的正極和負極直接接在一起。電池會變燙。</div>
+</div>
+
+<!-- ============ ② ============ -->
+<div class="card" id="s2">
+  <h2>② 開關和導電</h2>
+  <p class="lead">開關是電路裡一個可以<b>接上</b>、也可以<b>分開</b>的地方。</p>
+
+  <div class="stage tap"><svg id="torch" viewBox="0 0 600 205" role="img" aria-label="手電筒的內部：兩個電池、燈泡、金屬片和開關"></svg></div>
+  <div class="ctrl"><button class="chip big on" id="torchBtn">推開關</button><span class="hint">這是把手電筒切開來看的樣子。</span></div>
+  <div class="status" id="torchSt"></div>
+
+  <h3>哪些東西會導電？</h3>
+  <p class="lead">電路留了一個缺口。把東西夾進去，<b>燈泡亮了</b>，就代表電可以通過它。</p>
+  <div class="ctrl" id="testItems"><span class="lab">選一樣</span></div>
+  <div class="stage"><svg id="test" viewBox="0 0 600 320" role="img" aria-label="導電測試台：電池、燈泡，還有一個可以夾東西的缺口"></svg></div>
+  <div class="ask" id="testAsk">先選一樣東西。每一樣都<b>先猜</b>，再夾進去看。</div>
+  <div class="bins">
+    <div class="y"><b>燈泡會亮</b><span id="binY" class="wait">還沒有</span></div>
+    <div class="n"><b>燈泡不亮</b><span id="binN" class="wait">還沒有</span></div>
+  </div>
+  <div class="key" id="testKey" hidden>八樣都試過了。<b>會亮的都是金屬做的。</b></div>
+  <div class="key">
+    能讓電通過的東西，是<b>電的良導體</b>，例如金屬。<br>
+    不能讓電通過的東西，是<b>電的不良導體</b>，例如塑膠、紙、木頭、橡皮擦。
+  </div>
+
+  <h3>自己做一個開關</h3>
+  <p class="lead">迴紋針是良導體，紙板是不良導體。用這兩樣就能做開關。</p>
+  <div class="stage tap"><svg id="clip" viewBox="0 0 600 215" role="img" aria-label="用迴紋針和紙板做的簡易開關"></svg></div>
+  <div class="ctrl"><button class="chip big on" id="clipBtn">壓下迴紋針</button></div>
+  <div class="status" id="clipSt"></div>
+</div>
+
+<!-- ============ ③ ============ -->
+<div class="card" id="s3">
+  <h2>③ 電池的串聯和並聯</h2>
+  <p class="lead">手電筒、遙控器常常要裝兩個電池。兩個電池有<b>兩種接法</b>。</p>
+
+  <div class="predict" data-id="p3" data-ans="1" data-exp="要看怎麼接。串聯會更亮。並聯和只用一個電池一樣亮。">
+    <p><b>先猜再看：</b>多接一個電池，燈泡一定會更亮嗎？</p>
+    <div class="pb"><button>一定會更亮</button><button>不一定，要看怎麼接</button></div>
+    <p class="watch" hidden>先不告訴你答案。下面「兩個串聯」和「兩個並聯」都按按看，比一比亮度。 <button class="chip rev">我比過了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="ctrl">
+    <span class="lab">電池</span>
+    <button class="chip on" data-bat="one">一個電池</button>
+    <button class="chip" data-bat="ser">兩個串聯</button>
+    <button class="chip" data-bat="par">兩個並聯</button>
+    <button class="chip v" id="batRev" hidden>試試看：把一個電池反過來</button>
+  </div>
+  <div class="stage"><svg id="bat" viewBox="0 0 600 300" role="img" aria-label="電池的接法和燈泡亮度"></svg></div>
+  <div class="status" id="batSt"></div>
+  <div class="tw"><table>
+    <tr><th>接法</th><th>怎麼接</th><th>燈泡亮度</th></tr>
+    <tr><td>一個電池</td><td class="l">拿來比較用</td><td id="batT1"></td></tr>
+    <tr><td>兩個串聯</td><td class="l">正極接負極，排成一串</td><td id="batT2"></td></tr>
+    <tr><td>兩個並聯</td><td class="l">正極接正極，負極接負極</td><td id="batT3"></td></tr>
+  </table></div>
+
+  <div class="key">
+    <b>電池串聯：</b>燈泡比只用一個電池<b>更亮</b>。<br>
+    <b>電池並聯：</b>燈泡和只用一個電池<b>一樣亮</b>。
+  </div>
+  <div class="sup"><span class="sl">老師補充</span>並聯雖然沒有更亮，可是兩個電池一起分擔，可以亮比較久。</div>
+</div>
+
+<!-- ============ ④ ============ -->
+<div class="card" id="s4">
+  <h2>④ 燈泡的串聯和並聯</h2>
+  <p class="lead">兩個燈泡也有兩種接法。重點是看<b>電的路有幾條</b>。</p>
+
+  <div class="predict" data-id="p4" data-ans="2" data-exp="會更暗。兩個燈泡接在同一條路上，每一個都比原來暗。">
+    <p><b>先猜再看：</b>把兩個燈泡接在同一條路上。每個燈泡和只接一個的時候比，會怎樣？</p>
+    <div class="pb"><button>更亮</button><button>一樣亮</button><button>更暗</button></div>
+    <p class="watch" hidden>先不告訴你答案。先看「一個燈泡」，再按「兩個串聯」。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="ctrl">
+    <span class="lab">燈泡</span>
+    <button class="chip on" data-lamp="one">一個燈泡</button>
+    <button class="chip" data-lamp="ser">兩個串聯</button>
+    <button class="chip" data-lamp="par">兩個並聯</button>
+    <button class="chip v" id="lampGone" hidden>老師補充：拿走一個燈泡</button>
+  </div>
+  <div class="stage"><svg id="lamp" viewBox="0 0 600 380" role="img" aria-label="燈泡的接法和亮度"></svg></div>
+  <div class="status" id="lampSt"></div>
+  <div class="tw"><table>
+    <tr><th>接法</th><th>怎麼接</th><th>每個燈泡的亮度</th></tr>
+    <tr><td>一個燈泡</td><td class="l">拿來比較用</td><td id="lampT1"></td></tr>
+    <tr><td>兩個串聯</td><td class="l">兩個燈泡在同一條路上</td><td id="lampT2"></td></tr>
+    <tr><td>兩個並聯</td><td class="l">每個燈泡各有自己的路</td><td id="lampT3"></td></tr>
+  </table></div>
+
+  <div class="key">
+    <b>燈泡串聯：</b>每個燈泡都比只接一個時<b>暗</b>。<br>
+    <b>燈泡並聯：</b>每個燈泡都和只接一個時<b>一樣亮</b>。
+  </div>
+  <div class="life"><b>生活裡看得到：</b>燈會上一長排燈籠，每一盞都很亮。因為它們是並聯。</div>
+</div>
+
+<!-- ============ ⑤ ============ -->
+<div class="card" id="s5">
+  <h2>⑤ 小馬達</h2>
+  <p class="lead">玩具車、手持電風扇裡面都有<b>小馬達</b>。通電以後，它會<b>轉動</b>。</p>
+
+  <div class="predict" data-id="p5" data-ans="1" data-exp="會往相反的方向轉。反過來接還是通路，只是方向相反。">
+    <p><b>先猜再看：</b>小馬達正在轉。把電池反過來接，它會怎樣？</p>
+    <div class="pb"><button>不轉了</button><button>往相反的方向轉</button><button>和原來一樣</button></div>
+    <p class="watch" hidden>先不告訴你答案。按下面的「反過來接」，盯著<b>橘色</b>那片扇葉。 <button class="chip rev">我看完了，對答案</button></p>
+    <p class="res" hidden></p>
+  </div>
+
+  <div class="ctrl">
+    <span class="lab">電池方向</span>
+    <button class="chip on" data-dir="1">正著接</button>
+    <button class="chip" data-dir="-1">反過來接</button>
+  </div>
+  <div class="ctrl">
+    <span class="lab">電池</span>
+    <button class="chip on" data-mot="one">一個電池</button>
+    <button class="chip" data-mot="ser">兩個串聯</button>
+    <button class="chip" data-mot="par">兩個並聯</button>
+  </div>
+  <div class="stage"><svg id="motor" viewBox="0 0 600 330" role="img" aria-label="小馬達帶動扇葉，下面接著電池"></svg></div>
+  <div class="status" id="motSt"></div>
+
+  <div class="key">
+    小馬達兩側的<b>金屬片</b>，分別接電池的正極和負極，就是通路，小馬達會轉。<br>
+    電池<b>反過來接</b>，轉的方向<b>相反</b>。<br>
+    兩個電池<b>串聯</b>，轉得更快，風更強。
+  </div>
+</div>
+
+<!-- ============ ⑥ ============ -->
+<div class="card" id="s6">
+  <h2>⑥ 用電安全</h2>
+  <p class="lead">電很好用。用錯了，也很危險。</p>
+
+  <h3 style="border-top:none; padding-top:0; margin-top:6px;">電從哪裡來？</h3>
+  <div class="ask" id="srcGame"></div>
+  <div class="key">家裡大部分的電器，用的是<b>電力公司</b>送來的電。它比電池的電<b>強很多</b>，所以要特別小心。</div>
+
+  <h3>這樣做，安全嗎？</h3>
+  <p class="hint" id="safeCnt">八張圖，一張一張判斷。</p>
+  <div class="safe" id="safe"></div>
+
+  <h3>電池也要小心</h3>
+  <ul>
+    <li>電池外殼壞掉或生鏽，裡面的化學物質會漏出來。會弄壞電器，也會汙染環境。</li>
+    <li>很久不用的電器，把電池<b>拿出來</b>。</li>
+    <li>用完的廢電池要<b>回收</b>。</li>
+  </ul>
+  <div class="life"><b>節約用電：</b>離開房間隨手關燈。不用的電器關掉。</div>
+
+  <details class="more"><summary>科學閱讀：第一顆電池的誕生</summary>
+    <p>兩百多年前，義大利科學家<b>賈法尼</b>發現：用金屬碰青蛙的腿，腿會抽動。他認為電是從動物身體裡來的，叫做「生物電」。</p>
+    <p>另一位科學家<b>伏打</b>受到啟發，做了很多實驗。他認為電是從<b>不同的金屬</b>來的，叫做「金屬電」。</p>
+    <p>1800 年，伏打把兩種金屬片一層一層疊起來，做出世界上第一顆電池：<b>伏打電池</b>。有了電池，我們的生活方便很多。</p>
+  </details>
+</div>
+
+<!-- ============ ⑦ ============ -->
+<div class="card" id="s7">
+  <h2>⑦ 考考你：是真的懂，還是只是背起來？</h2>
+  <p class="lead">題目大多是<b>情境題</b>，要用你剛剛接過、看過的畫面去想。一回 10 題，一次一題。</p>
+  <ul style="font-size:.94rem">
+    <li>答錯時，會告訴你<b>可能是哪裡想錯</b>，還有按鈕可以跳回那一段。</li>
+    <li>不確定就勾「用猜的」。猜對的題目也會進錯題本，之後再考一次。</li>
+    <li>下一回會先出<b>上次錯的</b>和<b>還沒做過的</b>。</li>
+  </ul>
+  <div id="quiz"></div>
+</div>
+
+<div class="card" id="s8">
+  <h2>⑧ 我的弱點和錯題本</h2>
+  <div id="ana"></div>
+</div>
+<button id="backBtn" hidden>↩ 回到題目</button>
+
+<div class="card" id="sx">
+  <h2>範圍和來源</h2>
+  <p style="font-size:.92rem">範圍照康軒版四上第四單元的三個活動：如何讓燈泡發亮、電路有哪些連接方式、用電觀念知多少。課本沒寫的放在紫色的「老師補充」。</p>
+  <details class="more"><summary>給家長和老師：這一頁參考了哪些教法</summary>
+  <ul class="src">
+    <li><b>範圍：</b>彰化縣埔心鄉舊館國小 115 學年度四年級自然科學課程計畫（康軒版 4 上，第 14～20 週「好玩的電路」）：<a href="https://curriculum.chc.edu.tw/years/115/plans/1581/views/5-4%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%B8.pdf" target="_blank" rel="noopener">課程計畫 PDF</a>。這一頁沒有對照課本頁面，如果和課本用詞不一樣，以課本為準。</li>
+    <li><b>先猜再看</b>（預測、觀察、解釋）：White, R. &amp; Gunstone, R. (1992). <i>Probing Understanding</i>. Falmer Press.</li>
+    <li><b>小朋友常見的想法</b>（接一條線就會亮、電在燈泡被用掉）：Osborne, R. (1983). Towards modifying children’s ideas about electric current. <i>Research in Science &amp; Technological Education</i>, 1(1), 73–82；Shipstone, D. M. (1984). A study of children’s understanding of electricity in simple DC circuits. <i>European Journal of Science Education</i>, 6(2), 185–198。題庫裡的錯誤選項照這些想法來寫。</li>
+    <li><b>用模擬接電路：</b>Finkelstein, N. D. 等 (2005). When learning about the real world is better done virtually. <i>Physical Review ST Physics Education Research</i>, 1, 010103；科羅拉多大學 PhET「電路組裝套件：直流電」：<a href="https://phet.colorado.edu/zh_TW/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener">線上模擬</a>。</li>
+    <li><b>電路的教學順序：</b>University of Leeds, “Explaining how electric circuits work” 教學資料：<a href="https://essl.leeds.ac.uk/download/downloads/id/347/explaining_how_electric_circuit.pdf" target="_blank" rel="noopener">PDF</a>。</li>
+  </ul>
+  <p style="font-size:.86rem;color:var(--sub)">圖是示意圖。亮度只分「不亮、較暗、一樣、更亮」四級，不是量出來的數字。黃色小點只是幫忙看出「電繞一圈」。</p>
+  </details>
+</div>
+
+<footer>互動知識庫 · 小四自然 · 四上第 4 單元「好玩的電路」<br>依 115 學年度康軒版四上的課程計畫（活動一到三）編寫，圖與文字為原創示意。</footer>
+</div>
+
+<script>
+// ===== 學習紀錄（存在此瀏覽器的 localStorage，供「學習紀錄」頁面讀取）=====
+const LOG_KEY = "study_log_v1", CH = "四上自然4 好玩的電路";
+function logEv(ev){
+  try{
+    const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+    a.push(Object.assign({ t: Date.now(), ch: CH }, ev));
+    localStorage.setItem(LOG_KEY, JSON.stringify(a));
+  }catch(e){}
+}
+// 上傳網址不寫在教材裡；家長在「學習紀錄」頁設定一次，存於此瀏覽器。
+let CLOUD_URL = "";
+try{ CLOUD_URL = localStorage.getItem("cloud_url_v1") || ""; }catch(e){}
+function cloudSend(row){
+  if(!CLOUD_URL) return;
+  const body = JSON.stringify(Object.assign({ ch: CH }, row));
+  try{ navigator.sendBeacon(CLOUD_URL, new Blob([body], { type: "text/plain" })); }
+  catch(e){ try{ fetch(CLOUD_URL, { method: "POST", mode: "no-cors", body }); }catch(_){} }
+}
+let studySec = 0, pracCount = 0, pracOk = 0;
+(function(){
+  const vid = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  logEv({ type: "visit", vid, min: 0 });
+  setInterval(()=>{
+    if(document.visibilityState !== "visible") return;
+    studySec += 30;
+    try{
+      const a = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      const v = a.find(e => e.vid === vid);
+      if(v){ v.min = Math.round(studySec / 6) / 10; localStorage.setItem(LOG_KEY, JSON.stringify(a)); }
+    }catch(e){}
+  }, 30000);
+})();
+window.addEventListener("pagehide", ()=>{
+  const min = Math.round(studySec / 6) / 10;
+  if(min < 0.5 && pracCount === 0) return;
+  cloudSend({ type: "念書時段", detail: `停留 ${min} 分鐘、練習 ${pracCount} 題、答對 ${pracOk} 題`, score: "" });
+  studySec = 0; pracCount = 0; pracOk = 0;
+});
+
+// ===== 共用工具 =====
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+function chips(sel, attr, fn){
+  const bs = [...document.querySelectorAll(sel)];
+  bs.forEach(b => b.addEventListener("click", ()=>{ bs.forEach(x=>x.classList.remove("on")); b.classList.add("on"); fn(b.getAttribute(attr)); }));
+}
+// 圖裡的字：手機上圖會縮小，所以字用 --fs 放大
+function T(x, y, s, o){
+  o = o || {};
+  return `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" dominant-baseline="central" class="lb" style="font-size:calc(${o.size || 15}px * var(--fs,1));fill:${o.c || "#1f2937"};stroke:${o.halo || "#fffdf7"};font-weight:${o.bold === false ? "normal" : "bold"}">${s}</text>`;
+}
+function fitFs(){
+  document.querySelectorAll(".stage,.qfig").forEach(el => {
+    const sv = el.querySelector("svg"), w = (sv && sv.getBoundingClientRect().width) || el.clientWidth || 600;
+    el.style.setProperty("--fs", clamp(560 / w, 1, 1.5).toFixed(2));
+  });
+}
+window.addEventListener("resize", fitFs);
+const P = pts => "M" + pts.map(p => p[0] + " " + p[1]).join(" L");
+const wire = (pts, col) => `<path class="wire" d="${P(pts)}" stroke="${col || "#475569"}"/>`;
+const flow = (pts, dur, rev) => `<path class="flow" d="${P(pts)}" style="animation-duration:${dur}s;${rev ? "animation-direction:reverse;" : ""}"/>`;
+
+// 電池：身體左上角 (x,y)。dir=1 正極（凸起）在右，dir=-1 正極在左
+function gBat(x, y, dir, o){
+  o = o || {}; const w = o.w || 120, h = o.h || 40, nb = 10, fs = o.w ? 22 : 18;
+  const px = dir > 0 ? x + w : x - nb, dk = dir > 0 ? x : x + w * .7;
+  return `<rect x="${px}" y="${y + h * .3}" width="${nb}" height="${h * .4}" rx="2" fill="#9ca3af" stroke="#6b7280"/>`
+    + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>`
+    + `<rect x="${dk}" y="${y}" width="${w * .3}" height="${h}" rx="6" fill="#374151"/>`
+    + T(dir > 0 ? x + w * .84 : x + w * .16, y + h / 2, "＋", { size: fs, c: "#7c2d12", halo: "none" })
+    + T(dir > 0 ? x + w * .15 : x + w * .85, y + h / 2, "－", { size: fs, c: "#fff", halo: "none" });
+}
+// 燈泡＋燈泡座：cx 中心、wy 兩邊接線的高度。lv 亮度：0 不亮、0.45 較暗、1 一樣、1.8 更亮
+function gLamp(cx, wy, lv, o){
+  o = o || {}; const gy = wy - 56, r = 28; let s = "";
+  s += `<rect x="${cx - 40}" y="${wy - 9}" width="80" height="20" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>`;
+  s += `<circle cx="${cx - 38}" cy="${wy}" r="6" fill="#b45309" stroke="#78350f"/><circle cx="${cx + 38}" cy="${wy}" r="6" fill="#b45309" stroke="#78350f"/>`;
+  if(o.gone){
+    s += `<rect x="${cx - 13}" y="${wy - 28}" width="26" height="19" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3"/>`;
+    return s + T(cx, wy - 46, "燈泡拿走了", { size: 13, c: "#6b7280" });
+  }
+  if(lv > 0){
+    s += `<circle cx="${cx}" cy="${gy}" r="${r + 8 + 14 * lv}" fill="#fde047" opacity="${(lv < 1 ? .16 : .2 + .16 * lv).toFixed(2)}"/>`;
+    for(let i = 0; i < 9; i++){
+      if(lv < 1 && i % 2) continue;                     // 較暗：光芒少一半、短一點
+      const a = (-200 + i * 27.5) * Math.PI / 180, r1 = r + 7, r2 = r1 + 3 + 11 * lv;
+      s += `<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(gy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(gy + r2 * Math.sin(a)).toFixed(1)}" stroke="#f59e0b" stroke-width="${lv > 1 ? 4 : 3}" stroke-linecap="round" opacity="${lv < 1 ? .55 : 1}"/>`;
+    }
+  }
+  const fill = lv >= 1.5 ? "#fde047" : lv >= 1 ? "#fde68a" : lv > 0 ? "#fefce8" : "#f8fafc";
+  s += `<circle cx="${cx}" cy="${gy}" r="${r}" fill="${fill}" stroke="${lv > 0 ? "#d97706" : "#94a3b8"}" stroke-width="2"/>`;
+  s += `<path d="M${cx - 9} ${wy - 28} L${cx - 9} ${gy + 5} l3 -9 l3 9 l3 -9 l3 9 l3 -9 l3 9 L${cx + 9} ${wy - 28}" fill="none" stroke="${lv > 0 ? "#ea580c" : "#64748b"}" stroke-width="${lv > 0 ? 2.5 : 2}" stroke-linejoin="round"/>`;
+  s += `<rect x="${cx - 13}" y="${wy - 28}" width="26" height="19" rx="3" fill="#cbd5e1" stroke="#64748b"/>`;
+  s += `<line x1="${cx - 13}" y1="${wy - 22}" x2="${cx + 13}" y2="${wy - 22}" stroke="#94a3b8"/><line x1="${cx - 13}" y1="${wy - 16}" x2="${cx + 13}" y2="${wy - 16}" stroke="#94a3b8"/>`;
+  if(o.q) s += T(cx, gy, "？", { size: 26, c: "#6d28d9", halo: "none" });
+  return s;
+}
+
+// ===================== ① 接線實驗台 =====================
+const TG = { pos:[389,290], neg:[221,290], thL:[270,160], thR:[330,160], tip:[300,211], glass:[247,60] };
+const HOME = [[[40,70],[170,70]], [[40,150],[170,150]]], WCOL = ["#2563eb", "#16a34a"];
+function labArt(o){
+  o = o || {}; const id = k => o.ids ? ` id="${k}"` : ""; let s = "";
+  s += `<circle${id("labGlow")} cx="300" cy="78" r="76" fill="#fde047" opacity="0"/>`;
+  s += gBat(225, 265, 1, { w: 150, h: 50 });
+  s += `<circle${id("labGlass")} cx="300" cy="78" r="56" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>`;
+  s += `<path d="M286 136 L282 90 M314 136 L318 90" stroke="#64748b" stroke-width="2.5" fill="none"/>`;
+  s += `<path${id("labFil")} d="M282 90 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10" stroke="#64748b" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<rect x="272" y="134" width="56" height="50" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>`;
+  s += [144,154,164,174].map(y => `<line x1="272" y1="${y}" x2="328" y2="${y}" stroke="#94a3b8" stroke-width="1.5"/>`).join("");
+  s += `<path d="M286 136 L286 160 L274 160 M314 136 L314 152 L300 166 L300 192" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3" fill="none"/>`;
+  s += `<rect x="284" y="184" width="32" height="8" fill="#1f2937"/><rect x="290" y="192" width="20" height="13" rx="3" fill="#6b7280" stroke="#374151"/>`;
+  s += T(378, 334, "正極", { size: 15, c: "#b45309" }) + T(234, 334, "負極", { size: 15, c: "#374151" });
+  if(o.labels){
+    s += `<path d="M347 46 L420 36 M320 86 L420 84 M330 144 L420 132 M311 198 L420 184" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`;
+    s += T(428, 36, "玻璃罩", { size: 14, a: "start" }) + T(428, 84, "燈絲", { size: 14, a: "start" }) + T(428, 132, "螺紋狀金屬", { size: 14, a: "start" }) + T(428, 184, "底部連接點", { size: 14, a: "start" });
+  }
+  if(o.q) s += T(300, 50, "？", { size: 30, c: "#6d28d9", halo: "none" });
+  return s;
+}
+// 電線的形狀。兩頭都接好時，往外彎，繞開電池和燈泡中間；沒接好時自然下垂
+function wpath(a, b, free){
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if(free) return `M${a[0]} ${a[1]} Q${mx} ${my + Math.min(56, 18 + d * .12)} ${b[0]} ${b[1]}`;
+  const vx = mx - 300, vy = my - 236, n = Math.hypot(vx, vy) || 1, k = Math.min(80, 24 + d * .22);
+  return `M${a[0]} ${a[1]} Q${(mx + vx / n * k).toFixed(1)} ${(my + vy / n * k).toFixed(1)} ${b[0]} ${b[1]}`;
+}
+// 題目用的靜態圖：ws 是兩條電線各接在哪裡，null 表示沒接
+function figLab(ws){
+  let s = labArt({ q: 1 });
+  ws.forEach((w, i) => {
+    const a = w[0] ? TG[w[0]] : HOME[i][0], b = w[1] ? TG[w[1]] : HOME[i][1];
+    s += `<path class="wire" d="${wpath(a, b, !w[0] || !w[1])}" stroke="${WCOL[i]}"/>`;
+    [a, b].forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>`);
+  });
+  return `<svg viewBox="20 0 540 352">${s}</svg>`;
+}
+(function(){
+  const svg = $("lab"), st = $("labSt");
+  const NODE = { pos:"pos", neg:"neg", thL:"th", thR:"th", tip:"tip", glass:"glass" };
+  const W = HOME.map(h => h.map(p => ({ x: p[0], y: p[1], t: null })));
+  svg.innerHTML = labArt({ ids: 1, labels: 1 })
+    + Object.keys(TG).map(k => `<circle cx="${TG[k][0]}" cy="${TG[k][1]}" r="15" fill="none" stroke="${k === "glass" ? "#94a3b8" : "#f59e0b"}" stroke-width="2" stroke-dasharray="4 4"/>`).join("")
+    + W.map((w, i) => `<path class="wire" id="lw${i}" stroke="${WCOL[i]}"/><path class="flow" id="lf${i}" style="display:none"/>`).join("")
+    + W.map((w, i) => w.map((e, j) => `<g class="handle" data-w="${i}" data-e="${j}"><circle r="32" fill="transparent"/><circle r="12" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/></g>`).join("")).join("");
+  const handles = [...svg.querySelectorAll(".handle")];
+  const seen = { a: false, b: false, off: false }; let acted = false, drag = null;
+
+  function paint(){
+    W.forEach((w, i) => $("lw" + i).setAttribute("d", wpath([w[0].x, w[0].y], [w[1].x, w[1].y], !w[0].t || !w[1].t)));
+    handles.forEach(h => { const e = W[h.dataset.w][h.dataset.e]; h.setAttribute("transform", `translate(${e.x} ${e.y})`); });
+  }
+  function judge(){
+    const par = { pos:"pos", neg:"neg", th:"th", tip:"tip" };
+    const find = k => par[k] === k ? k : (par[k] = find(par[k]));
+    const nd = W.map(w => w.map(e => e.t ? NODE[e.t] : null));
+    let full = 0, glass = false;
+    nd.forEach(([a, b]) => { if(a === "glass" || b === "glass") glass = true; else if(a && b){ full++; par[find(a)] = find(b); } });
+    const short = find("pos") === find("neg");
+    const cfgA = find("pos") === find("tip") && find("neg") === find("th"), cfgB = find("pos") === find("th") && find("neg") === find("tip");
+    const lit = !short && (cfgA || cfgB);
+    $("labGlow").setAttribute("opacity", lit ? .55 : 0);
+    $("labGlass").setAttribute("fill", lit ? "#fde68a" : "#f8fafc"); $("labGlass").setAttribute("stroke", lit ? "#d97706" : "#94a3b8");
+    $("labFil").setAttribute("stroke", lit ? "#ea580c" : "#64748b");
+    W.forEach((w, i) => {
+      const f = $("lf" + i), [a, b] = nd[i]; let show = false, rev = false;
+      if(lit && a && b){ show = true; rev = b === "pos" || a === "neg"; }
+      f.style.display = show ? "" : "none"; f.style.animationDirection = rev ? "reverse" : "normal";
+      f.setAttribute("d", $("lw" + i).getAttribute("d"));
+    });
+    const on = k => nd.some(([a, b]) => (a === k && b && b !== "glass") || (b === k && a && a !== "glass"));
+    let cls = "", big, msg;
+    if(short){ cls = " bad"; big = "危險的接法：燈泡不亮"; msg = "電線把電池的正極和負極直接接在一起了，電沒有經過燈絲。電池會變燙。真的做實驗時，不可以這樣接。"; }
+    else if(lit){ cls = " on"; big = "通路：燈泡亮了"; msg = "電從電池出去，經過電線和燈絲，再回到電池，繞成一圈。"; }
+    else {
+      big = "斷路：燈泡不亮";
+      msg = glass ? "玻璃罩不導電。電線要接在燈泡的金屬上：螺紋狀金屬，或底部連接點。"
+        : !full ? "把每條電線兩頭的橘色圓點，都拖到虛線圈圈上。"
+        : on("pos") !== on("neg") ? "只接了電池的一極。電出去了，卻沒有路回到電池。"
+        : !on("pos") ? "電池還沒有接進來。"
+        : "電池的兩極，要分別接到燈泡的兩個地方：螺紋狀金屬和底部連接點。";
+    }
+    st.className = "status" + cls; st.innerHTML = `<b class="big">${big}</b>${msg}`;
+    if(acted){ if(lit){ if(cfgA) seen.a = true; if(cfgB) seen.b = true; } else if(full || glass) seen.off = true; }
+    $("tk1").classList.toggle("ok", seen.a || seen.b); $("tk2").classList.toggle("ok", seen.a && seen.b); $("tk3").classList.toggle("ok", seen.off);
+  }
+  function place(e, t){
+    if(!t){ e.t = null; return; }
+    const n = W.flat().filter(x => x !== e && x.t === t).length;
+    e.t = t; e.x = TG[t][0] + n * 10; e.y = TG[t][1] + n * 8;
+  }
+  function pt(ev){
+    const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+    const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    return { x: clamp(q.x, 34, 546), y: clamp(q.y, 14, 338) };
+  }
+  handles.forEach(h => {
+    const e = W[h.dataset.w][h.dataset.e];
+    h.addEventListener("pointerdown", ev => { ev.preventDefault(); drag = h; e.t = null; h.classList.add("drag"); try{ h.setPointerCapture(ev.pointerId); }catch(_){} });
+    h.addEventListener("pointermove", ev => { if(drag !== h) return; const q = pt(ev); e.x = q.x; e.y = q.y; paint(); });
+    const up = () => {
+      if(drag !== h) return; drag = null; h.classList.remove("drag");
+      let best = null, bd = 44;
+      for(const k in TG){ const d = Math.hypot(TG[k][0] - e.x, TG[k][1] - e.y); if(d < bd){ bd = d; best = k; } }
+      place(e, best); acted = true; paint(); judge();
+    };
+    h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+    // 手指拖圓點時，不要讓整頁跟著捲動
+    h.addEventListener("touchstart", ev => ev.preventDefault(), { passive: false });
+  });
+  const PRE = { ok:[["pos","tip"],["neg","thL"]], one:[["pos","tip"],[null,null]], same:[["pos","thR"],["neg","thL"]], clr:[[null,null],[null,null]] };
+  document.querySelectorAll("[data-pre]").forEach(b => b.addEventListener("click", ()=>{
+    const cfg = PRE[b.dataset.pre];
+    W.forEach((w, i) => w.forEach((e, j) => { e.t = null; e.x = HOME[i][j][0]; e.y = HOME[i][j][1]; }));
+    W.forEach((w, i) => w.forEach((e, j) => place(e, cfg[i][j])));
+    acted = b.dataset.pre !== "clr"; paint(); judge();
+  }));
+  paint(); judge();
+})();
+
+// ===================== ② 手電筒的開關 =====================
+function svgTorch(on){
+  let s = "";
+  if(on) s += `<polygon points="518,58 600,24 600,186 518,152" fill="#fde047" opacity=".55"/>`;
+  s += `<rect x="96" y="66" width="26" height="78" rx="8" fill="#6b7280"/>`;
+  s += `<rect x="112" y="66" width="342" height="78" rx="10" fill="#f8fafc" stroke="#6b7280" stroke-width="3"/>`;
+  s += `<polygon points="452,66 520,48 520,162 452,144" fill="#e5e7eb" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<path d="M120 105 l5 -9 l5 18 l5 -18 l5 18 l5 -18 l5 9" stroke="#b45309" stroke-width="2.5" fill="none"/>`;
+  s += gBat(150, 85, 1) + gBat(280, 85, 1);
+  if(on) s += `<circle cx="448" cy="105" r="36" fill="#fde047" opacity=".6"/>`;
+  s += `<rect x="410" y="96" width="20" height="18" rx="2" fill="#cbd5e1" stroke="#64748b"/>`;
+  s += `<circle cx="448" cy="105" r="20" fill="${on ? "#fde68a" : "#f8fafc"}" stroke="${on ? "#d97706" : "#94a3b8"}" stroke-width="2"/>`;
+  s += `<path class="strip" d="M120 105 L120 134 L250 134"/><path class="strip" d="M300 134 L420 134 L420 114"/>`;
+  if(on) s += flow([[420,114],[420,134],[120,134],[120,105]], 1.2);
+  const bx = on ? 244 : 190;
+  s += `<rect x="${bx}" y="130" width="62" height="8" rx="2" fill="#92400e"/>`;
+  s += `<rect x="${bx + 12}" y="138" width="38" height="24" rx="6" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>`;
+  if(!on) s += `<path d="M258 134 L296 134" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 4"/>`;
+  s += T(275, 46, "電池", { size: 14 }) + T(486, 30, "燈泡", { size: 14 }) + T(bx + 31, 182, "開關", { size: 14, c: "#991b1b" }) + T(372, 160, "金屬片", { size: 13, c: "#92400e" });
+  return s;
+}
+(function(){
+  let on = false; const st = $("torchSt");
+  function draw(){
+    $("torch").innerHTML = svgTorch(on);
+    st.className = "status" + (on ? " on" : "");
+    st.innerHTML = on ? `<b class="big">通路：燈亮了</b>開關推過去，金屬片<b>接在一起</b>。電的路接上了。`
+                      : `<b class="big">斷路：燈不亮</b>金屬片中間<b>分開</b>了（紅色虛線的地方）。電過不去。`;
+    $("torchBtn").textContent = on ? "把開關推回去" : "推開關";
+  }
+  const tog = () => { on = !on; draw(); };
+  $("torchBtn").addEventListener("click", tog); $("torch").addEventListener("click", tog);
+  draw();
+})();
+
+// ===================== ② 導電測試台 =====================
+const ITEMS = [["clip","迴紋針",1],["paper","色紙",0],["coin","十元硬幣",1],["eraser","橡皮擦",0],["binder","長尾夾的銀色把手",1],["ruler","塑膠尺",0],["foil","鋁箔紙",1],["chop","木筷",0]];
+function gItem(k, cx, cy){
+  let s = "";
+  if(k === "clip") s = `<path d="M-52 -10 H42 a10 10 0 0 1 0 20 H-42 a7 7 0 0 1 0 -14 H36" fill="none" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>`;
+  if(k === "coin") s = `<circle r="40" fill="#d6d3d1" stroke="#78716c" stroke-width="2"/><circle r="32" fill="none" stroke="#a8a29e"/>` + T(0, 1, "10", { size: 22, c: "#57534e", halo: "none" });
+  if(k === "binder") s = `<path d="M-12 -5 H-56 V5 H-12 M12 -5 H56 V5 H12" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round"/><polygon points="-10,-18 10,-18 15,18 -15,18" fill="#1f2937"/>`;
+  if(k === "foil") s = `<rect x="-52" y="-15" width="104" height="30" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/><path d="M-40 -15 L-28 15 M-8 -15 L4 15 M22 -15 L36 15" stroke="#fff" stroke-width="2"/>`;
+  if(k === "paper") s = `<rect x="-52" y="-22" width="104" height="44" fill="#f9a8d4" stroke="#db2777" stroke-width="1.5"/>`;
+  if(k === "eraser") s = `<rect x="-52" y="-16" width="104" height="32" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><rect x="-20" y="-16" width="50" height="32" fill="#60a5fa"/>`;
+  if(k === "ruler") s = `<rect x="-54" y="-13" width="108" height="26" rx="3" fill="rgba(125,211,252,.55)" stroke="#0284c7" stroke-width="1.5"/>` + [-40,-30,-20,-10,0,10,20,30,40].map((x, i) => `<line x1="${x}" y1="-13" x2="${x}" y2="${i % 2 ? -6 : -2}" stroke="#0284c7"/>`).join("");
+  if(k === "chop") s = `<rect x="-54" y="-6" width="108" height="12" rx="3" fill="#d6a76a" stroke="#92400e" stroke-width="1.5"/>`;
+  return `<g transform="translate(${cx} ${cy})">${s}</g>`;
+}
+function svgTest(k, conn){
+  const it = ITEMS.find(i => i[0] === k), lit = !!(conn && it && it[2]);
+  const A = [[262,114],[70,114],[70,214],[130,214]], B = [[260,214],[344,214]], C = [[476,214],[530,214],[530,114],[338,114]];
+  let s = wire(A) + wire(B) + wire(C);
+  if(lit) s += flow(A, 1.2) + flow(B, 1.2) + flow(C, 1.2);
+  s += gBat(130, 194, 1) + gLamp(300, 114, lit ? 1 : 0);
+  if(k && conn) s += gItem(k, 410, 214);
+  s += `<polygon points="338,203 374,210 374,218 338,225" fill="#ef4444" stroke="#991b1b"/><polygon points="482,203 446,210 446,218 482,225" fill="#ef4444" stroke="#991b1b"/>`;
+  if(k && !conn) s += gItem(k, 410, 276) + `<path d="M410 246 L410 230 M403 237 L410 228 L417 237" stroke="#6d28d9" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(!conn) s += T(410, 190, "缺口", { size: 13, c: "#6b7280" });
+  return s;
+}
+(function(){
+  const box = $("test"), row = $("testItems"), ask = $("testAsk"), REC = {};
+  let cur = null, conn = false;
+  const draw = () => { box.innerHTML = svgTest(cur, conn); };
+  ITEMS.forEach(([k, name]) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = name; b.dataset.k = k; b.addEventListener("click", ()=> pick(k)); row.appendChild(b); });
+  const btns = [...row.querySelectorAll("button")];
+  function pick(k){
+    cur = k; conn = false; draw(); const it = ITEMS.find(i => i[0] === k);
+    btns.forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    ask.innerHTML = `<b>你猜：</b>把「${it[1]}」夾進缺口，燈泡會亮嗎？<div class="pb"><button data-g="1">會亮</button><button data-g="0">不會亮</button></div>`;
+    ask.querySelectorAll("button").forEach(b => b.addEventListener("click", ()=> test(k, +b.dataset.g)));
+  }
+  function test(k, g){
+    const it = ITEMS.find(i => i[0] === k), ok = g === it[2]; conn = true; draw();
+    if(!REC[k]) logEv({ type: "predict", q: "cond_" + k, ok });
+    REC[k] = 1;
+    ask.innerHTML = `<b>${it[1]}：</b>${it[2] ? "燈泡亮了。電可以通過它。" : "燈泡不亮。電沒辦法通過它。"}${ok ? "你猜對了。" : "跟你猜的不一樣。沒關係，先猜過會記得比較久。"}`;
+    btns.forEach(b => b.classList.toggle("done", !!REC[b.dataset.k]));
+    const y = ITEMS.filter(i => REC[i[0]] && i[2]).map(i => i[1]), n = ITEMS.filter(i => REC[i[0]] && !i[2]).map(i => i[1]);
+    $("binY").textContent = y.join("、") || "還沒有"; $("binY").className = y.length ? "" : "wait";
+    $("binN").textContent = n.join("、") || "還沒有"; $("binN").className = n.length ? "" : "wait";
+    if(y.length + n.length === ITEMS.length) $("testKey").hidden = false;
+  }
+  draw();
+})();
+
+// ===================== ② 迴紋針開關 =====================
+function svgClip(on){
+  let s = `<rect x="40" y="55" width="250" height="110" rx="8" fill="#e7c99a" stroke="#a16207" stroke-width="2"/>`;
+  const A = [[520,185],[560,185],[560,110],[488,110]], B = [[412,110],[220,110]], C = [[110,110],[110,185],[390,185]];
+  s += wire(A) + wire(B) + wire(C);
+  if(on) s += flow(A, 1.2) + flow(B, 1.2) + flow([[220,110],[110,110]], 1.2) + flow(C, 1.2);
+  s += `<g transform="rotate(${on ? 0 : -30} 110 110)"><path d="M104 102 H224 a8 8 0 0 1 0 16 H112 a5 5 0 0 1 0 -10 H216" fill="none" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/></g>`;
+  s += `<circle cx="110" cy="110" r="8" fill="#eab308" stroke="#854d0e" stroke-width="2"/><circle cx="220" cy="110" r="8" fill="#eab308" stroke="#854d0e" stroke-width="2"/>`;
+  s += gLamp(450, 110, on ? 1 : 0) + gBat(390, 165, 1);
+  s += T(80, 74, "紙板", { size: 13, c: "#854d0e", halo: "#e7c99a" }) + T(220, 138, "金屬釘", { size: 12, c: "#854d0e", halo: "#e7c99a" }) + T(on ? 165 : 250, on ? 88 : 76, "迴紋針", { size: 13, c: "#475569", halo: "#e7c99a" });
+  return s;
+}
+(function(){
+  let on = false; const st = $("clipSt");
+  function draw(){
+    $("clip").innerHTML = svgClip(on);
+    st.className = "status" + (on ? " on" : "");
+    st.innerHTML = on ? `<b class="big">通路：燈亮了</b>迴紋針碰到兩邊的金屬釘，電可以從迴紋針走過去。`
+                      : `<b class="big">斷路：燈不亮</b>迴紋針沒有碰到右邊的金屬釘。紙板是不良導體，電過不去。`;
+    $("clipBtn").textContent = on ? "放開迴紋針" : "壓下迴紋針";
+  }
+  const tog = () => { on = !on; draw(); };
+  $("clipBtn").addEventListener("click", tog); $("clip").addEventListener("click", tog);
+  draw();
+})();
+
+// ===================== ③ 電池的接法 =====================
+function svgBat(mode, o){
+  o = o || {}; const rev = mode === "ser" && o.rev;
+  const lv = o.q ? 0 : mode === "ser" ? (rev ? 0 : 1.8) : 1, dur = mode === "ser" ? .6 : 1.2;
+  let L, R, b = "", ex = "", fx = "";
+  if(mode === "one"){ b = gBat(240, 220, 1); L = [[262,130],[80,130],[80,240],[240,240]]; R = [[370,240],[520,240],[520,130],[338,130]]; }
+  else if(mode === "ser" && !rev){ b = gBat(170, 220, 1) + gBat(300, 220, 1); L = [[262,130],[80,130],[80,240],[170,240]]; R = [[430,240],[520,240],[520,130],[338,130]]; }
+  else if(mode === "ser"){ b = gBat(160, 220, 1) + gBat(300, 220, -1); L = [[262,130],[80,130],[80,240],[160,240]]; R = [[420,240],[520,240],[520,130],[338,130]]; }
+  else {
+    b = gBat(240, 195, 1) + gBat(240, 250, 1);
+    ex = wire([[240,215],[215,215],[215,270],[240,270]]) + wire([[370,215],[395,215],[395,270],[370,270]]);
+    fx = flow([[370,215],[395,215],[395,242]], dur) + flow([[370,270],[395,270],[395,242]], dur) + flow([[215,242],[215,215],[240,215]], dur) + flow([[215,242],[215,270],[240,270]], dur);
+    L = [[262,130],[80,130],[80,242],[215,242]]; R = [[395,242],[520,242],[520,130],[338,130]];
+  }
+  let s = wire(L) + wire(R) + ex;
+  if(lv > 0) s += flow(R, dur) + flow(L, dur) + fx;
+  return s + b + gLamp(300, 130, lv, { q: o.q });
+}
+const dots = n => `<span class="lv">${[1,2,3].map(i => `<i${i <= n ? ' class="f"' : ""}></i>`).join("")}</span>`;
+(function(){
+  let mode = "one", rev = false; const st = $("batSt"), tried = {};
+  const TXT = {
+    one:["一個電池", "燈泡亮了。先記住這個亮度，等一下拿來比。"],
+    ser:["兩個電池串聯", "正極接負極，排成一串。燈泡比一個電池<b>更亮</b>。"],
+    par:["兩個電池並聯", "正極接正極、負極接負極。燈泡和一個電池<b>一樣亮</b>。"],
+    rev:["串聯，可是有一個裝反了", "正極頂著正極，兩個電池互相抵掉。燈泡<b>不亮</b>。裝電池前，要看清楚方向。"] };
+  function draw(){
+    const k = mode === "ser" && rev ? "rev" : mode; tried[k] = 1;
+    $("bat").innerHTML = svgBat(mode, { rev });
+    st.className = "status" + (k === "rev" ? "" : " on"); st.innerHTML = `<b class="big">${TXT[k][0]}</b>${TXT[k][1]}`;
+    $("batRev").hidden = mode !== "ser"; $("batRev").classList.toggle("on", rev);
+    $("batRev").textContent = rev ? "把電池轉回來" : "試試看：把一個電池反過來";
+    const cell = (id, key, n, word) => { $(id).innerHTML = tried[key] ? dots(n) + " " + word : `<span class="wait">還沒試</span>`; };
+    cell("batT1", "one", 2, "基準"); cell("batT2", "ser", 3, "更亮"); cell("batT3", "par", 2, "一樣亮");
+  }
+  chips("[data-bat]", "data-bat", v => { mode = v; rev = false; draw(); });
+  $("batRev").addEventListener("click", ()=>{ rev = !rev; draw(); });
+  draw();
+})();
+
+// ===================== ④ 燈泡的接法 =====================
+function svgLamp(mode, o){
+  o = o || {}; const gone = o.gone && mode !== "one"; let s = "", f = "", l = "";
+  const bt = gBat(240, 315, 1), q = { q: o.q };
+  if(mode === "one"){
+    const L = [[262,150],[90,150],[90,335],[240,335]], R = [[370,335],[510,335],[510,150],[338,150]];
+    s = wire(L) + wire(R); f = flow(R, 1.2) + flow(L, 1.2); l = gLamp(300, 150, o.q ? 0 : 1, q);
+  } else if(mode === "ser"){
+    const R = [[370,335],[510,335],[510,150],[433,150]], M = [[357,150],[243,150]], L = [[167,150],[90,150],[90,335],[240,335]];
+    const lv = o.q || gone ? 0 : .45;
+    s = wire(L) + wire(M) + wire(R); if(lv) f = flow(R, 2.2) + flow(M, 2.2) + flow(L, 2.2);
+    l = gLamp(205, 150, lv, q) + gLamp(395, 150, lv, gone ? { gone: 1 } : q);
+  } else {
+    const R0 = [[370,335],[470,335],[470,235]], RB = [[470,235],[338,235]], RA = [[470,235],[470,110],[338,110]];
+    const LA = [[262,110],[130,110],[130,235]], LB = [[262,235],[130,235]], L0 = [[130,235],[130,335],[240,335]];
+    const lv = o.q ? 0 : 1;
+    s = [R0, RB, RA, LA, LB, L0].map(p => wire(p)).join("");
+    if(lv) f = flow(R0, 1.2) + flow(RA, 1.2) + flow(LA, 1.2) + flow(L0, 1.2) + (gone ? "" : flow(RB, 1.2) + flow(LB, 1.2));
+    l = gLamp(300, 110, lv, q) + gLamp(300, 235, gone ? 0 : lv, gone ? { gone: 1 } : q);
+  }
+  return s + f + bt + l;
+}
+(function(){
+  let mode = "one", gone = false; const st = $("lampSt"), tried = {};
+  const TXT = {
+    one:["一個燈泡", "先記住這個亮度，等一下拿來比。"],
+    ser:["兩個燈泡串聯", "兩個燈泡接在<b>同一條路</b>上。每個都比原來<b>暗</b>。"],
+    par:["兩個燈泡並聯", "每個燈泡<b>各有自己的路</b>。每個都和只接一個時<b>一樣亮</b>。"],
+    serG:["串聯，拿走一個燈泡", "路只有一條。拿走一個，路就斷了，另一個也<b>不亮</b>。"],
+    parG:["並聯，拿走一個燈泡", "另一個燈泡還有自己的路，<b>照樣亮</b>。"] };
+  function draw(){
+    const k = gone && mode !== "one" ? mode + "G" : mode; tried[mode] = 1;
+    $("lamp").innerHTML = svgLamp(mode, { gone });
+    st.className = "status" + (k === "serG" ? "" : " on"); st.innerHTML = `<b class="big">${TXT[k][0]}</b>${TXT[k][1]}`;
+    $("lampGone").hidden = mode === "one"; $("lampGone").classList.toggle("on", gone);
+    $("lampGone").textContent = gone ? "把燈泡裝回去" : "老師補充：拿走一個燈泡";
+    const cell = (id, key, n, word) => { $(id).innerHTML = tried[key] ? dots(n) + " " + word : `<span class="wait">還沒試</span>`; };
+    cell("lampT1", "one", 2, "基準"); cell("lampT2", "ser", 1, "更暗"); cell("lampT3", "par", 2, "一樣亮");
+  }
+  chips("[data-lamp]", "data-lamp", v => { mode = v; gone = false; draw(); });
+  $("lampGone").addEventListener("click", ()=>{ gone = !gone; draw(); });
+  draw();
+})();
+
+// ===================== ⑤ 小馬達 =====================
+function svgMotor(mode, d){
+  const fast = mode === "ser", dur = fast ? .5 : 1.1; let b = "", ex = "", xl, xr, yb = 265;
+  if(mode === "one"){ b = gBat(240, 245, d); xl = d > 0 ? 240 : 230; xr = d > 0 ? 370 : 360; }
+  else if(mode === "ser"){ b = d > 0 ? gBat(170, 245, 1) + gBat(300, 245, 1) : gBat(180, 245, -1) + gBat(310, 245, -1); xl = 170; xr = 430; }
+  else {
+    b = gBat(240, 220, d) + gBat(240, 275, d); yb = 267;
+    const a = d > 0 ? 240 : 230, c = d > 0 ? 370 : 360; xl = a - 25; xr = c + 25;
+    ex = wire([[a,240],[xl,240],[xl,295],[a,295]]) + wire([[c,240],[xr,240],[xr,295],[c,295]]);
+  }
+  const L = [[278,176],[278,205],[120,205],[120,yb],[xl,yb]], R = [[322,176],[322,205],[480,205],[480,yb],[xr,yb]];
+  let s = `<defs><marker id="ahM" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/></marker></defs>`;
+  s += wire(L) + wire(R) + ex + flow(L, dur, d < 0) + flow(R, dur, d > 0) + b;
+  s += `<rect x="271" y="152" width="14" height="26" rx="2" fill="#b45309" stroke="#78350f"/><rect x="315" y="152" width="14" height="26" rx="2" fill="#b45309" stroke="#78350f"/>`;
+  s += `<circle cx="300" cy="115" r="46" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>`;
+  s += `<g class="spin" style="transform-origin:300px 115px;animation-duration:${dur}s;animation-direction:${d > 0 ? "normal" : "reverse"}">`
+     + [0,120,240].map((a, i) => `<ellipse cx="300" cy="67" rx="17" ry="46" fill="${i ? "#38bdf8" : "#fb923c"}" stroke="${i ? "#0369a1" : "#c2410c"}" stroke-width="2" opacity=".93" transform="rotate(${a} 300 115)"/>`).join("")
+     + `<circle cx="300" cy="115" r="10" fill="#0f172a"/></g>`;
+  s += d > 0 ? `<path d="M336 15 A106 106 0 0 1 404 96" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" marker-end="url(#ahM)"/>`
+             : `<path d="M264 15 A106 106 0 0 0 196 96" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" marker-end="url(#ahM)"/>`;
+  for(let i = 0; i < (fast ? 4 : 2); i++){ const y = 70 + i * 22; s += `<path class="wind" d="M452 ${y} q14 -10 28 0 t28 0 t28 0"/>`; }
+  s += T(494, 46, fast ? "風很強" : "風", { size: 14, c: "#0369a1" }) + T(232, 190, "金屬片", { size: 13, c: "#92400e" }) + T(196, 126, "小馬達", { size: 13, c: "#475569", a: "end" });
+  return s;
+}
+(function(){
+  let mode = "one", d = 1; const st = $("motSt");
+  function draw(){
+    $("motor").innerHTML = svgMotor(mode, d);
+    const sp = mode === "ser" ? "兩個電池串聯：轉得<b>更快</b>，風<b>更強</b>。" : mode === "par" ? "兩個電池並聯：風力和一個電池<b>差不多</b>。" : "一個電池：先記住這個風力。";
+    st.className = "status on";
+    st.innerHTML = `<b class="big">${d > 0 ? "正著接：往右邊轉（看紅色箭頭）" : "反過來接：往左邊轉，方向相反"}</b>${sp}`;
+  }
+  chips("[data-dir]", "data-dir", v => { d = +v; draw(); });
+  chips("[data-mot]", "data-mot", v => { mode = v; draw(); });
+  draw();
+})();
+
+// ===================== ⑥ 電從哪裡來 =====================
+(function(){
+  const box = $("srcGame");
+  const ALL = [["手電筒","b"],["電視遙控器","b"],["牆上的時鐘","b"],["玩具車","b"],["冰箱","p"],["冷氣","p"],["洗衣機","p"],["電視","p"]];
+  let list, i, ok;
+  function start(){ list = ALL.slice().sort(() => Math.random() - .5); i = 0; ok = 0; show(); }
+  function show(){
+    if(i >= list.length){
+      box.innerHTML = `<b>八樣東西，你分對了 ${ok} 樣。</b>裝電池的東西可以帶著走。要插插座的，用的是電力公司送來的電。<div class="pb"><button id="srcAgain">再玩一次</button></div>`;
+      $("srcAgain").addEventListener("click", start); return;
+    }
+    const [name, a] = list[i];
+    box.innerHTML = `第 ${i + 1}／${list.length} 樣：<b>${name}</b> 的電從哪裡來？<div class="pb"><button data-a="b">裝電池</button><button data-a="p">插插座</button></div><span class="res"></span>`;
+    const bs = [...box.querySelectorAll("button")];
+    bs.forEach(b => b.addEventListener("click", ()=>{
+      const right = b.dataset.a === a; if(right) ok++;
+      bs.forEach(x => { x.disabled = true; if(x.dataset.a === a) x.classList.add("ok"); }); if(!right) b.classList.add("no");
+      box.querySelector(".res").innerHTML = (right ? "答對了。" : "不是喔。") + `${name}是${a === "b" ? "裝電池" : "插插座"}的。 <button class="chip on" id="srcNext">${i + 1 < list.length ? "下一樣" : "看結果"}</button>`;
+      $("srcNext").addEventListener("click", ()=>{ i++; show(); });
+    }));
+  }
+  start();
+})();
+
+// ===================== ⑥ 這樣做，安全嗎 =====================
+(function(){
+  const sock = (x, y) => `<rect x="${x}" y="${y}" width="34" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><rect x="${x + 10}" y="${y + 14}" width="4" height="16" rx="1" fill="#334155"/><rect x="${x + 20}" y="${y + 14}" width="4" height="16" rx="1" fill="#334155"/>`;
+  const plug = (x, y) => `<rect x="${x - 11}" y="${y - 8}" width="12" height="3.5" fill="#94a3b8"/><rect x="${x - 11}" y="${y + 4.5}" width="12" height="3.5" fill="#94a3b8"/><rect x="${x}" y="${y - 13}" width="22" height="26" rx="5" fill="#334155"/>`;
+  const hand = (x, y) => `<path d="M${x} ${y} c-9 -2 -15 5 -15 13 c0 10 8 16 19 16 c10 0 17 -6 17 -14 c0 -9 -9 -15 -21 -15 z" fill="#fcd9b6" stroke="#b7791f" stroke-width="2"/>`;
+  const drop = (x, y) => `<path d="M${x} ${y} q-6 9 0 12 q6 -3 0 -12 z" fill="#38bdf8" stroke="#0284c7"/>`;
+  const heat = (x, y) => `<path d="M${x} ${y} q-4 -5 0 -10 q4 -5 0 -10" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>`;
+  const cord = d => `<path d="${d}" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>`;
+  const arrow = (x1, y, x2) => `<path d="M${x1} ${y} H${x2} M${x2 - 7} ${y - 6} L${x2} ${y} L${x2 - 7} ${y + 6}" fill="none" stroke="#6d28d9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const IC = {
+    pull: sock(4, 17) + plug(38, 40) + cord("M60 40 H88") + hand(98, 26) + arrow(62, 68, 100),
+    wet: sock(14, 17) + hand(86, 26) + drop(64, 20) + drop(72, 54) + drop(102, 60),
+    torn: cord("M6 40 H44") + cord("M76 40 H114") + `<path d="M44 37 L76 34 M44 40 L76 40 M44 43 L76 46" stroke="#f59e0b" stroke-width="2"/>` + `<polygon points="60,12 63,22 72,22 65,28 68,38 60,32 52,38 55,28 48,22 57,22" fill="#facc15" stroke="#ca8a04"/>`,
+    many: `<rect x="8" y="52" width="104" height="20" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>` + [0,1,2,3,4].map(i => `<path d="M${24 + i * 18} 38 V8" stroke="#334155" stroke-width="4"/><rect x="${18 + i * 18}" y="38" width="12" height="15" rx="2" fill="#334155"/>`).join("") + heat(6, 46) + heat(114, 46),
+    half: sock(12, 17) + plug(64, 40) + cord("M86 40 H116"),
+    coil: [34, 25, 16].map((rx, i) => `<ellipse cx="60" cy="50" rx="${rx}" ry="${22 - i * 6}" fill="none" stroke="#334155" stroke-width="5"/>`).join("") + heat(40, 26) + heat(60, 22) + heat(80, 26),
+    hold: sock(6, 17) + plug(40, 40) + cord("M62 40 H116") + hand(58, 24) + arrow(70, 70, 106),
+    dry: sock(12, 17) + plug(64, 40) + cord("M86 40 H116") + hand(84, 46) + `<rect x="92" y="6" width="24" height="16" rx="2" fill="#a7f3d0" stroke="#059669"/><path d="M98 6 V22 M104 6 V22 M110 6 V22" stroke="#059669"/>`
+  };
+  const LIST = [
+    ["pull", "拉著電線，把插頭扯下來。", 1, "不可以用手拉扯電線。要握住插頭再拔。"],
+    ["dry", "先用毛巾把手擦乾，再去插插頭。", 0, "手是乾的，才可以碰插頭和插座。"],
+    ["wet", "剛洗完手，手還溼溼的，就去碰插座。", 1, "不可以用潮溼的手碰觸插座。"],
+    ["torn", "電線的塑膠皮破了，還繼續用。", 1, "要隨時檢查電線的塑膠皮是不是完整。破了就不要用，請大人換新的。"],
+    ["hold", "用手握住插頭，把它拔下來。", 0, "握住插頭拔，電線才不會被扯壞。"],
+    ["many", "一條延長線，同時插了五樣電器。", 1, "延長線不要同時連接太多電器。"],
+    ["half", "插頭只插了一半，就開始用。", 1, "使用電器時，要把插頭插好。"],
+    ["coil", "電線太長，捲成一捆接著用。", 1, "用電的時候，電線不要捲在一起。"]
+  ];
+  const box = $("safe"); let n = 0;
+  LIST.forEach(([ic, txt, danger, tip], idx) => {
+    const c = document.createElement("div"); c.className = "scard";
+    c.innerHTML = `<svg viewBox="0 0 120 80" aria-hidden="true">${IC[ic]}</svg><p>${txt}</p><div class="pb"><button data-a="0">安全</button><button data-a="1">危險</button></div><p class="res" hidden></p>`;
+    const bs = [...c.querySelectorAll("button")], res = c.querySelector(".res");
+    bs.forEach(b => b.addEventListener("click", ()=>{
+      const right = +b.dataset.a === danger; n++;
+      bs.forEach(x => { x.disabled = true; if(+x.dataset.a === danger) x.classList.add("ok"); }); if(!right) b.classList.add("no");
+      c.classList.add(right ? "ok" : "no"); res.hidden = false;
+      res.innerHTML = `<b>${danger ? "危險。" : "安全。"}</b>${tip}`;
+      $("safeCnt").textContent = n < LIST.length ? `已經判斷 ${n}／${LIST.length} 張。` : "八張都判斷完了。八張圖裡有六種危險的用法。";
+      logEv({ type: "predict", q: "safe_" + ic, ok: right });
+    }));
+    box.appendChild(c);
+  });
+})();
+
+// ===================== 先猜再看 =====================
+document.querySelectorAll(".predict").forEach(box => {
+  const bs = [...box.querySelectorAll(".pb button")], watch = box.querySelector(".watch"), res = box.querySelector(".res");
+  let pick = -1;
+  bs.forEach((b, i) => b.addEventListener("click", ()=>{ if(!res.hidden) return; pick = i; bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); watch.hidden = false; }));
+  box.querySelector(".rev").addEventListener("click", ()=>{
+    const ok = pick === +box.dataset.ans;
+    res.hidden = false; res.innerHTML = (ok ? "<b>你猜對了。</b>" : "<b>跟你猜的不一樣。</b>猜錯沒關係，先猜過再看，會記得比較久。") + box.dataset.exp;
+    bs[+box.dataset.ans].classList.add("ok"); logEv({ type:"predict", q:box.dataset.id, ok });
+  });
+});
+
+// ===================== ⑦ 考考你 =====================
+// 題目裡的圖
+const FIG = {
+  L1: () => figLab([["pos","tip"],[null,null]]),
+  L2: () => figLab([["pos","thR"],["neg","thL"]]),
+  L3: () => figLab([["pos","tip"],["neg","thL"]]),
+  L5: () => figLab([["pos","tip"],["neg","glass"]]),
+  B1: () => `<svg viewBox="0 0 600 300">${svgBat("ser", { q: 1 })}</svg>`,
+  B2: () => `<svg viewBox="0 0 600 300">${svgBat("par", { q: 1 })}</svg>`,
+  B3: () => `<svg viewBox="0 0 600 300">${svgBat("ser", { q: 1, rev: 1 })}</svg>`,
+  D1: () => `<svg viewBox="0 60 600 310">${svgLamp("ser", { q: 1 })}</svg>`,
+  D2: () => `<svg viewBox="0 0 600 380">${svgLamp("par", { q: 1 })}</svg>`
+};
+(function(){
+  const SEC = { s1:"① 讓燈泡亮起來", s2:"② 開關和導電", s3:"③ 電池的接法", s4:"④ 燈泡的接法", s5:"⑤ 小馬達", s6:"⑥ 用電安全" };
+  // 選擇題：o 的第一個是正確答案（出題時會打亂）；其他每個選項後面是「你可能是這樣想的」
+  // 排序題：seq 是正確順序。fig 是題目的圖。
+  const Q = [
+    // ---- ① 通路和斷路
+    {id:"a1", s:"s1", fig:"L1", q:"小安只接了一條電線：從電池的正極，接到燈泡底部的連接點。燈泡會亮嗎？",
+      o:[["不會亮。電沒有路回到電池的負極",""],["會亮。電從正極跑到燈泡就亮了","你可能把電想成水，送到就好。其實電要繞一整圈，回到電池才行。"],["會亮，只是比較暗","少接一條不是變暗，是完全不亮。路沒有接成一圈。"],["不會亮。因為電線太短了","和電線長短沒有關係。是少了一條回到負極的路。"]],
+      why:"通路要接成一圈：電池 → 電線 → 燈泡 → 電線 → 回到電池。"},
+    {id:"a2", s:"s1", fig:"L3", q:"圖裡的接法：正極接燈泡底部的連接點，負極接螺紋狀金屬。燈泡會亮嗎？",
+      o:[["會亮。電池的兩極，分別接到燈泡的兩個地方",""],["不會亮。兩條電線顏色不一樣","電線的顏色不影響。看的是兩頭接在哪裡。"],["不會亮。電線沒有碰到玻璃罩","玻璃罩不導電。要接的是下面的金屬：螺紋狀金屬和底部連接點。"],["不會亮。正極一定要接螺紋狀金屬","兩種方向都可以。只要電池兩極分別接到燈泡的兩個地方。"]],
+      why:"燈絲的兩頭分別連到螺紋狀金屬和底部連接點。電從一邊進、另一邊出，燈絲才會亮。"},
+    {id:"a3", s:"s1", fig:"L2", q:"圖裡兩條電線，都接在燈泡的螺紋狀金屬上。會怎麼樣？",
+      o:[["燈泡不亮。電沒有經過燈絲",""],["燈泡會亮。兩條線都有接到燈泡","要看接在哪裡。兩條都在同一塊金屬上，電不會走進燈絲。"],["燈泡會更亮。因為接了兩條線","電線多不會更亮。電要穿過燈絲才會亮。"],["燈泡只會亮一半","燈泡不會只亮一半。電沒有穿過燈絲，就是不亮。"]],
+      why:"這樣電會從正極直接跑回負極，不經過燈絲。電池還會變燙，做實驗時不可以這樣接。"},
+    {id:"a4", s:"s1", fig:"L5", q:"圖裡有一條電線接在玻璃罩上。燈泡會亮嗎？",
+      o:[["不會亮。玻璃不導電",""],["會亮。玻璃罩也是燈泡的一部分","是燈泡的一部分沒錯，但是玻璃不導電。電線要接在金屬上。"],["會亮。玻璃罩離燈絲最近","靠得近沒有用。電要從金屬的地方進去，才會走到燈絲。"],["不會亮。因為電池沒電了","題目沒有說電池沒電。問題出在接的地方。"]],
+      why:"電線要接在燈泡的金屬上：螺紋狀金屬和底部連接點。"},
+    {id:"a5", s:"s1", q:"燈泡亮的時候，電走的路線是什麼順序？從正極開始排：", seq:["電池的正極","第一條電線","燈泡的燈絲","第二條電線","電池的負極"],
+      why:"電從電池出去，經過燈泡，再回到電池。繞成一圈，就是通路。"},
+    {id:"a6", s:"s1", q:"手電筒本來亮著，搖一搖以後熄了。打開一看，電池和金屬片中間有一條縫。現在的電路是什麼？",
+      o:[["斷路。有地方沒接上，電過不去",""],["通路。電池還在裡面","電池在裡面不夠。每個地方都要碰在一起，才是通路。"],["通路。只是燈泡在休息","燈泡不會休息。不亮就是路斷了，或是電池沒電、燈絲斷了。"],["電池的電一下子用完了","題目說看到一條縫。原因是沒接上，不是沒電。"]],
+      why:"通路：接成一圈，燈泡亮。斷路：有地方斷開，燈泡不亮。"},
+    {id:"a7", s:"s1", q:"小華的接法是對的，燈泡卻不亮。他應該先檢查什麼？",
+      o:[["電線有沒有接緊、電池有沒有電、燈絲有沒有斷",""],["玻璃罩有沒有擦乾淨","玻璃髒髒的，不會讓燈泡完全不亮。"],["兩條電線是不是同一個顏色","電線的顏色不影響導電。"],["電池上的字有沒有朝上","字朝哪邊沒有關係。重點是正極、負極有沒有接好。"]],
+      why:"接法對卻不亮，常見原因是沒接緊、電池沒電，或是燈絲斷了。"},
+    {id:"a8", s:"s1", q:"兩條電線要接在一起。應該怎麼接，電才過得去？",
+      o:[["讓兩條電線裡面的金屬線碰在一起",""],["讓外面的塑膠皮碰在一起","塑膠皮不導電。隔著塑膠皮，電過不去。"],["把兩條線打一個結就好","打結以後，碰在一起的還是塑膠皮。要讓金屬線碰到金屬線。"],["用膠帶把塑膠皮黏在一起","膠帶和塑膠皮都不導電。"]],
+      why:"電線外面是塑膠皮，裡面是金屬線。電走的是金屬線。"},
+    {id:"a9", s:"s1", q:"電池的兩端長得不一樣。凸起來的那一端是什麼？",
+      o:[["正極",""],["負極","平的那一端才是負極。"],["開關","電池上沒有開關。兩端是正極和負極。"],["燈絲","燈絲在燈泡裡面，不在電池上。"]],
+      why:"電池凸起的一端是正極，平的一端是負極。"},
+    // ---- ② 開關和導電
+    {id:"b1", s:"s2", q:"手電筒的開關一推，燈就亮了。開關裡面發生什麼事？",
+      o:[["金屬片接在一起，變成通路",""],["開關把電池裡的電擠出來","開關不會擠電。它只是把電的路接上或分開。"],["金屬片分開了","分開是斷路，燈會熄。接在一起才會亮。"],["開關讓電池變多了","電池的數量沒有變。變的是路有沒有接上。"]],
+      why:"開關裡的金屬片移動，可以把電路接上（通路）或分開（斷路）。"},
+    {id:"b2", s:"s2", q:"下面哪一組東西，全部都是電的良導體？",
+      o:[["迴紋針、十元硬幣、鋁箔紙",""],["迴紋針、橡皮擦、色紙","橡皮擦和色紙不能讓燈泡亮，是不良導體。"],["塑膠尺、木筷、色紙","這三樣都不能讓燈泡亮，全部是不良導體。"],["十元硬幣、塑膠尺、鋁箔紙","塑膠尺是不良導體。"]],
+      why:"金屬做的東西可以讓電通過，是電的良導體。"},
+    {id:"b3", s:"s2", q:"小明想知道吸管會不會導電。最好的方法是什麼？",
+      o:[["把吸管接進電路的缺口，看燈泡會不會亮",""],["用手摸，摸起來冰冰的就會導電","用摸的不準。要接進電路裡，看燈泡亮不亮。"],["看顏色，顏色深的就會導電","顏色不能判斷導不導電。"],["丟進水裡，會浮起來的就會導電","浮不浮和導電沒有關係。"]],
+      why:"接進電路裡：燈泡亮，是良導體；不亮，是不良導體。"},
+    {id:"b4", s:"s2", q:"電線的外面，為什麼要包一層塑膠皮？",
+      o:[["塑膠是不良導體。包起來，手摸到才不會觸電",""],["塑膠會導電，可以幫忙送電","塑膠是不良導體，電沒辦法通過。"],["讓電線看起來比較漂亮","重點不是好看，是安全。"],["讓電跑得比較快","塑膠皮不會讓電變快。它是用來擋住電的。"]],
+      why:"裡面的金屬線負責讓電通過。外面的塑膠皮負責保護人。"},
+    {id:"b5", s:"s2", q:"用迴紋針和紙板做的簡易開關。迴紋針轉開、沒有碰到另一邊的金屬釘時，會怎麼樣？",
+      o:[["斷路，燈泡不亮",""],["通路，燈泡會亮","迴紋針沒碰到，路就斷開了。"],["燈泡變得更亮","路斷了，燈泡不會亮，更不會變亮。"],["電會從紙板走過去，燈泡照樣亮","紙板是不良導體，電過不去。"]],
+      why:"迴紋針碰到兩邊的金屬釘，路才接得起來。"},
+    {id:"b6", s:"s2", q:"做簡易開關時，為什麼用迴紋針，不用橡皮筋？",
+      o:[["迴紋針是金屬，會導電。橡皮筋不會",""],["迴紋針比較重","和重量沒有關係。要看能不能讓電通過。"],["橡皮筋太軟了","和軟硬沒有關係。橡皮筋是不良導體，電過不去。"],["迴紋針比較亮","亮晶晶不是重點。重點是金屬能導電。"]],
+      why:"開關要用良導體，才能把電路接起來。"},
+    {id:"b7", s:"s2", q:"一把剪刀：刀子是金屬，握把包著塑膠。把電路的兩個夾子，都夾在塑膠握把上。燈泡會亮嗎？",
+      o:[["不會亮。夾子碰到的是塑膠",""],["會亮。剪刀是金屬做的","要看夾子碰到哪裡。碰到的是塑膠，電過不去。"],["會亮，但是比較暗","塑膠是不良導體，電完全過不去，不會只是變暗。"],["一下亮、一下不亮","夾在塑膠上，電一直都過不去。"]],
+      why:"同一樣東西，金屬的地方會導電，塑膠的地方不會。"},
+    // ---- ③ 電池的接法
+    {id:"c1", s:"s3", fig:"B1", q:"圖裡兩個電池排成一串（正極接負極）。燈泡和只用一個電池比起來，會怎樣？",
+      o:[["更亮",""],["一樣亮","排成一串是串聯，會更亮。一樣亮的是並聯。"],["更暗","電池串聯是變亮。會變暗的是燈泡串聯。"],["不亮","方向都對，是通路，會亮。裝反了才會不亮。"]],
+      why:"電池串聯：正極接負極。燈泡比只用一個電池更亮。"},
+    {id:"c2", s:"s3", fig:"B2", q:"圖裡兩個電池並排（正極接正極、負極接負極）。燈泡和只用一個電池比起來，會怎樣？",
+      o:[["一樣亮",""],["更亮","你可能覺得電池多就一定更亮。並聯的亮度和一個電池一樣。"],["更暗","電池並聯不會變暗，亮度和一個電池一樣。"],["不亮","這樣接是通路，燈泡會亮。"]],
+      why:"電池並聯：正極接正極、負極接負極。燈泡和只用一個電池一樣亮。"},
+    {id:"c3", s:"s3", q:"小安有兩個電池。他想讓燈泡比原來更亮，應該怎麼接？",
+      o:[["串聯：一個電池的正極，接另一個電池的負極",""],["並聯：正極接正極，負極接負極","並聯的亮度和一個電池一樣，不會更亮。"],["兩個電池的正極頂在一起","正極頂正極是裝反了，燈泡不會亮。"],["怎麼接都一樣亮","接法不同，亮度就不同。串聯更亮，並聯一樣亮。"]],
+      why:"想要更亮，電池要串聯。"},
+    {id:"c4", s:"s3", q:"手電筒的筒子裡，兩個電池頭接尾、排成一排。這是哪一種接法？",
+      o:[["電池串聯",""],["電池並聯","並聯是正極接正極、負極接負極。頭接尾是串聯。"],["燈泡串聯","題目說的是兩個電池，不是兩個燈泡。"],["斷路","手電筒會亮，所以是通路。"]],
+      why:"一個電池的正極接另一個電池的負極，就是電池串聯。"},
+    {id:"c5", s:"s3", fig:"B3", q:"圖裡兩個電池排成一串，可是有一個裝反了（正極頂著正極）。燈泡會怎樣？",
+      o:[["不亮",""],["更亮","方向要一致才會更亮。裝反了，兩個電池互相抵掉。"],["和一個電池一樣亮","裝反的電池不會自己休息。兩個互相抵掉，燈泡不亮。"],["一閃一閃","不會閃。兩個電池互相抵掉，就是不亮。"]],
+      why:"串聯要正極接負極。裝電池前，先看清楚正負極的方向。"},
+    {id:"c6", s:"s3", q:"下面哪一句話，說的是電池「並聯」？",
+      o:[["兩個電池的正極接在一起，負極也接在一起",""],["一個電池的正極，接另一個電池的負極","這是串聯。"],["電池、電線、燈泡接成一圈","這是在說通路，不是在說兩個電池怎麼接。"],["兩個燈泡接在同一條路上","這是燈泡串聯，不是電池並聯。"]],
+      why:"電池並聯：正極接正極，負極接負極。"},
+    // ---- ④ 燈泡的接法
+    {id:"d1", s:"s4", fig:"D1", q:"圖裡兩個燈泡接在同一條路上（串聯）。每個燈泡和只接一個的時候比，會怎樣？",
+      o:[["兩個都變暗",""],["兩個都一樣亮","一樣亮的是並聯。串聯會變暗。"],["兩個都更亮","燈泡變多不會更亮。兩個燈泡擠在同一條路上，每個都變暗。"],["前面的亮，後面的不亮","你可能覺得電被前面的燈泡用光了。其實兩個燈泡會一樣暗。"]],
+      why:"燈泡串聯：兩個燈泡在同一條路上，每個都比只接一個時暗。"},
+    {id:"d2", s:"s4", fig:"D2", q:"圖裡每個燈泡都有自己的路接到電池（並聯）。每個燈泡和只接一個的時候比，會怎樣？",
+      o:[["一樣亮",""],["變暗","變暗的是串聯。並聯時每個燈泡各走各的路，亮度不變。"],["更亮","並聯不會更亮，是和原來一樣亮。"],["只有上面那個會亮","兩個燈泡都有接成一圈，兩個都會亮。"]],
+      why:"燈泡並聯：每個燈泡各有自己的路，和只接一個時一樣亮。"},
+    {id:"d3", s:"s4", q:"燈會上有一長排燈籠，每一盞都很亮。這些燈泡比較可能是哪一種接法？",
+      o:[["並聯",""],["串聯","串聯的話，每個燈泡都會變暗。"],["沒有接電","沒有電，燈不會亮。"],["斷路","斷路的話，燈不會亮。"]],
+      why:"並聯時，每個燈泡都和只接一個時一樣亮。"},
+    {id:"d4", s:"s4", q:"小美接了兩個燈泡，兩個都比平常暗。她不能加電池。要怎麼改，兩個才會恢復原來的亮度？",
+      o:[["改成並聯：讓每個燈泡各有自己的路接到電池",""],["把兩個燈泡的位置對調","對調以後還是在同一條路上，一樣暗。"],["換成比較長的電線","電線變長，不會讓燈泡變亮。"],["把其中一個燈泡轉緊一點","兩個都暗是因為串聯，不是沒轉緊。"]],
+      why:"都變暗，表示是串聯。改成並聯，每個燈泡就和原來一樣亮。"},
+    {id:"d5", s:"s4", q:"怎麼看出兩個燈泡是「串聯」？",
+      o:[["用手指沿著電線走：只有一條路，連續經過兩個燈泡",""],["兩個燈泡靠得很近","看的是電線怎麼接，不是燈泡離多近。"],["兩個燈泡一樣大","和大小沒有關係。"],["用了兩個電池","那是在說電池。題目問的是燈泡怎麼接。"]],
+      why:"串聯只有一條路。並聯是每個燈泡各有自己的路。"},
+    {id:"d6", s:"s4", q:"同一個電池，三種接法。甲：一個燈泡。乙：兩個燈泡串聯。丙：兩個燈泡並聯。哪兩種的燈泡一樣亮？",
+      o:[["甲和丙",""],["甲和乙","乙是串聯，燈泡會變暗。"],["乙和丙","乙串聯變暗，丙並聯不變。兩種不一樣。"],["三種都一樣亮","接法不同，亮度就不同。串聯會變暗。"]],
+      why:"並聯的燈泡，和只接一個時一樣亮。串聯的比較暗。"},
+    // ---- ⑤ 小馬達
+    {id:"e1", s:"s5", q:"手持電風扇的扇葉會轉，是因為裡面有什麼？",
+      o:[["小馬達",""],["燈泡","燈泡通電會發光，不會轉。"],["開關","開關只負責把電路接上或分開，自己不會轉。"],["很多電線","電線只負責讓電通過，不會讓扇葉轉。"]],
+      why:"小馬達通電以後會轉動。玩具車、手持電風扇裡都有。"},
+    {id:"e2", s:"s5", q:"小馬達正在轉。把電池拿下來，反過來再接上。小馬達會怎樣？",
+      o:[["往相反的方向轉",""],["不會轉了","反過來接還是通路。小馬達照樣會轉，只是方向相反。"],["轉得更快","快慢要看電池怎麼接、接幾個。反過來接只會改變方向。"],["和原來同一個方向轉","電池的方向變了，轉的方向也跟著變。"]],
+      why:"改變電池的連接方向，小馬達的轉動方向會相反。"},
+    {id:"e3", s:"s5", q:"小安做的玩具車，一通電就往後退。零件都不換，最簡單的修法是什麼？",
+      o:[["把電池反過來接",""],["多串聯一個電池","這樣會退得更快，方向不會變。"],["換一條比較長的電線","電線長短不會改變轉的方向。"],["把開關多按幾次","開關只能讓車子動或停，不能換方向。"]],
+      why:"電池反過來接，小馬達就往相反的方向轉，車子就會往前。"},
+    {id:"e4", s:"s5", q:"小美做了簡易電風扇，覺得風太小。她有兩個電池，怎麼接風會最強？",
+      o:[["兩個電池串聯",""],["兩個電池並聯","並聯的風力和一個電池差不多。"],["只用一個電池","一個電池的風力，比兩個串聯小。"],["兩個電池的正極頂在一起","這樣是裝反了，小馬達不會轉。"]],
+      why:"兩個電池串聯時，小馬達轉得更快，風更強。"},
+    {id:"e5", s:"s5", q:"要讓小馬達轉動，電線應該怎麼接？",
+      o:[["小馬達兩側的金屬片，分別接電池的正極和負極",""],["兩條電線都接在同一個金屬片上","這樣電不會經過小馬達裡面，它不會轉。"],["只接一個金屬片就夠了","和燈泡一樣，要接成一圈才是通路。"],["接在小馬達的塑膠外殼上","塑膠不導電。要接在金屬片上。"]],
+      why:"兩個金屬片分別接正極和負極，形成通路，小馬達就會轉。"},
+    {id:"e6", s:"s5", q:"下面哪一樣東西，裡面「不需要」小馬達？",
+      o:[["手電筒",""],["會自己跑的玩具車","輪子要轉，需要小馬達。"],["手持電風扇","扇葉要轉，需要小馬達。"],["會轉圈的電動玩具","會轉動的地方，就是小馬達在帶動。"]],
+      why:"手電筒只需要發光，裡面是燈泡，沒有要轉動的東西。"},
+    // ---- ⑥ 用電安全
+    {id:"f1", s:"s6", q:"要把插頭拔下來，哪一種做法才安全？",
+      o:[["用手握住插頭，再拔下來",""],["拉著電線用力扯","拉扯電線，裡面的金屬線會斷，塑膠皮也會破。"],["用溼毛巾包著插頭拔","溼的東西碰到插座，很容易觸電。"],["用腳把它踢下來","這樣會弄壞插頭和電線，也可能觸電。"]],
+      why:"不可以用手拉扯電線。要握住插頭拔。"},
+    {id:"f2", s:"s6", q:"小明剛洗完手，手還溼溼的，想去插吹風機的插頭。他應該怎麼做？",
+      o:[["先把手擦乾，再去插",""],["動作快一點就好","溼的手碰插座很容易觸電。動作再快，也一樣危險。"],["只用一根手指碰","一根手指也是溼的，一樣危險。"],["沒關係，直接插","不可以用潮溼的手碰觸插座。"]],
+      why:"不可以用潮溼的手碰觸插座和插頭。"},
+    {id:"f3", s:"s6", q:"一條延長線上已經插了電鍋、烤箱、微波爐。媽媽還想再插吹風機。這樣好嗎？",
+      o:[["不好。延長線不要同時接太多電器",""],["可以。還有空的插孔就能插","有插孔不代表可以插滿。同時用太多電器很危險。"],["可以。只要延長線夠長","和長短沒有關係。問題是同時用的電器太多。"],["不好。因為吹風機很吵","吵不是重點。重點是用電安全。"]],
+      why:"延長線同時連接太多電器，容易過熱，很危險。"},
+    {id:"f4", s:"s6", q:"檯燈電線的塑膠皮破了，看得到裡面的金屬線。應該怎麼辦？",
+      o:[["先不要用，告訴大人，換新的",""],["繼續用，小心不要碰到就好","金屬線露出來，一不小心就會觸電。"],["用手把金屬線塞回去","用手去碰露出來的金屬線，很危險。"],["用溼抹布擦一擦","溼的東西碰到露出來的金屬線，更容易觸電。"]],
+      why:"要隨時檢查電線的塑膠皮是不是完整。破了就不要用。"},
+    {id:"f5", s:"s6", q:"家裡的冰箱、冷氣、洗衣機，用的電是從哪裡來的？",
+      o:[["電力公司送來的電",""],["裡面裝了很大的電池","這些電器要插插座，用的是電力公司送來的電。"],["電線自己會產生電","電線只負責讓電通過，不會產生電。"],["插座裡面有電池","插座裡沒有電池。電是電力公司送過來的。"]],
+      why:"家裡大部分的電器，用的是電力公司傳送過來的電。"},
+    {id:"f6", s:"s6", q:"為什麼用插座的電，要比用電池更小心？",
+      o:[["電力公司送來的電，比電池的電強很多",""],["插座的電比較貴","小心是因為危險，不是因為貴。"],["電池的電不是真的電","電池的電也是真的電，只是比較弱。"],["插座的電很快就會用完","要小心是因為它很強，不是因為會用完。"]],
+      why:"電力公司送來的電比電池強。用錯了很危險。"},
+    {id:"f7", s:"s6", q:"遙控器要收起來，很久都不會用。裡面的電池怎麼處理最好？",
+      o:[["把電池拿出來",""],["留在裡面，下次比較方便","電池放太久可能壞掉。裡面的東西漏出來，會弄壞遙控器。"],["用膠帶把電池黏緊","黏緊沒有用。電池放久了，還是可能漏出東西。"],["把遙控器泡在水裡","泡水會弄壞遙控器和電池。"]],
+      why:"長期不使用的電器，應該把電池取出來。"},
+    {id:"f8", s:"s6", q:"用完的廢電池，應該怎麼處理？",
+      o:[["拿去回收",""],["丟進一般垃圾桶","電池裡的化學物質漏出來，會汙染環境。"],["埋在花園的土裡","埋在土裡，裡面的化學物質會汙染土壤。"],["丟進水溝","會汙染水。廢電池要回收。"]],
+      why:"廢電池要做好回收，才不會汙染環境。"},
+    {id:"f9", s:"s6", q:"延長線的電線太長。爸爸把它捲成一圈一圈綁好，再插上電暖器來用。這樣好嗎？",
+      o:[["不好。用電的時候，電線不要捲在一起",""],["很好。這樣比較整齊","整齊不代表安全。電線捲在一起用，容易發熱。"],["很好。這樣電跑得比較快","電線捲起來，不會讓電變快。"],["不好。因為電線會打結解不開","重點不是解不開，是捲在一起用電不安全。"]],
+      why:"用電的時候，電線不要捲在一起。"},
+  ];
+  const KEY = "g4sci4_circuit_quiz_v1"; let ST = {};
+  try{ ST = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
+  const rec = id => ST[id] || (ST[id] = { n:0, ok:0, last:"" });
+  const isWrong = q => { const r = ST[q.id]; return r && (r.last === "no" || r.last === "guess"); };
+  const shuf = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  const box = $("quiz"), ana = $("ana"), back = $("backBtn");
+  let round = [], idx = 0, okN = 0, misses = [];
+
+  // 跳回去看那一段，再跳回題目
+  function goSec(s){
+    const el = $(s); el.scrollIntoView({ behavior:"smooth", block:"start" });
+    el.classList.add("flash"); setTimeout(()=> el.classList.remove("flash"), 2600); back.hidden = false;
+  }
+  back.addEventListener("click", ()=>{ $("s7").scrollIntoView({ behavior:"smooth", block:"start" }); back.hidden = true; });
+  const jumpBtn = s => `<button class="chip jump" data-go="${s}">回去看 ${SEC[s]}</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) goSec(b.dataset.go); });
+
+  function build(onlyWrong){
+    const pri = q => isWrong(q) ? 0 : !ST[q.id] || !ST[q.id].n ? 1 : 2;
+    const pool = shuf(Q.filter(q => !onlyWrong || isWrong(q))).sort((a,b) => pri(a)-pri(b));
+    const out = [], cnt = {};
+    // 每一段先各出一題，再補到 10 題，確保六段都考到
+    for(const cap of (onlyWrong ? [99] : [1,2,99]))
+      for(const q of pool){ if(out.length >= 10) break; if(out.includes(q) || (cnt[q.s]||0) >= cap) continue; cnt[q.s] = (cnt[q.s]||0)+1; out.push(q); }
+    return shuf(out);
+  }
+  function start(onlyWrong){
+    round = build(onlyWrong); idx = 0; okN = 0; misses = [];
+    if(!round.length){ box.innerHTML = `<p class="lead">錯題本是空的。先練一回吧。</p><div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`; $("go").addEventListener("click", ()=> start(false)); return; }
+    show();
+  }
+  function finish(q, right, diag){
+    const guess = box.querySelector(".guess input").checked, r = rec(q.id);
+    r.n++; if(right) r.ok++; r.last = !right ? "no" : guess ? "guess" : "ok"; save();
+    pracCount++; if(right){ pracOk++; okN++; } if(r.last !== "ok") misses.push(q);
+    logEv({ type:"quiz", q:q.id, sec:q.s, ok:right, guess });
+    const fb = box.querySelector(".fb"); fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
+    let h = right ? (guess ? "<b>答對了。</b>不過你說是用猜的，我先把它放進錯題本，之後再考你一次。" : "<b>答對了。</b>") : "<b>這題沒答對。</b>";
+    if(!right && diag) h += `<p><span class="dx">你可能是這樣想的</span>${esc(diag)}</p>`;
+    h += `<p><span class="dx k">關鍵</span>${esc(q.why)}</p>`;
+    h += `<div class="ctrl">${right && !guess ? "" : jumpBtn(q.s)}<button class="chip on" id="nextQ">${idx+1 < round.length ? "下一題" : "看這一回的結果"}</button></div>`;
+    fb.innerHTML = h; box.querySelector(".guess").style.display = "none";
+    $("nextQ").addEventListener("click", ()=>{ idx++; idx < round.length ? show() : summary(); });
+    renderAna();
+  }
+  function show(){
+    const q = round[idx];
+    let h = `<div class="q"><div class="qhead"><span>第 ${idx+1} / ${round.length} 題</span><span class="tag">${SEC[q.s]}</span></div><p class="t">${esc(q.q)}</p>`;
+    if(q.fig) h += `<div class="qfig">${FIG[q.fig]()}</div>`;
+    h += `<label class="guess"><input type="checkbox"> 這題我不太確定，是用猜的</label>`;
+    h += q.seq ? `<div class="ans"></div><div class="pool"></div><button class="chip" id="resetO">重排</button>` : `<div class="opts"></div>`;
+    h += `<div class="fb" hidden></div></div>`;
+    box.innerHTML = h; fitFs();
+    if(q.seq){
+      const ans = box.querySelector(".ans"), pool = box.querySelector(".pool"); let pick = [], done = false;
+      const paint = () => {
+        ans.innerHTML = pick.length ? pick.map((t,i) => `<span class="oc">${i+1}. ${t}</span>`).join("<i>→</i>") : `<span class="ph">照順序點下面的選項</span>`;
+        [...pool.children].forEach(b => b.disabled = pick.includes(b.textContent));
+      };
+      shuf(q.seq).forEach(t => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t;
+        b.addEventListener("click", ()=>{ if(done) return; pick.push(t); paint();
+          if(pick.length === q.seq.length){ done = true; $("resetO").style.display = "none";
+            const k = pick.findIndex((x,i) => x !== q.seq[i]), right = k < 0;
+            if(!right) ans.children[k*2].classList.add("no");
+            finish(q, right, right ? "" : (k === 0 ? `起點應該是「${q.seq[0]}」。` : `「${q.seq[k-1]}」的下一站應該是「${q.seq[k]}」，不是「${pick[k]}」。`)); } });
+        pool.appendChild(b); });
+      $("resetO").addEventListener("click", ()=>{ if(!done){ pick = []; paint(); } }); paint();
+    } else {
+      const opts = box.querySelector(".opts"), order = shuf(q.o.map((_,i) => i)); let done = false;
+      order.forEach(i => { const b = document.createElement("button"); b.textContent = q.o[i][0]; b.dataset.i = i;
+        b.addEventListener("click", ()=>{ if(done) return; done = true; const right = i === 0;
+          b.classList.add(right ? "ok" : "no"); opts.querySelector('[data-i="0"]').classList.add("ok"); finish(q, right, q.o[i][1]); });
+        opts.appendChild(b); });
+    }
+  }
+  function summary(){
+    const bySec = {}; misses.forEach(q => (bySec[q.s] = bySec[q.s] || []).push(q));
+    let h = `<div class="q"><p class="t">這一回：${round.length} 題答對 ${okN} 題</p>`;
+    if(!misses.length) h += `<p>全部答對，而且都不是用猜的。很紮實。</p>`;
+    else {
+      h += `<p>下面這幾段再看一次，然後按「只練錯題」。</p>`;
+      for(const s in bySec) h += `<div class="miss"><b>${SEC[s]}</b>（${bySec[s].length} 題）${jumpBtn(s)}<ul>${bySec[s].map(q => `<li>${esc(q.q)}</li>`).join("")}</ul></div>`;
+    }
+    h += `<div class="ctrl"><button class="chip on" id="again">再練一回（錯的和沒做過的先出）</button>${misses.length ? `<button class="chip" id="onlyW">只練錯題</button>` : ""}</div></div>`;
+    box.innerHTML = h;
+    $("again").addEventListener("click", ()=> start(false));
+    if($("onlyW")) $("onlyW").addEventListener("click", ()=> start(true));
+    cloudSend({ type:"小測驗", detail:`好玩的電路 一回 ${round.length} 題；要再看：${Object.keys(bySec).map(s => SEC[s]).join("、") || "無"}`, score:`${okN}/${round.length}` });
+  }
+  function renderAna(){
+    const wrong = Q.filter(isWrong), seen = Q.filter(q => ST[q.id] && ST[q.id].n).length;
+    let h = `<p class="lead">題庫共 ${Q.length} 題，你做過 ${seen} 題。紀錄只存在這台裝置的瀏覽器。</p><div class="bars">`;
+    let weak = null, weakRate = 2;
+    for(const s in SEC){
+      let n = 0, ok = 0; Q.filter(q => q.s === s).forEach(q => { const r = ST[q.id]; if(r){ n += r.n; ok += r.ok; } });
+      const rate = n ? ok/n : 0; if(n >= 2 && rate < weakRate){ weakRate = rate; weak = s; }
+      h += `<div class="bar"><span class="nm">${SEC[s]}</span><span class="tr"><i style="width:${Math.round(rate*100)}%;background:${!n ? "#e5e7eb" : rate >= .8 ? "#16a34a" : rate >= .5 ? "#d97706" : "#dc2626"}"></i></span><span class="pc">${n ? `答對 ${ok}／${n}` : "還沒做"}</span></div>`;
+    }
+    h += `</div>`;
+    if(weak && weakRate < .8) h += `<div class="key">目前最需要再看的是 <b>${SEC[weak]}</b>。${jumpBtn(weak)}</div>`;
+    h += `<h3>錯題本（${wrong.length} 題）</h3>`;
+    if(!wrong.length) h += `<p style="color:var(--sub)">目前沒有錯題。答錯或用猜的題目會出現在這裡，之後答對就會移除。</p>`;
+    else h += `<ul class="wb">${wrong.map(q => `<li>${esc(q.q)} <span class="tag">${ST[q.id].last === "guess" ? "用猜的" : "答錯"}</span> ${jumpBtn(q.s)}</li>`).join("")}</ul><div class="ctrl"><button class="chip on" id="anaW">只練錯題（${Math.min(10, wrong.length)} 題）</button></div>`;
+    h += `<div class="ctrl"><button class="chip" id="clr">清除我的作答紀錄</button></div>`;
+    ana.innerHTML = h;
+    if($("anaW")) $("anaW").addEventListener("click", ()=>{ start(true); $("s7").scrollIntoView({ behavior:"smooth" }); });
+    $("clr").addEventListener("click", ()=>{ if(confirm("確定要清除這一課的作答紀錄和錯題本嗎？清掉就救不回來。")){ ST = {}; save(); renderAna(); } });
+  }
+  box.innerHTML = `<div class="ctrl"><button class="chip on big" id="go">開始練一回（10 題）</button></div>`;
+  $("go").addEventListener("click", ()=> start(false));
+  renderAna();
+})();
+
+fitFs();
+</script>
+</body>
+</html>
