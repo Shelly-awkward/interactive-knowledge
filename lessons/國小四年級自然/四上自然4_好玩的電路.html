@@ -83,7 +83,8 @@
   th,td{border:1px solid var(--border); padding:6px 8px; text-align:center;}
   th{background:#f8fafc;}
   td.l{text-align:left;}
-  .tw{overflow-x:auto;}
+  .tw{overflow-x:auto;} .tw td:first-child{white-space:nowrap;}
+  .lv{white-space:nowrap;}
   .lv i{display:inline-block; width:16px; height:16px; border-radius:50%; margin:0 2px; vertical-align:-2px; background:#e5e7eb;}
   .lv i.f{background:#facc15; box-shadow:0 0 6px #facc15;}
   .wait{color:var(--sub);}
@@ -92,6 +93,14 @@
   .cell{border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:#fff;}
   .cell b.h{display:block; color:var(--pri);}
   .cell p{font-size:.92rem;}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0;}
+  .dc{border:2px solid var(--border); border-radius:12px; padding:8px 8px 10px; background:#fff; text-align:center;}
+  .dc svg{display:block; width:100%; max-width:250px; height:auto; margin:0 auto 2px;}
+  .dc b.h{display:block; font-size:1.04rem; line-height:1.5;}
+  .dc p{font-size:.9rem; line-height:1.6;}
+  .dc.ser{border-color:#93c5fd; background:#f5f9ff;} .dc.ser b.h{color:var(--blue);}
+  .dc.par{border-color:#86efac; background:#f3fdf6;} .dc.par b.h{color:var(--green);}
+  .hl{fill:none; stroke-linecap:round; stroke-linejoin:round; opacity:.5; pointer-events:none;}
   .bins{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
   .bins div{border-radius:10px; padding:8px 10px; font-size:.92rem; min-height:76px;}
   .bins .y{background:var(--green-soft);} .bins .n{background:#f1f5f9;}
@@ -239,7 +248,10 @@
 <!-- ============ ③ ============ -->
 <div class="card" id="s3">
   <h2>③ 電池的串聯和並聯</h2>
-  <p class="lead">手電筒、遙控器常常要裝兩個電池。兩個電池有<b>兩種接法</b>。</p>
+  <p class="lead">手電筒、遙控器常常要裝兩個電池。兩個電池有<b>兩種排法</b>。先看懂「串」和「並」這兩個字。</p>
+
+  <div class="duo" id="duoBat"></div>
+  <p class="hint">電池凸出來的那一頭是＋（正極），平的那一頭是－（負極）。</p>
 
   <div class="predict" data-id="p3" data-ans="1" data-exp="要看怎麼接。串聯會更亮。並聯和只用一個電池一樣亮。">
     <p><b>先猜再看：</b>多接一個電池，燈泡一定會更亮嗎？</p>
@@ -260,13 +272,14 @@
   <div class="tw"><table>
     <tr><th>接法</th><th>怎麼接</th><th>燈泡亮度</th></tr>
     <tr><td>一個電池</td><td class="l">拿來比較用</td><td id="batT1"></td></tr>
-    <tr><td>兩個串聯</td><td class="l">正極接負極，排成一串</td><td id="batT2"></td></tr>
-    <tr><td>兩個並聯</td><td class="l">正極接正極，負極接負極</td><td id="batT3"></td></tr>
+    <tr><td>兩個串聯</td><td class="l">排成一串：頭接尾（＋接－）</td><td id="batT2"></td></tr>
+    <tr><td>兩個並聯</td><td class="l">並排：頭對頭、尾對尾</td><td id="batT3"></td></tr>
   </table></div>
+  <p class="hint">圖左上角「電池的力量」是幫你想像的說法。課本要你記住的，是下面橘色框裡的結果。</p>
 
   <div class="key">
-    <b>電池串聯：</b>燈泡比只用一個電池<b>更亮</b>。<br>
-    <b>電池並聯：</b>燈泡和只用一個電池<b>一樣亮</b>。
+    <b>電池串聯</b>（排成一串）：力量加起來，燈泡<b>更亮</b>。<br>
+    <b>電池並聯</b>（並排）：力量和一個電池一樣，燈泡<b>一樣亮</b>。
   </div>
   <div class="sup"><span class="sl">老師補充</span>並聯雖然沒有更亮，可是兩個電池一起分擔，可以亮比較久。</div>
 </div>
@@ -274,7 +287,7 @@
 <!-- ============ ④ ============ -->
 <div class="card" id="s4">
   <h2>④ 燈泡的串聯和並聯</h2>
-  <p class="lead">兩個燈泡也有兩種接法。重點是看<b>電的路有幾條</b>。</p>
+  <p class="lead">兩個燈泡也是兩種排法。分辨只要一招：<b>沿著電線走一圈，看路有沒有分岔</b>（一條路分成兩條）。</p>
 
   <div class="predict" data-id="p4" data-ans="2" data-exp="會更暗。兩個燈泡接在同一條路上，每一個都比原來暗。">
     <p><b>先猜再看：</b>把兩個燈泡接在同一條路上。每個燈泡和只接一個的時候比，會怎樣？</p>
@@ -291,19 +304,28 @@
     <button class="chip v" id="lampGone" hidden>老師補充：拿走一個燈泡</button>
   </div>
   <div class="stage"><svg id="lamp" viewBox="0 0 600 380" role="img" aria-label="燈泡的接法和亮度"></svg></div>
+  <div class="ctrl"><button class="chip big on" id="lampTrace">▶ 沿著電線走一圈</button><span class="lab">跟著圓球，數一數它經過幾個燈泡。</span></div>
   <div class="status" id="lampSt"></div>
   <div class="tw"><table>
     <tr><th>接法</th><th>怎麼接</th><th>每個燈泡的亮度</th></tr>
     <tr><td>一個燈泡</td><td class="l">拿來比較用</td><td id="lampT1"></td></tr>
-    <tr><td>兩個串聯</td><td class="l">兩個燈泡在同一條路上</td><td id="lampT2"></td></tr>
-    <tr><td>兩個並聯</td><td class="l">每個燈泡各有自己的路</td><td id="lampT3"></td></tr>
+    <tr><td>兩個串聯</td><td class="l">只有一條路，沒有分岔</td><td id="lampT2"></td></tr>
+    <tr><td>兩個並聯</td><td class="l">路有分岔，各走各的路</td><td id="lampT3"></td></tr>
   </table></div>
 
   <div class="key">
-    <b>燈泡串聯：</b>每個燈泡都比只接一個時<b>暗</b>。<br>
-    <b>燈泡並聯：</b>每個燈泡都和只接一個時<b>一樣亮</b>。
+    <b>燈泡串聯</b>（一條路）：電池的力量要分給兩個燈泡，每個都<b>變暗</b>。<br>
+    <b>燈泡並聯</b>（有分岔）：每個燈泡各有自己的路，每個都<b>一樣亮</b>。
   </div>
   <div class="life"><b>生活裡看得到：</b>燈會上一長排燈籠，每一盞都很亮。因為它們是並聯。</div>
+
+  <h3>一張圖記住四種接法</h3>
+  <div class="duo" id="sum4"></div>
+  <div class="key">記法：<b>並聯都是「一樣亮」。</b>串聯才會變：電池串聯<b>變亮</b>，燈泡串聯<b>變暗</b>。</div>
+
+  <h3>分分看：串聯還是並聯？</h3>
+  <p class="hint">一共六題。後面兩題畫得不一樣，一樣用「走一圈」來分。</p>
+  <div class="ask" id="spGame"></div>
 </div>
 
 <!-- ============ ⑤ ============ -->
@@ -394,9 +416,10 @@
     <li><b>先猜再看</b>（預測、觀察、解釋）：White, R. &amp; Gunstone, R. (1992). <i>Probing Understanding</i>. Falmer Press.</li>
     <li><b>小朋友常見的想法</b>（接一條線就會亮、電在燈泡被用掉）：Osborne, R. (1983). Towards modifying children’s ideas about electric current. <i>Research in Science &amp; Technological Education</i>, 1(1), 73–82；Shipstone, D. M. (1984). A study of children’s understanding of electricity in simple DC circuits. <i>European Journal of Science Education</i>, 6(2), 185–198。題庫裡的錯誤選項照這些想法來寫。</li>
     <li><b>用模擬接電路：</b>Finkelstein, N. D. 等 (2005). When learning about the real world is better done virtually. <i>Physical Review ST Physics Education Research</i>, 1, 010103；科羅拉多大學 PhET「電路組裝套件：直流電」：<a href="https://phet.colorado.edu/zh_TW/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener">線上模擬</a>。</li>
+    <li><b>串聯和並聯怎麼分：</b>學生常常分不出串聯和並聯，容易照圖畫的樣子猜（McDermott, L. C. &amp; Shaffer, P. S. (1992). Research as a guide for curriculum development: An example from introductory electricity. Part I. <i>American Journal of Physics</i>, 60(11), 994–1003：<a href="https://www.compadre.org/portal/items/detail.cfm?ID=2722" target="_blank" rel="noopener">書目</a>）。所以第 ③、④ 段先教「沿著電線走一圈，看有沒有分岔」，再比亮度；練習題也放了兩張畫法不一樣的圖。</li>
     <li><b>電路的教學順序：</b>University of Leeds, “Explaining how electric circuits work” 教學資料：<a href="https://essl.leeds.ac.uk/download/downloads/id/347/explaining_how_electric_circuit.pdf" target="_blank" rel="noopener">PDF</a>。</li>
   </ul>
-  <p style="font-size:.86rem;color:var(--sub)">圖是示意圖。亮度只分「不亮、較暗、一樣、更亮」四級，不是量出來的數字。黃色小點只是幫忙看出「電繞一圈」。</p>
+  <p style="font-size:.86rem;color:var(--sub)">圖是示意圖。亮度只分「不亮、較暗、一樣、更亮」四級，不是量出來的數字。黃色小點只是幫忙看出「電繞一圈」。「電池的力量」是幫忙想像的說法，課本只要求記住亮度的結果。</p>
   </details>
 </div>
 
@@ -468,7 +491,7 @@ const flow = (pts, dur, rev) => `<path class="flow" d="${P(pts)}" style="animati
 
 // 電池：身體左上角 (x,y)。dir=1 正極（凸起）在右，dir=-1 正極在左
 function gBat(x, y, dir, o){
-  o = o || {}; const w = o.w || 120, h = o.h || 40, nb = 10, fs = o.w ? 22 : 18;
+  o = o || {}; const w = o.w || 120, h = o.h || 40, nb = 10, fs = o.fs || (o.w ? 22 : 18);
   const px = dir > 0 ? x + w : x - nb, dk = dir > 0 ? x : x + w * .7;
   return `<rect x="${px}" y="${y + h * .3}" width="${nb}" height="${h * .4}" rx="2" fill="#9ca3af" stroke="#6b7280"/>`
     + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>`
@@ -737,11 +760,85 @@ function svgClip(on){
   draw();
 })();
 
+// ===================== ③④ 共用：小圖、路線 =====================
+const BLUE = "#2563eb", GRN = "#16a34a", PINK = "#db2777";
+const ringD = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+const forkDot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r || 8}" fill="#f97316" stroke="#fff" stroke-width="2"/>`;
+// 把折線往旁邊平移 d（d>0 是行進方向的右手邊），兩條路共用同一段電線時才看得出是兩條
+function lane(pts, d){
+  const nm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [-dy / L, dx / L]; };
+  return pts.map((p, i) => {
+    const n1 = i > 0 ? nm(pts[i - 1], p) : nm(p, pts[i + 1]), n2 = i < pts.length - 1 ? nm(p, pts[i + 1]) : n1;
+    const k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
+    return [+(p[0] + (n1[0] + n2[0]) * k).toFixed(1), +(p[1] + (n1[1] + n2[1]) * k).toFixed(1)];
+  });
+}
+// 折線上離 p 最近的地方，是從起點走了多遠
+function lenAt(pts, p){
+  let best = 1e9, at = 0, cum = 0;
+  for(let i = 0; i < pts.length - 1; i++){
+    const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1;
+    const t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, 0, 1), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]);
+    if(d < best){ best = d; at = cum + Math.sqrt(L2) * t; }
+    cum += Math.sqrt(L2);
+  }
+  return at;
+}
+const hlPath = (r, extra) => `<path class="hl" d="${P(r.d ? lane(r.pts, r.d) : r.pts)}" stroke="${r.col}" stroke-width="${r.d ? 9 : 12}"${extra || ""}/>`;
+// 燈泡電路的「路」：從電池正極出發，繞回負極
+const RT = {
+  one: [{ pts:[[380,335],[510,335],[510,150],[90,150],[90,335],[240,335]], col:BLUE, d:0, lamps:[[300,150]] }],
+  ser: [{ pts:[[380,335],[510,335],[510,150],[90,150],[90,335],[240,335]], col:BLUE, d:0, lamps:[[395,150],[205,150]] }],
+  par: [{ pts:[[380,335],[470,335],[470,110],[130,110],[130,335],[240,335]], col:GRN, d:4.5, lamps:[[300,110]] },
+        { pts:[[380,335],[470,335],[470,235],[130,235],[130,335],[240,335]], col:PINK, d:-4.5, lamps:[[300,235]] }]
+};
+
+// 小圖（viewBox 200 寬）
+const mWire = pts => `<path d="${P(pts)}" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const mBand = (pts, col) => `<path class="hl" d="${P(pts)}" stroke="${col}" stroke-width="13"/>`;
+function mLamp(x, y, lv){
+  const fill = lv >= 1 ? "#fde68a" : lv > 0 ? "#fefce8" : "#f8fafc";
+  return (lv > 0 ? `<circle cx="${x}" cy="${y}" r="${13 + 7 * lv}" fill="#fde047" opacity="${lv < 1 ? .25 : .5}"/>` : "")
+    + `<circle cx="${x}" cy="${y}" r="12" fill="${fill}" stroke="${lv > 0 ? "#d97706" : "#94a3b8"}" stroke-width="2"/>`
+    + `<path d="M${x - 6} ${y + 3} l3 -7 l3 7 l3 -7 l3 7" fill="none" stroke="${lv >= 1 ? "#ea580c" : "#94a3b8"}" stroke-width="1.8" stroke-linejoin="round"/>`;
+}
+const MINI = {
+  batS: ext => {
+    const skewer = `<line x1="30" y1="30" x2="178" y2="30" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>`
+      + [72,104,136].map(x => `<circle cx="${x}" cy="30" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><ellipse cx="${x - 5}" cy="24" rx="4" ry="2.5" fill="#fff" opacity=".7"/>`).join("");
+    const o = { w: 70, h: 28, fs: 15 };
+    return (ext ? skewer : "") + mWire([[8,92],[22,92]]) + mWire([[182,92],[194,92]]) + gBat(22, 78, 1, o) + gBat(102, 78, 1, o) + ringD(97, 92, 18, BLUE);
+  },
+  batP: ext => {
+    const kids = [[84,"#60a5fa","#1d4ed8"],[116,"#34d399","#047857"]].map(([x, c, k]) =>
+      `<path d="M${x - 13} 54 Q${x - 13} 28 ${x} 28 Q${x + 13} 28 ${x + 13} 54 Z" fill="${c}" stroke="${k}" stroke-width="1.5"/>`
+      + `<circle cx="${x}" cy="17" r="10" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>`
+      + `<circle cx="${x - 3.5}" cy="15.5" r="1.3" fill="#1f2937"/><circle cx="${x + 3.5}" cy="15.5" r="1.3" fill="#1f2937"/>`
+      + `<path d="M${x - 3.5} 20 Q${x} 23.5 ${x + 3.5} 20" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-linecap="round"/>`).join("");
+    const o = { w: 70, h: 24, fs: 14 };
+    return (ext ? kids : "") + mWire([[60,76],[44,76],[44,110],[60,110]]) + mWire([[44,93],[22,93]])
+      + mWire([[140,76],[156,76],[156,110],[140,110]]) + mWire([[156,93],[178,93]])
+      + gBat(60, 64, 1, o) + gBat(60, 98, 1, o)
+      + `<ellipse cx="48" cy="93" rx="15" ry="30" fill="none" stroke="${GRN}" stroke-width="2.5" stroke-dasharray="6 4"/><ellipse cx="152" cy="93" rx="15" ry="30" fill="none" stroke="${GRN}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  },
+  lampS: () => {
+    const loop = [[130,104],[170,104],[170,26],[30,26],[30,104],[70,104]];
+    return mBand(loop, BLUE) + mWire(loop) + gBat(70, 92, 1, { w: 50, h: 24, fs: 13 }) + mLamp(75, 26, .45) + mLamp(125, 26, .45);
+  },
+  lampP: () => {
+    const outer = [[130,104],[164,104],[164,22],[36,22],[36,104],[70,104]], mid = [[164,62],[36,62]];
+    return mBand([[164,62],[164,22],[36,22],[36,62]], GRN) + mBand(mid, PINK) + mWire(outer) + mWire(mid)
+      + gBat(70, 92, 1, { w: 50, h: 24, fs: 13 }) + mLamp(100, 22, 1) + mLamp(100, 62, 1) + forkDot(164, 62, 5.5) + forkDot(36, 62, 5.5);
+  }
+};
+const miniSvg = (k, ext) => `<svg viewBox="${k.slice(0, 3) === "bat" && !ext ? "0 58 200 72" : "0 0 200 130"}" aria-hidden="true">${MINI[k](ext)}</svg>`;
+
 // ===================== ③ 電池的接法 =====================
+// o.q：題目用（燈泡畫問號、不亮）。o.plain：分分看用（不亮、沒有問號）
 function svgBat(mode, o){
-  o = o || {}; const rev = mode === "ser" && o.rev;
-  const lv = o.q ? 0 : mode === "ser" ? (rev ? 0 : 1.8) : 1, dur = mode === "ser" ? .6 : 1.2;
-  let L, R, b = "", ex = "", fx = "";
+  o = o || {}; const rev = mode === "ser" && o.rev, quiet = o.q || o.plain;
+  const lv = quiet ? 0 : mode === "ser" ? (rev ? 0 : 1.8) : 1, dur = mode === "ser" ? .6 : 1.2;
+  let L, R, b = "", ex = "", fx = "", an = "";
   if(mode === "one"){ b = gBat(240, 220, 1); L = [[262,130],[80,130],[80,240],[240,240]]; R = [[370,240],[520,240],[520,130],[338,130]]; }
   else if(mode === "ser" && !rev){ b = gBat(170, 220, 1) + gBat(300, 220, 1); L = [[262,130],[80,130],[80,240],[170,240]]; R = [[430,240],[520,240],[520,130],[338,130]]; }
   else if(mode === "ser"){ b = gBat(160, 220, 1) + gBat(300, 220, -1); L = [[262,130],[80,130],[80,240],[160,240]]; R = [[420,240],[520,240],[520,130],[338,130]]; }
@@ -751,25 +848,37 @@ function svgBat(mode, o){
     fx = flow([[370,215],[395,215],[395,242]], dur) + flow([[370,270],[395,270],[395,242]], dur) + flow([[215,242],[215,215],[240,215]], dur) + flow([[215,242],[215,270],[240,270]], dur);
     L = [[262,130],[80,130],[80,242],[215,242]]; R = [[395,242],[520,242],[520,130],[338,130]];
   }
+  if(!quiet){
+    const n = mode === "ser" ? (rev ? 0 : 2) : 1;                     // 電池的力量：幾格
+    an += T(28, 24, "電池的力量", { a: "start", size: 14, c: "#7c2d12" });
+    for(let i = 0; i < 2; i++) an += `<rect x="${28 + i * 34}" y="40" width="28" height="18" rx="4" fill="${i < n ? "#f97316" : "#fff"}" stroke="#c2410c" stroke-width="1.5"/>`;
+    if(mode === "ser" && !rev) an += ringD(295, 240, 25, BLUE) + T(300, 190, "頭接尾：＋接－", { size: 14, c: "#1d4ed8" });
+    else if(mode === "ser") an += ringD(290, 240, 25, "#dc2626") + T(290, 190, "＋頂著＋", { size: 14, c: "#b91c1c" });
+    else if(mode === "par") an += T(148, 212, "－接－", { size: 14, c: "#15803d" }) + T(458, 212, "＋接＋", { size: 14, c: "#15803d" })
+      + [222, 388].map(x => `<ellipse cx="${x}" cy="242" rx="18" ry="42" fill="none" stroke="${GRN}" stroke-width="2.5" stroke-dasharray="6 4"/>`).join("");
+  }
   let s = wire(L) + wire(R) + ex;
   if(lv > 0) s += flow(R, dur) + flow(L, dur) + fx;
-  return s + b + gLamp(300, 130, lv, { q: o.q });
+  return s + b + gLamp(300, 130, lv, { q: o.q }) + an;
 }
 const dots = n => `<span class="lv">${[1,2,3].map(i => `<i${i <= n ? ' class="f"' : ""}></i>`).join("")}</span>`;
 (function(){
+  $("duoBat").innerHTML =
+    `<div class="dc ser">${miniSvg("batS", 1)}<b class="h">串聯＝排成一串</b><p>像一串糖葫蘆。<br><b>頭接尾</b>：＋接－</p></div>`
+    + `<div class="dc par">${miniSvg("batP", 1)}<b class="h">並聯＝並排</b><p>像兩個人肩並肩。<br><b>頭對頭</b>：＋接＋<br><b>尾對尾</b>：－接－</p></div>`;
   let mode = "one", rev = false; const st = $("batSt"), tried = {};
   const TXT = {
     one:["一個電池", "燈泡亮了。先記住這個亮度，等一下拿來比。"],
-    ser:["兩個電池串聯", "正極接負極，排成一串。燈泡比一個電池<b>更亮</b>。"],
-    par:["兩個電池並聯", "正極接正極、負極接負極。燈泡和一個電池<b>一樣亮</b>。"],
-    rev:["串聯，可是有一個裝反了", "正極頂著正極，兩個電池互相抵掉。燈泡<b>不亮</b>。裝電池前，要看清楚方向。"] };
+    ser:["兩個電池串聯", "頭接尾，排成一串。兩個電池的力量<b>加起來</b>，燈泡<b>更亮</b>。"],
+    par:["兩個電池並聯", "頭對頭、尾對尾，並排。力量和一個電池<b>一樣</b>，燈泡<b>一樣亮</b>。"],
+    rev:["串聯，可是有一個裝反了", "＋頂著＋，兩個電池的力量<b>互相抵掉</b>。燈泡<b>不亮</b>。裝電池前，要看清楚方向。"] };
   function draw(){
     const k = mode === "ser" && rev ? "rev" : mode; tried[k] = 1;
     $("bat").innerHTML = svgBat(mode, { rev });
     st.className = "status" + (k === "rev" ? "" : " on"); st.innerHTML = `<b class="big">${TXT[k][0]}</b>${TXT[k][1]}`;
     $("batRev").hidden = mode !== "ser"; $("batRev").classList.toggle("on", rev);
     $("batRev").textContent = rev ? "把電池轉回來" : "試試看：把一個電池反過來";
-    const cell = (id, key, n, word) => { $(id).innerHTML = tried[key] ? dots(n) + " " + word : `<span class="wait">還沒試</span>`; };
+    const cell = (id, key, n, word) => { $(id).innerHTML = tried[key] ? dots(n) + "<br>" + word : `<span class="wait">還沒試</span>`; };
     cell("batT1", "one", 2, "基準"); cell("batT2", "ser", 3, "更亮"); cell("batT3", "par", 2, "一樣亮");
   }
   chips("[data-bat]", "data-bat", v => { mode = v; rev = false; draw(); });
@@ -778,47 +887,150 @@ const dots = n => `<span class="lv">${[1,2,3].map(i => `<i${i <= n ? ' class="f"
 })();
 
 // ===================== ④ 燈泡的接法 =====================
+// o.hl：把每條路塗上顏色。o.live：主畫面用，多留兩層給「走一圈」的動畫
 function svgLamp(mode, o){
-  o = o || {}; const gone = o.gone && mode !== "one"; let s = "", f = "", l = "";
+  o = o || {}; const gone = o.gone && mode !== "one", quiet = o.q || o.plain; let s = "", f = "", l = "", ex = "";
   const bt = gBat(240, 315, 1), q = { q: o.q };
   if(mode === "one"){
     const L = [[262,150],[90,150],[90,335],[240,335]], R = [[370,335],[510,335],[510,150],[338,150]];
-    s = wire(L) + wire(R); f = flow(R, 1.2) + flow(L, 1.2); l = gLamp(300, 150, o.q ? 0 : 1, q);
+    s = wire(L) + wire(R); if(!quiet) f = flow(R, 1.2) + flow(L, 1.2); l = gLamp(300, 150, quiet ? 0 : 1, q);
   } else if(mode === "ser"){
     const R = [[370,335],[510,335],[510,150],[433,150]], M = [[357,150],[243,150]], L = [[167,150],[90,150],[90,335],[240,335]];
-    const lv = o.q || gone ? 0 : .45;
+    const lv = quiet || gone ? 0 : .45;
     s = wire(L) + wire(M) + wire(R); if(lv) f = flow(R, 2.2) + flow(M, 2.2) + flow(L, 2.2);
     l = gLamp(205, 150, lv, q) + gLamp(395, 150, lv, gone ? { gone: 1 } : q);
   } else {
     const R0 = [[370,335],[470,335],[470,235]], RB = [[470,235],[338,235]], RA = [[470,235],[470,110],[338,110]];
     const LA = [[262,110],[130,110],[130,235]], LB = [[262,235],[130,235]], L0 = [[130,235],[130,335],[240,335]];
-    const lv = o.q ? 0 : 1;
+    const lv = quiet ? 0 : 1;
     s = [R0, RB, RA, LA, LB, L0].map(p => wire(p)).join("");
     if(lv) f = flow(R0, 1.2) + flow(RA, 1.2) + flow(LA, 1.2) + flow(L0, 1.2) + (gone ? "" : flow(RB, 1.2) + flow(LB, 1.2));
     l = gLamp(300, 110, lv, q) + gLamp(300, 235, gone ? 0 : lv, gone ? { gone: 1 } : q);
+    if(!quiet) ex = forkDot(470, 235) + forkDot(130, 235) + T(522, 235, "分岔", { size: 14, c: "#c2410c" }) + T(80, 235, "分岔", { size: 14, c: "#c2410c" });
   }
-  return s + f + bt + l;
+  const hl = o.hl ? RT[mode].map(r => hlPath(r)).join("") : "";
+  return s + f + hl + (o.live ? `<g id="lampTr"></g>` : "") + bt + l + ex + (o.live ? `<g id="lampTop"></g>` : "");
 }
 (function(){
-  let mode = "one", gone = false; const st = $("lampSt"), tried = {};
+  let mode = "one", gone = false, run = 0; const st = $("lampSt"), tried = {};
+  const still = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const TXT = {
     one:["一個燈泡", "先記住這個亮度，等一下拿來比。"],
-    ser:["兩個燈泡串聯", "兩個燈泡接在<b>同一條路</b>上。每個都比原來<b>暗</b>。"],
-    par:["兩個燈泡並聯", "每個燈泡<b>各有自己的路</b>。每個都和只接一個時<b>一樣亮</b>。"],
+    ser:["兩個燈泡串聯", "兩個燈泡排在<b>同一條路</b>上，沒有分岔。每個都比原來<b>暗</b>。"],
+    par:["兩個燈泡並聯", "路在橘色的點<b>分岔</b>。每個燈泡各走各的路，每個都<b>一樣亮</b>。"],
     serG:["串聯，拿走一個燈泡", "路只有一條。拿走一個，路就斷了，另一個也<b>不亮</b>。"],
     parG:["並聯，拿走一個燈泡", "另一個燈泡還有自己的路，<b>照樣亮</b>。"] };
+  const END = {
+    one:["走完一圈", "只有 <b>1 條路</b>。路上有 <b>1 個燈泡</b>。"],
+    ser:["走完一圈：這是串聯", "從頭到尾只有 <b>1 條路</b>，沒有分岔。這條路上排了 <b>2 個燈泡</b>。"],
+    par:["走完兩圈：這是並聯", "路在橘色的點分岔成 <b>2 條</b>。每條路上只有 <b>1 個燈泡</b>。"],
+    serG:["路斷了", "只有 1 條路。走到拿走燈泡的地方就斷了，回不到電池。"],
+    parG:["一條通，一條斷", "綠色的路還是通的，上面的燈泡照樣亮。粉紅色的路斷了。"] };
+  const key = () => gone && mode !== "one" ? mode + "G" : mode;
+  const say = (k, a) => { st.className = "status" + (k === "serG" ? "" : " on"); st.innerHTML = `<b class="big">${a[0]}</b>${a[1]}`; };
+  function routes(){
+    if(mode === "ser" && gone) return [{ pts:[[380,335],[510,335],[510,150],[433,150]], col:BLUE, d:0, lamps:[], cut:1 }];
+    if(mode === "par" && gone) return [RT.par[0], { pts:[[380,335],[470,335],[470,235],[338,235]], col:PINK, d:-4.5, lamps:[], cut:1 }];
+    return RT[mode];
+  }
   function draw(){
-    const k = gone && mode !== "one" ? mode + "G" : mode; tried[mode] = 1;
-    $("lamp").innerHTML = svgLamp(mode, { gone });
-    st.className = "status" + (k === "serG" ? "" : " on"); st.innerHTML = `<b class="big">${TXT[k][0]}</b>${TXT[k][1]}`;
+    run++; const k = key(); tried[mode] = 1;
+    $("lamp").innerHTML = svgLamp(mode, { gone, live: 1 });
+    say(k, TXT[k]);
     $("lampGone").hidden = mode === "one"; $("lampGone").classList.toggle("on", gone);
     $("lampGone").textContent = gone ? "把燈泡裝回去" : "老師補充：拿走一個燈泡";
-    const cell = (id, key, n, word) => { $(id).innerHTML = tried[key] ? dots(n) + " " + word : `<span class="wait">還沒試</span>`; };
+    const cell = (id, key, n, word) => { $(id).innerHTML = tried[key] ? dots(n) + "<br>" + word : `<span class="wait">還沒試</span>`; };
     cell("lampT1", "one", 2, "基準"); cell("lampT2", "ser", 1, "更暗"); cell("lampT3", "par", 2, "一樣亮");
+  }
+  // 沿著電線走一圈：圓球從正極出發，走過的路塗上顏色，經過燈泡就數一個
+  function trace(){
+    const my = ++run, k = key(), rs = routes(), g = $("lampTr"), top = $("lampTop");
+    const paths = rs.map(r => r.d ? lane(r.pts, r.d) : r.pts);
+    g.innerHTML = rs.map(r => hlPath(r, ` style="visibility:hidden"`)).join("");
+    top.innerHTML = `<g id="trBadge"></g><circle id="trBall" r="11" stroke="#fff" stroke-width="3" fill="${rs[0].col}" transform="translate(${paths[0][0][0]} ${paths[0][0][1]})"/>`;
+    const ball = $("trBall"), badge = $("trBadge"); let ri = 0;
+    function one(){
+      if(my !== run) return;
+      if(ri >= rs.length){ ball.remove(); return say(k, END[k]); }
+      const r = rs[ri], pts = paths[ri], el = g.children[ri], L = el.getTotalLength(), marks = r.lamps.map(p => lenAt(pts, p));
+      el.style.strokeDasharray = L; el.style.strokeDashoffset = L; el.style.visibility = "visible"; ball.setAttribute("fill", r.col);
+      say(k, [rs.length > 1 ? `第 ${ri + 1} 條路` : "出發", "跟著圓球看：它經過幾個燈泡？"]);
+      const dur = still ? 1 : L / 400 * 1000; let t0 = 0, seen = 0;
+      function step(t){
+        if(my !== run) return;
+        if(!t0) t0 = t; const u = Math.min(1, (t - t0) / dur), d = L * u, pt = el.getPointAtLength(d);
+        el.style.strokeDashoffset = L - d; ball.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+        while(seen < marks.length && d >= marks[seen]){ const lp = r.lamps[seen++]; badge.innerHTML += T(lp[0] + 105, lp[1] - 42, `第 ${seen} 個`, { size: 14, c: r.col }); }
+        if(u < 1) return requestAnimationFrame(step);
+        if(r.cut) badge.innerHTML += T(pt.x + 34, pt.y + 30, "路斷了", { size: 14, c: "#dc2626" });
+        ri++; setTimeout(one, still ? 0 : 450);
+      }
+      requestAnimationFrame(step);
+    }
+    one();
   }
   chips("[data-lamp]", "data-lamp", v => { mode = v; gone = false; draw(); });
   $("lampGone").addEventListener("click", ()=>{ gone = !gone; draw(); });
+  $("lampTrace").addEventListener("click", trace);
   draw();
+})();
+
+// ===================== ④ 四種接法總整理 =====================
+(function(){
+  const card = (c, k, t, why, res, n) => `<div class="dc ${c}">${miniSvg(k)}<b class="h">${t}</b><p>${why}<br>${res}<br>${dots(n)}</p></div>`;
+  $("sum4").innerHTML =
+    card("ser", "batS", "電池串聯", "力量加起來", "燈泡<b>更亮</b>", 3) + card("par", "batP", "電池並聯", "力量和一個一樣", "燈泡<b>一樣亮</b>", 2)
+    + card("ser", "lampS", "燈泡串聯", "力量分給兩個", "每個都<b>變暗</b>", 1) + card("par", "lampP", "燈泡並聯", "各走各的路", "每個都<b>一樣亮</b>", 2);
+})();
+
+// ===================== ④ 分分看：串聯還是並聯 =====================
+const rotLamp = (cx, wy, lv) => `<g transform="rotate(90 ${cx} ${wy})">${gLamp(cx, wy, lv)}</g>`;
+// 串聯，畫法不一樣：一個燈泡在上面，一個在右邊
+function figOdd1(done){
+  const lv = done ? .45 : 0;
+  return wire([[380,335],[490,335],[490,278]]) + wire([[490,202],[490,150],[288,150]]) + wire([[212,150],[90,150],[90,335],[240,335]])
+    + (done ? `<path class="hl" d="${P([[380,335],[490,335],[490,150],[90,150],[90,335],[240,335]])}" stroke="${BLUE}" stroke-width="12"/>` : "")
+    + gBat(240, 315, 1) + gLamp(250, 150, lv) + rotLamp(490, 240, lv);
+}
+// 並聯，畫法不一樣：兩個燈泡一左一右，電線在中間分岔
+function figOdd2(done){
+  const lv = done ? 1 : 0;
+  const W = [[[130,60],[370,60]], [[230,60],[230,87]], [[370,60],[370,87]], [[230,163],[230,190]], [[370,163],[370,190]], [[230,190],[490,190],[490,335],[380,335]], [[240,335],[130,335],[130,60]]];
+  return W.map(p => wire(p)).join("")
+    + (done ? `<path class="hl" d="${P([[370,190],[370,60],[230,60]])}" stroke="${GRN}" stroke-width="12"/><path class="hl" d="${P([[370,190],[230,190],[230,60]])}" stroke="${PINK}" stroke-width="12"/>` : "")
+    + gBat(240, 315, 1) + rotLamp(230, 125, lv) + rotLamp(370, 125, lv) + (done ? forkDot(370, 190) + forkDot(230, 60) : "");
+}
+(function(){
+  const box = $("spGame"), NAME = { s:"串聯", p:"並聯" };
+  const ITEMS = [
+    { a:"s", what:"電池", vb:"0 0 600 300", fig:d => svgBat("ser", { plain: !d }), why:"兩個電池頭接尾（＋接－），排成一串。" },
+    { a:"p", what:"電池", vb:"0 0 600 300", fig:d => svgBat("par", { plain: !d }), why:"兩個電池並排：＋接＋，－接－。" },
+    { a:"s", what:"燈泡", vb:"0 60 600 310", fig:d => svgLamp("ser", { plain: !d, hl: d }), why:"沿著電線走，只有一條路，沒有分岔。兩個燈泡排在同一條路上。" },
+    { a:"p", what:"燈泡", vb:"0 0 600 380", fig:d => svgLamp("par", { plain: !d, hl: d }), why:"電線在橘色的點分岔。每個燈泡各走一條路。" },
+    { a:"s", what:"燈泡", vb:"0 40 600 340", fig:figOdd1, why:"燈泡畫的位置不一樣，可是沿著電線走，還是只有一條路。" },
+    { a:"p", what:"燈泡", vb:"0 30 600 350", fig:figOdd2, why:"電線在橘色的點分岔，每個燈泡各走一條路。要看有沒有分岔，不是看畫的樣子。" }
+  ];
+  let list, i, ok;
+  const fig = (it, done) => `<div class="qfig"><svg viewBox="${it.vb}">${it.fig(done)}</svg></div>`;
+  function start(shuffle){ list = ITEMS.slice(); if(shuffle) list.sort(() => Math.random() - .5); i = 0; ok = 0; show(); }
+  function show(){
+    if(i >= list.length){
+      box.innerHTML = `<b>六題，你分對了 ${ok} 題。</b>電池看「頭接尾」還是「頭對頭」。燈泡看電線有沒有分岔。<div class="pb"><button id="spAgain">再玩一次</button></div>`;
+      $("spAgain").addEventListener("click", () => start(true)); return;
+    }
+    const it = list[i];
+    box.innerHTML = `第 ${i + 1}／${list.length} 題：這兩個<b>${it.what}</b>是串聯，還是並聯？${fig(it, false)}<div class="pb"><button data-a="s">串聯</button><button data-a="p">並聯</button></div><span class="res"></span>`;
+    fitFs();
+    const bs = [...box.querySelectorAll(".pb button")];
+    bs.forEach(b => b.addEventListener("click", ()=>{
+      const right = b.dataset.a === it.a; if(right) ok++;
+      bs.forEach(x => { x.disabled = true; if(x.dataset.a === it.a) x.classList.add("ok"); }); if(!right) b.classList.add("no");
+      box.querySelector(".qfig").outerHTML = fig(it, true); fitFs();
+      box.querySelector(".res").innerHTML = (right ? "答對了。" : "不是喔。") + `這是<b>${NAME[it.a]}</b>。${it.why} <button class="chip on" id="spNext">${i + 1 < list.length ? "下一題" : "看結果"}</button>`;
+      $("spNext").addEventListener("click", ()=>{ i++; show(); });
+    }));
+  }
+  start(false);
 })();
 
 // ===================== ⑤ 小馬達 =====================
@@ -951,7 +1163,9 @@ const FIG = {
   B2: () => `<svg viewBox="0 0 600 300">${svgBat("par", { q: 1 })}</svg>`,
   B3: () => `<svg viewBox="0 0 600 300">${svgBat("ser", { q: 1, rev: 1 })}</svg>`,
   D1: () => `<svg viewBox="0 60 600 310">${svgLamp("ser", { q: 1 })}</svg>`,
-  D2: () => `<svg viewBox="0 0 600 380">${svgLamp("par", { q: 1 })}</svg>`
+  D2: () => `<svg viewBox="0 0 600 380">${svgLamp("par", { q: 1 })}</svg>`,
+  D3: () => `<svg viewBox="0 40 600 340">${figOdd1(false)}</svg>`,
+  D4: () => `<svg viewBox="0 30 600 350">${figOdd2(false)}</svg>`
 };
 (function(){
   const SEC = { s1:"① 讓燈泡亮起來", s2:"② 開關和導電", s3:"③ 電池的接法", s4:"④ 燈泡的接法", s5:"⑤ 小馬達", s6:"⑥ 用電安全" };
@@ -1045,6 +1259,12 @@ const FIG = {
     {id:"d6", s:"s4", q:"同一個電池，三種接法。甲：一個燈泡。乙：兩個燈泡串聯。丙：兩個燈泡並聯。哪兩種的燈泡一樣亮？",
       o:[["甲和丙",""],["甲和乙","乙是串聯，燈泡會變暗。"],["乙和丙","乙串聯變暗，丙並聯不變。兩種不一樣。"],["三種都一樣亮","接法不同，亮度就不同。串聯會變暗。"]],
       why:"並聯的燈泡，和只接一個時一樣亮。串聯的比較暗。"},
+    {id:"d7", s:"s4", fig:"D3", q:"圖裡的兩個燈泡，一個在上面，一個在右邊。沿著電線走一圈，它們是哪一種接法？",
+      o:[["串聯：只有一條路，沒有分岔",""],["並聯：因為兩個燈泡不在同一邊","你可能是看燈泡畫在哪裡。要看的是電線有沒有分岔。這張圖沒有分岔。"],["並聯：因為有兩個燈泡","兩個燈泡可以串聯，也可以並聯。要看電線有沒有分岔。"],["都不是，這樣接燈泡不會亮","電線有繞成一圈回到電池，是通路，燈泡會亮。"]],
+      why:"沿著電線走一圈。只有一條路、沒有分岔，就是串聯。和燈泡畫在哪一邊沒有關係。"},
+    {id:"d8", s:"s4", fig:"D4", q:"圖裡的兩個燈泡排成一左一右。沿著電線走一圈，它們是哪一種接法？",
+      o:[["並聯：電線有分岔，每個燈泡各走一條路",""],["串聯：因為兩個燈泡排成一排","你可能是看燈泡排成一排。要看的是電線。這張圖的電線有分岔。"],["串聯：因為只有一個電池","電池有幾個，和燈泡是串聯還是並聯沒有關係。"],["都不是，這樣接燈泡不會亮","每個燈泡都有接成一圈回到電池，兩個都會亮。"]],
+      why:"電線分岔，每個燈泡各有自己的一條路，就是並聯。和燈泡排成什麼樣子沒有關係。"},
     // ---- ⑤ 小馬達
     {id:"e1", s:"s5", q:"手持電風扇的扇葉會轉，是因為裡面有什麼？",
       o:[["小馬達",""],["燈泡","燈泡通電會發光，不會轉。"],["開關","開關只負責把電路接上或分開，自己不會轉。"],["很多電線","電線只負責讓電通過，不會讓扇葉轉。"]],
