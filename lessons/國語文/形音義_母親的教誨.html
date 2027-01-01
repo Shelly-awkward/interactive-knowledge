@@ -77,8 +77,7 @@
     border:1px solid var(--border); border-radius:10px; font-family:inherit;}
   .typerow button{background:var(--main); color:#fff; border:none; border-radius:10px;
     padding:0 20px; font-size:.95rem; cursor:pointer; font-family:inherit;}
-  .hintline{font-size:.85rem; color:var(--sub); margin-top:8px;}
-  .hintline a{color:var(--main); cursor:pointer; text-decoration:underline;}
+  .clue .zyhint{font-size:1.2rem; font-weight:bold; color:var(--main-dark); letter-spacing:1px; margin-left:2px;}
 
   .fb{margin-top:14px; padding:12px 15px; border-radius:10px; font-size:.95rem; display:none;}
   .fb.ok{display:block; background:var(--green-soft); color:#166534;}
@@ -294,7 +293,7 @@
       <button data-v="m">看解釋選詞（義）</button>
       <button data-v="all">三種混合</button>
     </div>
-    <div class="note" id="typeNote">看詞選字：詞語裡挖掉一個字，從長得很像的字裡挑出對的。答完會顯示課文原句和字形拆解。</div>
+    <div class="note" id="typeNote">看詞選字：詞語裡挖掉一個字，只提示注音，從長得很像的字裡挑出對的。答完會顯示課文原句和字形拆解。</div>
 
     <h2 style="margin-top:18px">3. 看詞選字怎麼作答？</h2>
     <div class="chips" id="selMode">
@@ -333,7 +332,6 @@
         <input type="text" id="typeIn" maxlength="2" placeholder="打一個字" autocomplete="off">
         <button id="btnTypeGo">確定</button>
       </div>
-      <div class="hintline">想不出來？<a id="btnHint">看注音提示</a><span id="hintTxt"></span></div>
     </div>
 
     <div class="fb" id="qFb"></div>
@@ -592,6 +590,12 @@ const $ = s => document.querySelector(s);
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pick = (a,n) => shuffle(a.slice()).slice(0,n);
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// 出題時的提示不能洩題（2027-01-01 回饋）：選字題只提示注音，不顯示會寫出答案字的解釋；
+// 選注音題把解釋裡寫到這個讀音的括號拿掉。
+const zyClue = z => `<b>注音</b>：<span class="zyhint">${esc(z)}</span>`;
+const hideZy = (m,z) => z ? m.replace(/（[^（）]*）/g, s => s.includes(z) ? "" : s) : m;
+// 看解釋選詞：解釋裡的答案詞和答案字都換成 ◯
+const hideAns = (m,t,cs) => cs.reduce((x,c)=>x.split(c).join("◯"), m.split(t).join("◯".repeat(t.length)));
 const blankify = (t,c) => esc(t).split(c).join('<span class="blank">◯</span>');
 const highlight = (t,c) => esc(t).split(c).join('<span class="hl">'+c+'</span>');
 const TONES = ["","ˊ","ˇ","ˋ"];
@@ -645,7 +649,7 @@ function bindChips(id, key, cb){
   }));
 }
 const TYPE_NOTE = {
-  c:"看詞選字：詞語裡挖掉一個字，從長得很像的字裡挑出對的。有課文原句的題目會一起顯示。",
+  c:"看詞選字：詞語裡挖掉一個字，只提示注音，從長得很像的字裡挑出對的。有課文原句的題目會一起顯示。",
   z:"選注音：破音字（薄、量）在不同詞裡念不同音，看清楚詞語再選。",
   m:"看解釋選詞：給你解釋，選出正確的詞語。有課文原句的題目會把那個詞挖空給你看。",
   all:"三種題型混著出，最接近真正考試的感覺。"
@@ -710,17 +714,16 @@ function renderQ(){
   $("#qTag").textContent = KIND_NAME[q.kind];
   $("#qFb").className="fb"; $("#qFb").innerHTML="";
   $("#btnNext").style.display="none";
-  $("#qOpts").innerHTML=""; $("#qType").style.display="none"; $("#hintTxt").textContent="";
+  $("#qOpts").innerHTML=""; $("#qType").style.display="none";
   const opts = $("#qOpts"); opts.className="opts";
   $("#qCtx").innerHTML = ctxHTML(q); $("#qCtx").style.display = $("#qCtx").innerHTML ? "block" : "none";
 
   if(q.kind==="c"){
     // 主詞 + 其他詞一起挖空
     const words = shuffle(it.w.slice());
-    const main = words[0];
     $("#qStem").innerHTML = `<div>下面的詞語，◯ 要填哪一個字？</div><div class="words">${words.map(w=>`<span>${blankify(w.t,it.c)}</span>`).join("")}</div>`;
     $("#qClue").style.display="block";
-    $("#qClue").innerHTML = `<b>${blankify(main.t,it.c)}</b>：${esc(main.m)}`;
+    $("#qClue").innerHTML = zyClue(it.z);
     if(cfg.mode==="mc"){
       charOptions(it).forEach(ch=>{
         const b=document.createElement("button"); b.className="big"; b.textContent=ch;
@@ -733,13 +736,13 @@ function renderQ(){
     const w = pick(it.w,1)[0];
     $("#qStem").innerHTML = `<div>紅字在這個詞裡怎麼念？</div><div class="words"><span>${highlight(w.t,it.c)}</span></div>`;
     $("#qClue").style.display="block";
-    $("#qClue").innerHTML = `<b>${esc(w.t)}</b>：${esc(w.m)}`;
+    $("#qClue").innerHTML = `<b>${esc(w.t)}</b>：${esc(hideZy(w.m, it.z))}`;
     zyOptions(it).forEach(z=>{
       const b=document.createElement("button"); b.className="zy"; b.textContent=z;
       b.addEventListener("click",()=>answerGeneric(z===it.z, b, it.z)); opts.appendChild(b);
     });
   }else{
-    $("#qStem").innerHTML = `<div>下面這個解釋，說的是哪一個詞？</div><div class="clue" style="margin-top:6px"><b>解釋</b>：${esc(q.word.m)}</div>`;
+    $("#qStem").innerHTML = `<div>下面這個解釋，說的是哪一個詞？</div><div class="clue" style="margin-top:6px"><b>解釋</b>：${esc(hideAns(q.word.m, q.word.t, [it.c, ...(it.alt||[])]))}</div>`;
     $("#qClue").style.display="none";
     opts.className="opts one";
     wordOptions(it,q.word).forEach(t=>{
@@ -807,10 +810,6 @@ function answerTyped(){
 }
 $("#btnTypeGo").addEventListener("click", answerTyped);
 $("#typeIn").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); if(quiz.answered) nextQ(); else answerTyped(); } });
-$("#btnHint").addEventListener("click", ()=>{
-  const it=quiz.list[quiz.i].item;
-  $("#hintTxt").textContent = `　注音：${it.z}`;
-});
 function nextQ(){
   if(!quiz.answered) return;
   quiz.i++;
