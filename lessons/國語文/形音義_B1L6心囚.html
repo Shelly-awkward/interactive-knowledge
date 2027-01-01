@@ -108,8 +108,7 @@
     border:1px solid var(--border); border-radius:10px; font-family:inherit;}
   .typerow button{background:var(--main); color:#fff; border:none; border-radius:10px;
     padding:0 20px; font-size:.95rem; cursor:pointer; font-family:inherit;}
-  .hintline{font-size:.85rem; color:var(--sub); margin-top:8px;}
-  .hintline a{color:var(--main); cursor:pointer; text-decoration:underline;}
+  .clue .zyhint{font-size:1.2rem; font-weight:bold; color:var(--main-dark); letter-spacing:1px; margin-left:2px;}
 
   /* 手寫格 */
   .hw{display:flex; flex-direction:column; align-items:center; gap:10px;}
@@ -388,7 +387,6 @@
         <input type="text" id="typeIn" maxlength="2" placeholder="打一個字" autocomplete="off">
         <button id="btnTypeGo">確定</button>
       </div>
-      <div class="hintline">想不出來？<a id="btnHint">看注音提示</a><span id="hintTxt"></span></div>
     </div>
     <div class="fb" id="qFb"></div>
     <button class="bigbtn" id="btnNext" style="display:none">下一題 →</button>
@@ -734,6 +732,10 @@ const $ = s => document.querySelector(s);
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pick = (a,n) => shuffle(a.slice()).slice(0,n);
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// 出題時的提示不能洩題（2027-01-01 回饋）：選字題只提示注音，不顯示會寫出答案字的解釋；
+// 選注音題把解釋裡寫到這個讀音的括號拿掉。
+const zyClue = z => `<b>注音</b>：<span class="zyhint">${esc(z)}</span>`;
+const hideZy = (m,z) => z ? m.replace(/（[^（）]*）/g, s => s.includes(z) ? "" : s) : m;
 const blankify = (t,c) => esc(t).split(c).join('<span class="blank">◯</span>');
 const highlight = (t,c) => esc(t).split(c).join('<span class="hl">'+c+'</span>');
 const BYID = {}; ITEMS.forEach(it=>{ BYID[it.id]=it; });
@@ -846,7 +848,7 @@ document.querySelectorAll("[data-tip]").forEach(b=>b.addEventListener("click",()
 let cfg = {type:"z", mode:"mc", count:"10", range:"1-61", from:1, to:LAST_N};
 const TYPE_NOTE = {
   z:"選注音：紅字在這個詞裡怎麼念。破音字（潦、瞭、溺、圈）要先看意思。",
-  c:"看詞選字：詞裡挖掉一個字，從長得很像的字裡挑出對的。",
+  c:"看詞選字：詞裡挖掉一個字，只提示注音，從長得很像的字裡挑出對的。",
   s:"一字多義：同一個字在不同詞裡意思不同。把選項代回去念念看。",
   p:"成語比喻：選出成語真正要比喻（形容）的意思。",
   all:"四種題型混著出，最接近真正考試的感覺。"
@@ -936,7 +938,7 @@ function renderQ(){
   $("#qFb").className="fb"; $("#qFb").innerHTML="";
   $("#btnNext").style.display="none";
   $("#qOpts").innerHTML=""; $("#qOpts").className="opts";
-  $("#qType").style.display="none"; $("#hintTxt").textContent=""; $("#qHw").style.display="none";
+  $("#qType").style.display="none"; $("#qHw").style.display="none";
   $("#qClue").style.display="block";
   $("#qGuess").checked=false; $("#qGuess").disabled=false;
 
@@ -944,13 +946,13 @@ function renderQ(){
     const it=q.item; q.word = q.word || pick(it.w.filter(w=>!w.nz),1)[0];
     $("#qNum").textContent = `講義第 ${it.n} 組`;
     $("#qStem").innerHTML = `<div>紅字在這個詞裡怎麼念？</div><div class="words">${highlight(q.word.t,it.c)}</div>`;
-    $("#qClue").innerHTML = `<b>意思</b>：${esc(q.word.m)}`;
+    $("#qClue").innerHTML = `<b>意思</b>：${esc(hideZy(q.word.m, it.z))}`;
     zyOptions(it).forEach(z=>addOpt(z, it.z, "zy"));
   }else if(q.kind==="c"){
     const it=q.item; q.word = q.word || pick(it.w.filter(w=>!w.nc),1)[0];
     $("#qNum").textContent = `講義第 ${it.n} 組`;
     $("#qStem").innerHTML = `<div>◯ 要填哪一個字？</div><div class="words">${blankify(q.word.t,it.c)}</div>`;
-    $("#qClue").innerHTML = `<b>意思</b>：${esc(q.word.m)}`;
+    $("#qClue").innerHTML = zyClue(it.z);
     if(cfg.mode==="hw"){
       $("#qHw").style.display="flex"; hwReset(it.c);
     }else if(cfg.mode==="tp"){
@@ -1063,7 +1065,6 @@ function answerTyped(){
 }
 $("#btnTypeGo").addEventListener("click", answerTyped);
 $("#typeIn").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); if(quiz.answered) nextQ(); else answerTyped(); } });
-$("#btnHint").addEventListener("click", ()=>{ const q=quiz.list[quiz.i]; if(q.kind==="c") $("#hintTxt").textContent = `　注音：${q.item.z}`; });
 function nextQ(){
   if(!quiz.answered) return;
   quiz.i++;
